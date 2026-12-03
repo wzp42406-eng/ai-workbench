@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-03T19:05:05+08:00",
+ "updated_at": "2026-12-03T21:05:05+08:00",
  "note": "Codex 额度与账户累计 token 来自本机 app-server 只读 API；CLI 时长与当前周期 token 来自会话记录。会话 token 不含 cache_read_tokens，缓存读取另列。Claude、ChatGPT、Kimi 桌面对话无 token 记录",
  "quota": {
   "claude": {
@@ -307,9 +307,9 @@
     "cache_read_tokens": 0
    },
    "codex": {
-    "minutes": 119.8,
-    "tokens": 1046406,
-    "cache_read_tokens": 31256576
+    "minutes": 194.1,
+    "tokens": 2045140,
+    "cache_read_tokens": 42812288
    },
    "kimi": {
     "minutes": 0.0,
@@ -323,7 +323,7 @@
     "tokens": null
    },
    "chatgpt_desktop": {
-    "minutes": 41.2,
+    "minutes": 71.3,
     "tokens": null
    },
    "kimi_desktop": {
@@ -337,26 +337,26 @@
    },
    "codex_desktop_code": {
     "minutes": 0.0,
-    "tokens": 824819,
-    "cache_read_tokens": 13088000
+    "tokens": 1915659,
+    "cache_read_tokens": 42286592
    },
    "web_total": {
     "minutes": 0.0,
     "tokens": 0
    },
    "cli_total": {
-    "minutes": 119.8,
-    "tokens": 1046406,
-    "cache_read_tokens": 31256576
+    "minutes": 194.1,
+    "tokens": 2045140,
+    "cache_read_tokens": 42812288
    },
    "desktop_total": {
-    "minutes": 41.2,
-    "tokens": 824819,
-    "cache_read_tokens": 13088000
+    "minutes": 71.3,
+    "tokens": 1915659,
+    "cache_read_tokens": 42286592
    },
    "total": {
-    "minutes": 160.9,
-    "tokens": 1871225
+    "minutes": 265.4,
+    "tokens": 3960799
    },
    "from": "2026-12-03"
   },
@@ -375,9 +375,9 @@
     "cache_read_tokens": 0
    },
    "codex": {
-    "minutes": 119.8,
-    "tokens": 1046406,
-    "cache_read_tokens": 31256576
+    "minutes": 194.1,
+    "tokens": 2045140,
+    "cache_read_tokens": 42812288
    },
    "kimi": {
     "minutes": 0.0,
@@ -391,7 +391,7 @@
     "tokens": null
    },
    "chatgpt_desktop": {
-    "minutes": 191.7,
+    "minutes": 221.8,
     "tokens": null
    },
    "kimi_desktop": {
@@ -405,26 +405,26 @@
    },
    "codex_desktop_code": {
     "minutes": 0.0,
-    "tokens": 2172646,
-    "cache_read_tokens": 43795072
+    "tokens": 3263486,
+    "cache_read_tokens": 72993664
    },
    "web_total": {
     "minutes": 0.0,
     "tokens": 0
    },
    "cli_total": {
-    "minutes": 119.8,
-    "tokens": 1046406,
-    "cache_read_tokens": 31256576
+    "minutes": 194.1,
+    "tokens": 2045140,
+    "cache_read_tokens": 42812288
    },
    "desktop_total": {
-    "minutes": 191.7,
-    "tokens": 2172646,
-    "cache_read_tokens": 43795072
+    "minutes": 221.8,
+    "tokens": 3263486,
+    "cache_read_tokens": 72993664
    },
    "total": {
-    "minutes": 311.5,
-    "tokens": 3219052
+    "minutes": 416.0,
+    "tokens": 5308626
    },
    "from": "2026-11-30"
   },
@@ -443,9 +443,9 @@
     "cache_read_tokens": 0
    },
    "codex": {
-    "minutes": 119.8,
-    "tokens": 1046406,
-    "cache_read_tokens": 31256576
+    "minutes": 194.1,
+    "tokens": 2045140,
+    "cache_read_tokens": 42812288
    },
    "kimi": {
     "minutes": 0.0,
@@ -459,7 +459,7 @@
     "tokens": null
    },
    "chatgpt_desktop": {
-    "minutes": 184.7,
+    "minutes": 214.8,
     "tokens": null
    },
    "kimi_desktop": {
@@ -473,26 +473,26 @@
    },
    "codex_desktop_code": {
     "minutes": 0.0,
-    "tokens": 1891010,
-    "cache_read_tokens": 38161152
+    "tokens": 2981850,
+    "cache_read_tokens": 67359744
    },
    "web_total": {
     "minutes": 0.0,
     "tokens": 0
    },
    "cli_total": {
-    "minutes": 119.8,
-    "tokens": 1046406,
-    "cache_read_tokens": 31256576
+    "minutes": 194.1,
+    "tokens": 2045140,
+    "cache_read_tokens": 42812288
    },
    "desktop_total": {
-    "minutes": 184.7,
-    "tokens": 1891010,
-    "cache_read_tokens": 38161152
+    "minutes": 214.8,
+    "tokens": 2981850,
+    "cache_read_tokens": 67359744
    },
    "total": {
-    "minutes": 304.5,
-    "tokens": 2937416
+    "minutes": 408.9,
+    "tokens": 5026990
    },
    "from": "2026-12-01"
   },
@@ -511,9 +511,9 @@
     "cache_read_tokens": 753251140
    },
    "codex": {
-    "minutes": 902.5,
-    "tokens": 8254614,
-    "cache_read_tokens": 190611968
+    "minutes": 976.9,
+    "tokens": 9253348,
+    "cache_read_tokens": 202167680
    },
    "kimi": {
     "minutes": 3.2,
@@ -527,7 +527,7 @@
     "tokens": null
    },
    "chatgpt_desktop": {
-    "minutes": 1294.6,
+    "minutes": 1324.7,
     "tokens": null
    },
    "kimi_desktop": {
@@ -541,26 +541,26 @@
    },
    "codex_desktop_code": {
     "minutes": 646.7,
-    "tokens": 14195877,
-    "cache_read_tokens": 311028352
+    "tokens": 15286717,
+    "cache_read_tokens": 340226944
    },
    "web_total": {
     "minutes": 4.8,
     "tokens": 0
    },
    "cli_total": {
-    "minutes": 2643.7,
-    "tokens": 19961617,
-    "cache_read_tokens": 944029354
+    "minutes": 2718.0,
+    "tokens": 20960351,
+    "cache_read_tokens": 955585066
    },
    "desktop_total": {
-    "minutes": 2849.6,
-    "tokens": 20136778,
-    "cache_read_tokens": 614360980
+    "minutes": 2879.7,
+    "tokens": 21227618,
+    "cache_read_tokens": 643559572
    },
    "total": {
-    "minutes": 5498.0,
-    "tokens": 40098395
+    "minutes": 5602.5,
+    "tokens": 42187969
    },
    "from": "2026-01-01"
   },
@@ -579,9 +579,9 @@
     "cache_read_tokens": 753251140
    },
    "codex": {
-    "minutes": 902.5,
-    "tokens": 8254614,
-    "cache_read_tokens": 190611968
+    "minutes": 976.9,
+    "tokens": 9253348,
+    "cache_read_tokens": 202167680
    },
    "kimi": {
     "minutes": 3.2,
@@ -595,7 +595,7 @@
     "tokens": null
    },
    "chatgpt_desktop": {
-    "minutes": 1294.6,
+    "minutes": 1324.7,
     "tokens": null
    },
    "kimi_desktop": {
@@ -609,26 +609,26 @@
    },
    "codex_desktop_code": {
     "minutes": 646.7,
-    "tokens": 14195877,
-    "cache_read_tokens": 311028352
+    "tokens": 15286717,
+    "cache_read_tokens": 340226944
    },
    "web_total": {
     "minutes": 4.8,
     "tokens": 0
    },
    "cli_total": {
-    "minutes": 2643.7,
-    "tokens": 19961617,
-    "cache_read_tokens": 944029354
+    "minutes": 2718.0,
+    "tokens": 20960351,
+    "cache_read_tokens": 955585066
    },
    "desktop_total": {
-    "minutes": 2849.6,
-    "tokens": 20136778,
-    "cache_read_tokens": 614360980
+    "minutes": 2879.7,
+    "tokens": 21227618,
+    "cache_read_tokens": 643559572
    },
    "total": {
-    "minutes": 5498.0,
-    "tokens": 40098395
+    "minutes": 5602.5,
+    "tokens": 42187969
    },
    "from": null
   }
@@ -4934,9 +4934,9 @@
     "cache_read_tokens": 0
    },
    "codex": {
-    "minutes": 119.8,
-    "tokens": 1046406,
-    "cache_read_tokens": 31256576
+    "minutes": 194.1,
+    "tokens": 2045140,
+    "cache_read_tokens": 42812288
    },
    "kimi": {
     "minutes": 0.0,
@@ -4950,7 +4950,7 @@
     "tokens": null
    },
    "chatgpt_desktop": {
-    "minutes": 41.2,
+    "minutes": 71.3,
     "tokens": null
    },
    "kimi_desktop": {
@@ -4964,26 +4964,26 @@
    },
    "codex_desktop_code": {
     "minutes": 0.0,
-    "tokens": 824819,
-    "cache_read_tokens": 13088000
+    "tokens": 1915659,
+    "cache_read_tokens": 42286592
    },
    "web_total": {
     "minutes": 0.0,
     "tokens": 0
    },
    "cli_total": {
-    "minutes": 119.8,
-    "tokens": 1046406,
-    "cache_read_tokens": 31256576
+    "minutes": 194.1,
+    "tokens": 2045140,
+    "cache_read_tokens": 42812288
    },
    "desktop_total": {
-    "minutes": 41.2,
-    "tokens": 824819,
-    "cache_read_tokens": 13088000
+    "minutes": 71.3,
+    "tokens": 1915659,
+    "cache_read_tokens": 42286592
    },
    "total": {
-    "minutes": 160.9,
-    "tokens": 1871225
+    "minutes": 265.4,
+    "tokens": 3960799
    }
   }
  ]
