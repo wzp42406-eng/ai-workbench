@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-03T23:09:55+08:00",
+ "updated_at": "2026-12-04T11:05:05+08:00",
  "note": "Codex 额度与账户累计 token 来自本机 app-server 只读 API；CLI 时长与当前周期 token 来自会话记录。会话 token 不含 cache_read_tokens，缓存读取另列。Claude、ChatGPT、Kimi 桌面对话无 token 记录",
  "quota": {
   "claude": {
@@ -307,9 +307,9 @@
     "cache_read_tokens": 0
    },
    "codex": {
-    "minutes": 194.1,
-    "tokens": 2045140,
-    "cache_read_tokens": 42812288
+    "minutes": 0.0,
+    "tokens": 0,
+    "cache_read_tokens": 0
    },
    "kimi": {
     "minutes": 0.0,
@@ -323,7 +323,7 @@
     "tokens": null
    },
    "chatgpt_desktop": {
-    "minutes": 72.3,
+    "minutes": 5.0,
     "tokens": null
    },
    "kimi_desktop": {
@@ -337,28 +337,28 @@
    },
    "codex_desktop_code": {
     "minutes": 0.0,
-    "tokens": 1915659,
-    "cache_read_tokens": 42286592
+    "tokens": 0,
+    "cache_read_tokens": 0
    },
    "web_total": {
     "minutes": 0.0,
     "tokens": 0
    },
    "cli_total": {
-    "minutes": 194.1,
-    "tokens": 2045140,
-    "cache_read_tokens": 42812288
+    "minutes": 0.0,
+    "tokens": 0,
+    "cache_read_tokens": 0
    },
    "desktop_total": {
-    "minutes": 72.3,
-    "tokens": 1915659,
-    "cache_read_tokens": 42286592
+    "minutes": 5.0,
+    "tokens": 0,
+    "cache_read_tokens": 0
    },
    "total": {
-    "minutes": 266.4,
-    "tokens": 3960799
+    "minutes": 5.0,
+    "tokens": 0
    },
-   "from": "2026-12-03"
+   "from": "2026-12-04"
   },
   "week": {
    "claude": {
@@ -391,7 +391,7 @@
     "tokens": null
    },
    "chatgpt_desktop": {
-    "minutes": 222.8,
+    "minutes": 227.9,
     "tokens": null
    },
    "kimi_desktop": {
@@ -418,12 +418,12 @@
     "cache_read_tokens": 42812288
    },
    "desktop_total": {
-    "minutes": 222.8,
+    "minutes": 227.9,
     "tokens": 3263486,
     "cache_read_tokens": 72993664
    },
    "total": {
-    "minutes": 417.0,
+    "minutes": 422.0,
     "tokens": 5308626
    },
    "from": "2026-11-30"
@@ -459,7 +459,7 @@
     "tokens": null
    },
    "chatgpt_desktop": {
-    "minutes": 215.8,
+    "minutes": 220.8,
     "tokens": null
    },
    "kimi_desktop": {
@@ -486,12 +486,12 @@
     "cache_read_tokens": 42812288
    },
    "desktop_total": {
-    "minutes": 215.8,
+    "minutes": 220.8,
     "tokens": 2981850,
     "cache_read_tokens": 67359744
    },
    "total": {
-    "minutes": 409.9,
+    "minutes": 414.9,
     "tokens": 5026990
    },
    "from": "2026-12-01"
@@ -527,7 +527,7 @@
     "tokens": null
    },
    "chatgpt_desktop": {
-    "minutes": 1325.7,
+    "minutes": 1330.7,
     "tokens": null
    },
    "kimi_desktop": {
@@ -554,12 +554,12 @@
     "cache_read_tokens": 955585066
    },
    "desktop_total": {
-    "minutes": 2880.7,
+    "minutes": 2885.7,
     "tokens": 21227618,
     "cache_read_tokens": 643559572
    },
    "total": {
-    "minutes": 5603.5,
+    "minutes": 5608.5,
     "tokens": 42187969
    },
    "from": "2026-01-01"
@@ -595,7 +595,7 @@
     "tokens": null
    },
    "chatgpt_desktop": {
-    "minutes": 1325.7,
+    "minutes": 1330.7,
     "tokens": null
    },
    "kimi_desktop": {
@@ -622,12 +622,12 @@
     "cache_read_tokens": 955585066
    },
    "desktop_total": {
-    "minutes": 2880.7,
+    "minutes": 2885.7,
     "tokens": 21227618,
     "cache_read_tokens": 643559572
    },
    "total": {
-    "minutes": 5603.5,
+    "minutes": 5608.5,
     "tokens": 42187969
    },
    "from": null
@@ -4984,6 +4984,74 @@
    "total": {
     "minutes": 266.4,
     "tokens": 3960799
+   }
+  },
+  {
+   "date": "2026-12-04",
+   "claude": {
+    "minutes": 0.0,
+    "tokens": 0
+   },
+   "chatgpt": {
+    "minutes": 0.0,
+    "tokens": 0
+   },
+   "claude_code": {
+    "minutes": 0.0,
+    "tokens": 0,
+    "cache_read_tokens": 0
+   },
+   "codex": {
+    "minutes": 0.0,
+    "tokens": 0,
+    "cache_read_tokens": 0
+   },
+   "kimi": {
+    "minutes": 0.0,
+    "tokens": 0,
+    "cache_read_tokens": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "claude_desktop": {
+    "minutes": 0.0,
+    "tokens": null
+   },
+   "chatgpt_desktop": {
+    "minutes": 5.0,
+    "tokens": null
+   },
+   "kimi_desktop": {
+    "minutes": 0.0,
+    "tokens": null
+   },
+   "claude_desktop_code": {
+    "minutes": 0.0,
+    "tokens": 0,
+    "cache_read_tokens": 0
+   },
+   "codex_desktop_code": {
+    "minutes": 0.0,
+    "tokens": 0,
+    "cache_read_tokens": 0
+   },
+   "web_total": {
+    "minutes": 0.0,
+    "tokens": 0
+   },
+   "cli_total": {
+    "minutes": 0.0,
+    "tokens": 0,
+    "cache_read_tokens": 0
+   },
+   "desktop_total": {
+    "minutes": 5.0,
+    "tokens": 0,
+    "cache_read_tokens": 0
+   },
+   "total": {
+    "minutes": 5.0,
+    "tokens": 0
    }
   }
  ]
