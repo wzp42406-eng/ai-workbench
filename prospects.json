@@ -69,7 +69,24 @@
           "统一商品、规格、渠道与退款费用口径。"
         ],
         "validation_question": "电商专供规格和商超规格，目前能在一张表中比较贡献利润吗？",
-        "opener": "看到伟龙在发展电商专供规格，想了解现在跨渠道的商品利润是如何比较的。"
+        "opener": "看到伟龙在发展电商专供规格，想了解现在跨渠道的商品利润是如何比较的。",
+        "signals": [
+          {
+            "dimension": "data_complexity",
+            "evidence": "商超、电商与出口并行，涉及多渠道和多规格商品。",
+            "source_ids": [
+              "wl-news"
+            ]
+          },
+          {
+            "dimension": "operating_change",
+            "evidence": "报道记载电商扩展至4家旗舰店，并推出平台专供规格。",
+            "source_ids": [
+              "wl-news"
+            ]
+          }
+        ],
+        "cautions": []
       },
       "id": "co-c5a98944c1b88f7c",
       "first_seen": "2026-12-04",
@@ -82,102 +99,20 @@
           "营收证据或统计主体待核验",
           "缺少最近完整年度营收"
         ]
-      }
-    },
-    {
-      "name": "四川省老邻居连锁股份有限公司",
-      "sector": "连锁",
-      "city": "四川成都",
-      "business": "社区连锁门店、线上销售与社会配送。",
-      "scale": "主管部门报道智慧云仓配送能力可覆盖1500家门店；这不等于自有门店数。",
-      "channels": [
-        "实体门店",
-        "线上销售",
-        "社会配送"
-      ],
-      "brands": [
-        "老邻居"
-      ],
-      "aliases": [
-        "四川省老邻居商贸连锁有限责任公司"
-      ],
-      "sources": [
-        {
-          "id": "llj-gov",
-          "url": "https://www.sccoop.com.cn/go-a1309067.htm",
-          "title": "四川省老邻居连锁股份有限公司介绍",
-          "publisher": "四川省供销社",
-          "kind": "government",
-          "published_at": "2026-03-10",
-          "accessed_at": "2026-12-04"
-        },
-        {
-          "id": "llj-cloud",
-          "url": "https://www.sccoop.com.cn/go-a1317435.htm",
-          "title": "从深夜便利店看社有企业转型",
-          "publisher": "四川省供销社/中华合作时报",
-          "kind": "government",
-          "published_at": "2026-05-20",
-          "accessed_at": "2026-12-04"
-        },
-        {
-          "id": "llj-2025",
-          "url": "https://www.sichuancoopig.com/shows/10/599.html",
-          "title": "2025年度总结与2026年部署大会",
-          "publisher": "四川省供销投资集团",
-          "kind": "official",
-          "published_at": "2026-03-30",
-          "accessed_at": "2026-12-04"
-        }
-      ],
-      "contacts": [
-        {
-          "label": "公司官网（核对公开合作入口）",
-          "url": "https://www.scllj.com/",
-          "kind": "official"
-        }
-      ],
-      "listing": {
-        "status": "unknown",
-        "as_of": "2026-12-04",
-        "evidence": "2026年3月公司材料称进入上市培育阶段，不能据此确认12月仍未上市；需复核最新上市进程。",
-        "source_ids": [
-          "llj-gov"
-        ]
       },
-      "revenue": {
-        "amount_cny": null,
-        "upper_bound_cny": null,
-        "period": "2025",
-        "metric": "revenue",
-        "confidence": "low",
-        "scope": "group",
-        "source_ids": [
-          "llj-2025"
-        ],
-        "evidence": "公司2025总结披露合并营收增长7.54%，未给出绝对金额，无法判断是否超过30亿元。"
-      },
-      "fit": {
-        "priority": "high",
-        "reason": "仓配、门店与线上销售联动，存在可验证的跨环节分析场景。",
-        "pain_hypotheses": [
-          "核对门店、仓配和线上订单的同口径经营表现。",
-          "验证冷链损耗、缺货及补货效率的统计方式。"
-        ],
-        "validation_question": "现有数字化系统能否直接给出门店到商品的损耗、毛利和补货分析？",
-        "opener": "看到老邻居在推进智慧云仓和多渠道经营，想了解现有系统的经营分析覆盖到了哪一层。"
-      },
-      "id": "co-334122432a6f4a3f",
-      "first_seen": "2026-12-04",
-      "last_seen": "2026-12-04",
-      "last_verified": "2026-12-04",
-      "qualification": {
-        "status": "review",
+      "ranking": {
+        "revenue_tier": "unknown",
+        "revenue_label": "营收分层待核验",
+        "match_level": "high",
+        "match_label": "画像高匹配",
+        "match_score": 4,
         "reasons": [
-          "上市状态或主体关系待核验",
-          "缺少可核对的营收上限",
-          "营收证据或统计主体待核验"
-        ]
+          "商超、电商与出口并行，涉及多渠道和多规格商品。",
+          "报道记载电商扩展至4家旗舰店，并推出平台专供规格。"
+        ],
+        "cautions": [],
+        "highlight": true,
+        "highlight_label": "高匹配 · 优先核验"
       }
     },
     {
@@ -257,7 +192,24 @@
           "核对会员复购、商品组合与门店库存周转。"
         ],
         "validation_question": "目前如何判断新门店带来的增量，以及对线上复购的影响？",
-        "opener": "看到品牌在扩展线下体验店，想了解线上和门店的经营数据现在如何一起看。"
+        "opener": "看到品牌在扩展线下体验店，想了解线上和门店的经营数据现在如何一起看。",
+        "signals": [
+          {
+            "dimension": "data_complexity",
+            "evidence": "护肤、香氛产品覆盖线上销售和线下体验门店。",
+            "source_ids": [
+              "fy-jm"
+            ]
+          },
+          {
+            "dimension": "operating_change",
+            "evidence": "融资后加快线下布局，存在新增门店投入线索。",
+            "source_ids": [
+              "fy-jm"
+            ]
+          }
+        ],
+        "cautions": []
       },
       "id": "co-729da55c741f9d37",
       "first_seen": "2026-12-04",
@@ -271,6 +223,259 @@
           "缺少可核对的营收上限",
           "营收证据或统计主体待核验"
         ]
+      },
+      "ranking": {
+        "revenue_tier": "unknown",
+        "revenue_label": "营收分层待核验",
+        "match_level": "high",
+        "match_label": "画像高匹配",
+        "match_score": 4,
+        "reasons": [
+          "护肤、香氛产品覆盖线上销售和线下体验门店。",
+          "融资后加快线下布局，存在新增门店投入线索。"
+        ],
+        "cautions": [],
+        "highlight": true,
+        "highlight_label": "高匹配 · 优先核验"
+      }
+    },
+    {
+      "name": "沃谷果蔬好超市（北京）有限公司",
+      "sector": "零售",
+      "city": "北京",
+      "business": "果蔬好品牌相关生鲜零售经营主体；集团与各门店法人关系尚待核对。",
+      "scale": "较早行业报道记载品牌在北京、天津、杭州运营多家门店，当前数量未知。",
+      "channels": [
+        "线下生鲜超市"
+      ],
+      "brands": [
+        "果蔬好"
+      ],
+      "aliases": [],
+      "sources": [
+        {
+          "id": "gsh-gov",
+          "url": "https://scjgj.beijing.gov.cn/zwxx/gs/spzlgs/202404/P020240430684442660493.pdf",
+          "title": "食品抽检公开名单（经营主体名称）",
+          "publisher": "北京市市场监管局",
+          "kind": "government",
+          "published_at": "2024-04-30",
+          "accessed_at": "2026-12-04"
+        },
+        {
+          "id": "gsh-retail",
+          "url": "https://www.10100.com/article/39006840",
+          "title": "果蔬好品类与鲜度管理报道",
+          "publisher": "大数跨境/转载行业报道",
+          "kind": "media",
+          "published_at": null,
+          "accessed_at": "2026-12-04"
+        }
+      ],
+      "contacts": [],
+      "listing": {
+        "status": "unknown",
+        "as_of": "2026-12-04",
+        "evidence": "待核对品牌、门店主体、母公司关系以及境内外上市状态。",
+        "source_ids": [
+          "gsh-gov"
+        ]
+      },
+      "revenue": {
+        "amount_cny": null,
+        "upper_bound_cny": null,
+        "period": null,
+        "metric": "unknown",
+        "confidence": "low",
+        "scope": "unknown",
+        "source_ids": [
+          "gsh-gov"
+        ],
+        "evidence": "未取得该法人或相关集团最近完整年度营业收入；门店日销售额不能外推为集团年营收。"
+      },
+      "fit": {
+        "priority": "medium",
+        "reason": "鲜度、商品结构和门店周转适合先做经营问题访谈。",
+        "pain_hypotheses": [
+          "核对商品进销存、鲜度损耗与门店贡献利润。",
+          "比较不同门店品类结构与周转。"
+        ],
+        "validation_question": "鲜度损耗和商品毛利在各门店之间，是否采用一致统计口径？",
+        "opener": "想了解贵司在做生鲜品类分析时，如何同时看周转、损耗和毛利。",
+        "signals": [
+          {
+            "dimension": "data_complexity",
+            "evidence": "生鲜品类和多门店带来进销存、鲜度与损耗分析线索。",
+            "source_ids": [
+              "gsh-retail"
+            ]
+          }
+        ],
+        "cautions": []
+      },
+      "id": "co-2723680736afe07e",
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-04",
+      "last_verified": "2026-12-04",
+      "qualification": {
+        "status": "review",
+        "reasons": [
+          "上市状态或主体关系待核验",
+          "GMV、销售额不能替代营业收入",
+          "缺少可核对的营收上限",
+          "营收证据或统计主体待核验",
+          "缺少最近完整年度营收"
+        ]
+      },
+      "ranking": {
+        "revenue_tier": "unknown",
+        "revenue_label": "营收分层待核验",
+        "match_level": "medium",
+        "match_label": "画像较匹配",
+        "match_score": 3,
+        "reasons": [
+          "生鲜品类和多门店带来进销存、鲜度与损耗分析线索。"
+        ],
+        "cautions": [],
+        "highlight": false,
+        "highlight_label": ""
+      }
+    },
+    {
+      "name": "四川省老邻居连锁股份有限公司",
+      "sector": "连锁",
+      "city": "四川成都",
+      "business": "社区连锁门店、线上销售与社会配送。",
+      "scale": "主管部门报道智慧云仓配送能力可覆盖1500家门店；这不等于自有门店数。",
+      "channels": [
+        "实体门店",
+        "线上销售",
+        "社会配送"
+      ],
+      "brands": [
+        "老邻居"
+      ],
+      "aliases": [
+        "四川省老邻居商贸连锁有限责任公司"
+      ],
+      "sources": [
+        {
+          "id": "llj-gov",
+          "url": "https://www.sccoop.com.cn/go-a1309067.htm",
+          "title": "四川省老邻居连锁股份有限公司介绍",
+          "publisher": "四川省供销社",
+          "kind": "government",
+          "published_at": "2026-03-10",
+          "accessed_at": "2026-12-04"
+        },
+        {
+          "id": "llj-cloud",
+          "url": "https://www.sccoop.com.cn/go-a1317435.htm",
+          "title": "从深夜便利店看社有企业转型",
+          "publisher": "四川省供销社/中华合作时报",
+          "kind": "government",
+          "published_at": "2026-05-20",
+          "accessed_at": "2026-12-04"
+        },
+        {
+          "id": "llj-2025",
+          "url": "https://www.sichuancoopig.com/shows/10/599.html",
+          "title": "2025年度总结与2026年部署大会",
+          "publisher": "四川省供销投资集团",
+          "kind": "official",
+          "published_at": "2026-03-30",
+          "accessed_at": "2026-12-04"
+        }
+      ],
+      "contacts": [
+        {
+          "label": "公司官网（核对公开合作入口）",
+          "url": "https://www.scllj.com/",
+          "kind": "official"
+        }
+      ],
+      "listing": {
+        "status": "unknown",
+        "as_of": "2026-12-04",
+        "evidence": "2026年3月公司材料称进入上市培育阶段，不能据此确认12月仍未上市；需复核最新上市进程。",
+        "source_ids": [
+          "llj-gov"
+        ]
+      },
+      "revenue": {
+        "amount_cny": null,
+        "upper_bound_cny": null,
+        "period": "2025",
+        "metric": "revenue",
+        "confidence": "low",
+        "scope": "group",
+        "source_ids": [
+          "llj-2025"
+        ],
+        "evidence": "公司2025总结披露合并营收增长7.54%，未给出绝对金额，无法判断是否超过50亿元。"
+      },
+      "fit": {
+        "priority": "high",
+        "reason": "仓配、门店与线上销售联动，存在可验证的跨环节分析场景。",
+        "pain_hypotheses": [
+          "核对门店、仓配和线上订单的同口径经营表现。",
+          "验证冷链损耗、缺货及补货效率的统计方式。"
+        ],
+        "validation_question": "现有数字化系统能否直接给出门店到商品的损耗、毛利和补货分析？",
+        "opener": "看到老邻居在推进智慧云仓和多渠道经营，想了解现有系统的经营分析覆盖到了哪一层。",
+        "signals": [
+          {
+            "dimension": "data_complexity",
+            "evidence": "实体门店、线上销售和社会配送三类业务并行。",
+            "source_ids": [
+              "llj-gov"
+            ]
+          },
+          {
+            "dimension": "operating_change",
+            "evidence": "2025年投入智慧云仓，推进仓配与门店协同。",
+            "source_ids": [
+              "llj-cloud"
+            ]
+          }
+        ],
+        "cautions": [
+          {
+            "kind": "ipo",
+            "evidence": "2026年3月材料披露进入上市培育阶段，当前进度待复核，降低拓客优先级。",
+            "source_ids": [
+              "llj-2025"
+            ]
+          }
+        ]
+      },
+      "id": "co-334122432a6f4a3f",
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-04",
+      "last_verified": "2026-12-04",
+      "qualification": {
+        "status": "review",
+        "reasons": [
+          "上市状态或主体关系待核验",
+          "缺少可核对的营收上限",
+          "营收证据或统计主体待核验"
+        ]
+      },
+      "ranking": {
+        "revenue_tier": "unknown",
+        "revenue_label": "营收分层待核验",
+        "match_level": "low",
+        "match_label": "画像待补充",
+        "match_score": 2,
+        "reasons": [
+          "实体门店、线上销售和社会配送三类业务并行。",
+          "2025年投入智慧云仓，推进仓配与门店协同。"
+        ],
+        "cautions": [
+          "2026年3月材料披露进入上市培育阶段，当前进度待复核，降低拓客优先级。"
+        ],
+        "highlight": false,
+        "highlight_label": ""
       }
     },
     {
@@ -351,7 +556,26 @@
           "识别海外仓库存周转和跨渠道滞销风险。"
         ],
         "validation_question": "不同平台和海外仓的数据，现在按什么粒度对账、分摊费用？",
-        "opener": "看到贵司覆盖多个平台和海外仓，想了解目前跨平台经营分析是怎样统一口径的。"
+        "opener": "看到贵司覆盖多个平台和海外仓，想了解目前跨平台经营分析是怎样统一口径的。",
+        "signals": [
+          {
+            "dimension": "data_complexity",
+            "evidence": "多个跨境平台、独立站与海外仓并行运营。",
+            "source_ids": [
+              "tq-campus",
+              "tq-boss"
+            ]
+          }
+        ],
+        "cautions": [
+          {
+            "kind": "large_team",
+            "evidence": "新招聘自述全球员工逾1000人；集团和目标法人范围待核对，团队规模匹配存疑。",
+            "source_ids": [
+              "tq-boss"
+            ]
+          }
+        ]
       },
       "id": "co-bf6fc77dd2c9e46f",
       "first_seen": "2026-12-04",
@@ -367,85 +591,21 @@
           "营收证据存在冲突",
           "缺少最近完整年度营收"
         ]
-      }
-    },
-    {
-      "name": "沃谷果蔬好超市（北京）有限公司",
-      "sector": "零售",
-      "city": "北京",
-      "business": "果蔬好品牌相关生鲜零售经营主体；集团与各门店法人关系尚待核对。",
-      "scale": "较早行业报道记载品牌在北京、天津、杭州运营多家门店，当前数量未知。",
-      "channels": [
-        "线下生鲜超市"
-      ],
-      "brands": [
-        "果蔬好"
-      ],
-      "aliases": [],
-      "sources": [
-        {
-          "id": "gsh-gov",
-          "url": "https://scjgj.beijing.gov.cn/zwxx/gs/spzlgs/202404/P020240430684442660493.pdf",
-          "title": "食品抽检公开名单（经营主体名称）",
-          "publisher": "北京市市场监管局",
-          "kind": "government",
-          "published_at": "2024-04-30",
-          "accessed_at": "2026-12-04"
-        },
-        {
-          "id": "gsh-retail",
-          "url": "https://www.10100.com/article/39006840",
-          "title": "果蔬好品类与鲜度管理报道",
-          "publisher": "大数跨境/转载行业报道",
-          "kind": "media",
-          "published_at": null,
-          "accessed_at": "2026-12-04"
-        }
-      ],
-      "contacts": [],
-      "listing": {
-        "status": "unknown",
-        "as_of": "2026-12-04",
-        "evidence": "待核对品牌、门店主体、母公司关系以及境内外上市状态。",
-        "source_ids": [
-          "gsh-gov"
-        ]
       },
-      "revenue": {
-        "amount_cny": null,
-        "upper_bound_cny": null,
-        "period": null,
-        "metric": "unknown",
-        "confidence": "low",
-        "scope": "unknown",
-        "source_ids": [
-          "gsh-gov"
-        ],
-        "evidence": "未取得该法人或相关集团最近完整年度营业收入；门店日销售额不能外推为集团年营收。"
-      },
-      "fit": {
-        "priority": "medium",
-        "reason": "鲜度、商品结构和门店周转适合先做经营问题访谈。",
-        "pain_hypotheses": [
-          "核对商品进销存、鲜度损耗与门店贡献利润。",
-          "比较不同门店品类结构与周转。"
-        ],
-        "validation_question": "鲜度损耗和商品毛利在各门店之间，是否采用一致统计口径？",
-        "opener": "想了解贵司在做生鲜品类分析时，如何同时看周转、损耗和毛利。"
-      },
-      "id": "co-2723680736afe07e",
-      "first_seen": "2026-12-04",
-      "last_seen": "2026-12-04",
-      "last_verified": "2026-12-04",
-      "qualification": {
-        "status": "review",
+      "ranking": {
+        "revenue_tier": "unknown",
+        "revenue_label": "营收分层待核验",
+        "match_level": "low",
+        "match_label": "画像待补充",
+        "match_score": 1,
         "reasons": [
-          "上市状态或主体关系待核验",
-          "GMV、销售额不能替代营业收入",
-          "缺少可核对的营收上限",
-          "营收证据或统计主体待核验",
-          "缺少最近完整年度营收"
-        ]
+          "多个跨境平台、独立站与海外仓并行运营。"
+        ],
+        "cautions": [
+          "新招聘自述全球员工逾1000人；集团和目标法人范围待核对，团队规模匹配存疑。"
+        ],
+        "highlight": false,
+        "highlight_label": ""
       }
     },
     {
@@ -497,7 +657,9 @@
         "reason": "已上市，不进入拓客候选。",
         "pain_hypotheses": [],
         "validation_question": "",
-        "opener": ""
+        "opener": "",
+        "signals": [],
+        "cautions": []
       },
       "id": "co-4fdf797ec5475b34",
       "first_seen": "2026-12-04",
@@ -508,6 +670,17 @@
         "reasons": [
           "已上市或为上市集团控股主体"
         ]
+      },
+      "ranking": {
+        "revenue_tier": "preferred",
+        "revenue_label": "1亿—20亿元 · 优先",
+        "match_level": "low",
+        "match_label": "画像待补充",
+        "match_score": 1,
+        "reasons": [],
+        "cautions": [],
+        "highlight": false,
+        "highlight_label": ""
       }
     }
   ],
@@ -546,5 +719,15 @@
     "timezone": "Asia/Shanghai",
     "automation_id": "automation",
     "runner": "codex_desktop"
+  },
+  "ranking_policy": {
+    "id": "2026-12-04-revenue-1-20-50",
+    "updated_at": "2026-12-04T16:42:13+08:00",
+    "preferred_revenue_cny": [
+      100000000,
+      2000000000
+    ],
+    "secondary_max_cny": 5000000000,
+    "order": "资格分组 → 营收层级 → 有来源的客户画像匹配度；高匹配标红，未核实资格标优先核验"
   }
 }

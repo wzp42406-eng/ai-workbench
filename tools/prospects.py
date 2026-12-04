@@ -17,7 +17,12 @@ from datetime import datetime, date
 from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 
-LIMIT = 3_000_000_000
+LIMIT = 5_000_000_000
+PREFERRED_MIN = 100_000_000
+PREFERRED_MAX = 2_000_000_000
+SIGNAL_WEIGHTS = {"data_complexity":2, "analysis_need":3, "operating_change":1, "team_fit":1, "region_fit":1}
+CAUTIONS = {"ipo", "large_team", "system_fit", "source_gap"}
+OLD_REVENUE_REASON = "公开营业收入超过30亿元"
 SECTORS = {'电商', '跨境电商', '零售', '连锁'}
 
 def normalize(value):
@@ -50,16 +55,19 @@ def qualify(company, now):
                         and revenue.get('scope') in ('entity','group')
                         and not revenue.get('conflicting')
                         and str(revenue.get('period')) == str(now.year - 1))
+    lower,amount,upper=(revenue.get(k) for k in ('lower_bound_cny','amount_cny','upper_bound_cny'))
+    minimum=lower if number(lower) else amount
+    invalid_range=(number(lower) and number(upper) and lower>upper) or (number(amount) and number(lower) and amount<lower) or (number(amount) and number(upper) and amount>upper)
     excluded = []
     if listing.get('status') in ('listed', 'listed_parent') and has_evidence(listing) and recent_listing:
         excluded.append('已上市或为上市集团控股主体')
-    if reliable_revenue and revenue.get('metric') == 'revenue' and number(revenue.get('amount_cny')) and revenue['amount_cny'] > LIMIT:
-        excluded.append('公开营业收入超过30亿元')
+    if reliable_revenue and not invalid_range and revenue.get('metric') == 'revenue' and number(minimum) and minimum > LIMIT:
+        excluded.append('公开营业收入超过50亿元')
     if company.get('historical_exclusion'):
-        excluded.extend(company['historical_exclusion'])
+        excluded.extend(reason for reason in company['historical_exclusion'] if reason != OLD_REVENUE_REASON)
     if excluded:
         return {'status':'excluded', 'reasons':sorted(set(excluded))}
-    reasons = []
+    reasons = ['营收上下界存在矛盾'] if invalid_range else []
     if listing.get('status') != 'unlisted' or not has_evidence(listing):
         reasons.append('上市状态或主体关系待核验')
     try:
@@ -74,14 +82,70 @@ def qualify(company, now):
     if not number(amount) and not number(upper):
         reasons.append('缺少可核对的营收上限')
     if number(upper) and upper > LIMIT:
-        reasons.append('营收区间跨越30亿元门槛')
+        reasons.append('营收区间跨越50亿元门槛')
     if revenue.get('confidence') != 'high' or revenue.get('scope') not in ('entity', 'group') or not has_evidence(revenue):
         reasons.append('营收证据或统计主体待核验')
     if revenue.get('conflicting'):
         reasons.append('营收证据存在冲突')
     if str(revenue.get('period')) != str(now.year - 1):
         reasons.append('缺少最近完整年度营收')
-    return {'status':'review' if reasons else 'eligible', 'reasons':reasons or ['未上市，最近完整年度营收不超过30亿元']}
+    return {'status':'review' if reasons else 'eligible', 'reasons':reasons or ['未上市，最近完整年度营收不超过50亿元']}
+
+def rank_company(company, now):
+    """Evidence-backed sales priority, not a conversion probability."""
+    revenue=company.get('revenue',{})
+    ids={s['id'] for s in company.get('sources',[]) if s.get('id') and public_url(s.get('url')) and s.get('kind')!='search_only'}
+    def supported(item):
+        return bool(item.get('evidence') and item.get('source_ids') and set(item['source_ids']).issubset(ids))
+    reliable=(revenue.get('metric')=='revenue' and revenue.get('confidence')=='high'
+              and revenue.get('scope') in ('entity','group') and not revenue.get('conflicting')
+              and str(revenue.get('period'))==str(now.year-1) and supported(revenue))
+    amount, upper=revenue.get('amount_cny'),revenue.get('upper_bound_cny')
+    lower=revenue.get('lower_bound_cny')
+    lo=lower if number(lower) else amount if number(amount) else None
+    hi=upper if number(upper) else amount if number(amount) else None
+    tier='unknown'
+    if reliable and lo is not None and lo>LIMIT and (hi is None or lo<=hi):
+        tier='over_limit'
+    elif reliable and lo is not None and hi is not None and lo<=hi:
+        if PREFERRED_MIN<=lo<=hi<=PREFERRED_MAX: tier='preferred'
+        elif PREFERRED_MAX<lo<=hi<=LIMIT: tier='secondary'
+        elif hi<PREFERRED_MIN: tier='small'
+        elif lo>LIMIT: tier='over_limit'
+    band_labels={'preferred':'1亿—20亿元 · 优先','secondary':'超过20亿—50亿元 · 次优先','small':'低于1亿元 · 补充','unknown':'营收分层待核验','over_limit':'超过50亿元 · 排除'}
+    fit=company.get('fit',{})
+    signals=[];seen=set()
+    for item in fit.get('signals',[]):
+        if item.get('dimension') not in seen and supported(item):
+            signals.append(item);seen.add(item['dimension'])
+    cautions=[x for x in fit.get('cautions',[]) if supported(x)]
+    score=(1 if company.get('sector') in SECTORS else 0)+sum(SIGNAL_WEIGHTS.get(x['dimension'],0) for x in signals)
+    score=max(0,score-len(cautions)*2)
+    # A high match needs a complexity/analysis signal, not region and company size alone.
+    high=score>=4 and bool(seen & {'data_complexity','analysis_need'}) and not cautions
+    level='high' if high else 'medium' if score>=3 else 'low'
+    qualification=qualify(company,now)
+    highlight=high and qualification['status']!='excluded' and tier not in ('small','over_limit')
+    return {'revenue_tier':tier,'revenue_label':band_labels[tier], 'match_level':level,
+            'match_label':{'high':'画像高匹配','medium':'画像较匹配','low':'画像待补充'}[level],
+            'match_score':score,'reasons':[x['evidence'] for x in signals],
+            'cautions':[x['evidence'] for x in cautions], 'highlight':highlight,
+            'highlight_label':('高匹配 · 优先核验' if qualification['status']=='review' else '高匹配 · 优先拓客') if highlight else ''}
+
+def refresh_rankings(report, now):
+    """Apply preference changes without pretending to have researched again."""
+    result=copy.deepcopy(report)
+    for c in result.get('companies',[]):
+        c['qualification']=qualify(c,now)
+        c['ranking']=rank_company(c,now)
+    tier_order={'preferred':0,'secondary':1,'small':2,'unknown':3,'over_limit':4}
+    result['companies'].sort(key=lambda c:({'eligible':0,'review':1,'excluded':2}[c['qualification']['status']],
+        tier_order[c['ranking']['revenue_tier']],-c['ranking']['match_score'],
+        -date.fromisoformat(c['last_seen']).toordinal(),c['name']))
+    result['ranking_policy']={'id':'2026-12-04-revenue-1-20-50','updated_at':now.isoformat(timespec='seconds'),
+        'preferred_revenue_cny':[PREFERRED_MIN,PREFERRED_MAX],'secondary_max_cny':LIMIT,
+        'order':'资格分组 → 营收层级 → 有来源的客户画像匹配度；高匹配标红，未核实资格标优先核验'}
+    return result
 
 def validate(company):
     if not isinstance(company, dict) or not isinstance(company.get('name'), str) or not company['name'].strip():
@@ -113,10 +177,24 @@ def validate(company):
     for c in company.get('contacts', []):
         if not isinstance(c,dict) or not public_url(c.get('url')):
             raise ValueError('触达入口必须为公开网页链接')
-    for key in ('amount_cny', 'upper_bound_cny'):
+    for key in ('amount_cny', 'upper_bound_cny', 'lower_bound_cny'):
         n=company['revenue'].get(key)
         if n is not None and not number(n):
             raise ValueError('营收金额必须为非负有限数值或null')
+    revenue=company['revenue']
+    lower,amount,upper=(revenue.get(k) for k in ('lower_bound_cny','amount_cny','upper_bound_cny'))
+    if (number(lower) and number(upper) and lower>upper) or (number(amount) and number(lower) and amount<lower) or (number(amount) and number(upper) and amount>upper):
+        raise ValueError('营收上下界或金额相互矛盾')
+    for key,allowed in (('signals',set(SIGNAL_WEIGHTS)),('cautions',CAUTIONS)):
+        items=company['fit'].get(key,[])
+        if not isinstance(items,list):
+            raise ValueError(key+'必须为带来源的列表')
+        for item in items:
+            if not isinstance(item,dict) or item.get('dimension' if key=='signals' else 'kind') not in allowed or not isinstance(item.get('evidence'),str) or not item['evidence'].strip():
+                raise ValueError('画像信号或风险标注格式无效')
+            refs=item.get('source_ids')
+            if not isinstance(refs,list) or not refs or not all(isinstance(v,str) for v in refs) or not set(refs).issubset(ids):
+                raise ValueError('画像判断必须引用已有来源')
     for key in ('listing','revenue'):
         refs=company[key].get('source_ids',[])
         if not isinstance(refs,list) or not all(isinstance(v,str) for v in refs) or not set(refs).issubset(ids):
@@ -177,15 +255,13 @@ def merge_report(previous, research, now):
         c['qualification']=qualify(c,now)
     if len({c['id'] for c in records}) != len(records):
         raise ValueError('企业ID重复，请核对主体身份后再发布')
-    priority={'high':0,'medium':1,'low':2}
-    records.sort(key=lambda c:({'eligible':0,'review':1,'excluded':2}[c['qualification']['status']],priority.get(c.get('fit',{}).get('priority'),2),-date.fromisoformat(c['last_seen']).toordinal(),c['name']))
     queries=research.get('queries',[])
     result.update(schema_version=1,date=now.date().isoformat(),generated_at=stamp,companies=records)
     result['run']={'status':research.get('status','success'),'attempted_at':stamp,
                    'new_count':len(new_ids),'updated_count':len(updated_ids),'query_count':len(queries),
                    'queries':queries,'source_count':len({s['url'] for c in incoming for s in c.get('sources',[])}),
                    'summary':research.get('summary',''),'errors':research.get('errors',[])}
-    return result
+    return refresh_rankings(result,now)
 
 def atomic_write(path, value):
     path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)

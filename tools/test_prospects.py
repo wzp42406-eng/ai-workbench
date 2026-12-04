@@ -4,7 +4,7 @@ import unittest
 from datetime import datetime
 from zoneinfo import ZoneInfo
 try:
-    from prospects import qualify, merge_report
+    from prospects import qualify, merge_report, rank_company, refresh_rankings
 except ImportError:
     qualify = merge_report = None
 
@@ -22,14 +22,14 @@ class ProspectsTests(unittest.TestCase):
     def setUp(self):
         self.assertTrue(callable(qualify), 'prospects qualifier is not implemented')
     def test_threshold_boundary_and_listed_exclusion(self):
-        c=company(); c['revenue']['amount_cny']=3000000000
+        c=company(); c['revenue']['amount_cny']=5000000000
         self.assertEqual(qualify(c,NOW)['status'],'eligible')
-        c['revenue']['amount_cny']=3000000001
+        c['revenue']['amount_cny']=5000000001
         self.assertEqual(qualify(c,NOW)['status'],'excluded')
         c=company(); c['listing']['status']='listed'
         self.assertEqual(qualify(c,NOW)['status'],'excluded')
     def test_unknown_gmv_sales_and_old_revenue_are_not_qualified(self):
-        for patch in ({'amount_cny':None},{'metric':'gmv'},{'metric':'sales'},{'period':'2024'},{'scope':'unknown'},{'confidence':'low'},{'upper_bound_cny':5000000000}):
+        for patch in ({'amount_cny':None},{'metric':'gmv'},{'metric':'sales'},{'period':'2024'},{'scope':'unknown'},{'confidence':'low'},{'upper_bound_cny':6000000000}):
             c=company(); c['revenue'].update(patch)
             self.assertEqual(qualify(c,NOW)['status'],'review',patch)
         c=company();c['listing']['status']='unknown'
@@ -105,6 +105,57 @@ class ProspectsTests(unittest.TestCase):
         a=company('甲有限公司');a['credit_code']='未知'
         b=company('乙有限公司');b['credit_code']='未知'
         with self.assertRaises(ValueError):merge_report({}, {'companies':[a,b]}, NOW)
+    def test_revenue_priority_boundaries(self):
+        for amount,tier in ((99999999,'small'),(100000000,'preferred'),(2000000000,'preferred'),(2000000001,'secondary'),(5000000000,'secondary')):
+            c=company();c['revenue']['amount_cny']=amount
+            self.assertEqual(rank_company(c,NOW)['revenue_tier'],tier)
+    def test_gmv_old_and_cross_band_ranges_do_not_get_preferred_tier(self):
+        for patch in ({'metric':'gmv'},{'period':'2024'},{'amount_cny':None,'upper_bound_cny':900000000},{'upper_bound_cny':3000000000}):
+            c=company();c['revenue'].update(patch)
+            self.assertEqual(rank_company(c,NOW)['revenue_tier'],'unknown')
+    def test_matching_requires_source_backed_signals_not_model_priority(self):
+        c=company();c['fit']['priority']='high'
+        self.assertFalse(rank_company(c,NOW)['highlight'])
+        c['fit']['signals']=[{'dimension':'data_complexity','evidence':'多平台与海外仓','source_ids':['s1']},{'dimension':'operating_change','evidence':'新增线上渠道','source_ids':['s1']}]
+        self.assertTrue(rank_company(c,NOW)['highlight'])
+        c['sources'][0]['kind']='search_only'
+        self.assertFalse(rank_company(c,NOW)['highlight'])
+    def test_high_match_review_is_explicit_and_excluded_never_highlighted(self):
+        c=company();c['fit']['signals']=[{'dimension':'analysis_need','evidence':'公开访谈提到跨平台核算需求','source_ids':['s1']}]
+        c['listing']['status']='unknown'
+        self.assertEqual(rank_company(c,NOW)['highlight_label'],'高匹配 · 优先核验')
+        c['listing']['status']='listed'
+        self.assertFalse(rank_company(c,NOW)['highlight'])
+    def test_preferred_revenue_then_matching_order(self):
+        a=company('普通画像');b=company('高匹配画像');big=company('大体量高匹配')
+        b['fit']['signals']=[{'dimension':'analysis_need','evidence':'有经营分析需求线索','source_ids':['s1']}]
+        big['fit']['signals']=copy.deepcopy(b['fit']['signals']);big['revenue']['amount_cny']=4000000000
+        report=merge_report({}, {'companies':[big,a,b]},NOW)
+        self.assertEqual([c['name'] for c in report['companies']],['高匹配画像','普通画像','大体量高匹配'])
+    def test_old_30_billion_gate_does_not_override_new_policy(self):
+        c=company();c['revenue']['amount_cny']=4000000000;c['historical_exclusion']=['公开营业收入超过30亿元']
+        self.assertEqual(qualify(c,NOW)['status'],'eligible')
+        c['historical_exclusion'].append('已上市或为上市集团控股主体')
+        self.assertEqual(qualify(c,NOW)['status'],'excluded')
+    def test_policy_refresh_does_not_fake_new_research(self):
+        report=merge_report({}, {'companies':[company()]},NOW)
+        before=copy.deepcopy(report)
+        refreshed=refresh_rankings(report,NOW)
+        self.assertEqual(refreshed['generated_at'],before['generated_at'])
+        self.assertEqual(refreshed['run'],before['run'])
+        self.assertEqual(refreshed['companies'][0]['last_verified'],before['companies'][0]['last_verified'])
+    def test_unsupported_fit_signal_is_rejected(self):
+        c=company();c['fit']['signals']=[{'dimension':'data_complexity','evidence':'复杂','source_ids':['absent']}]
+        with self.assertRaises(ValueError):merge_report({}, {'companies':[c]},NOW)
+    def test_reliable_lower_bound_over_50_is_excluded_and_not_red(self):
+        for upper in (None,7000000000):
+            c=company();c['revenue'].update(amount_cny=None,lower_bound_cny=6000000000,upper_bound_cny=upper)
+            c['fit']['signals']=[{'dimension':'analysis_need','evidence':'经营分析需求','source_ids':['s1']}]
+            self.assertEqual(qualify(c,NOW)['status'],'excluded')
+            self.assertFalse(rank_company(c,NOW)['highlight'])
+    def test_contradictory_revenue_bounds_rejected(self):
+        c=company();c['revenue'].update(amount_cny=None,lower_bound_cny=6000000000,upper_bound_cny=4000000000)
+        with self.assertRaises(ValueError):merge_report({}, {'companies':[c]},NOW)
     def test_distinct_legal_entities_do_not_merge_on_shared_brand(self):
         a=company('甲有限公司');a['brands']=['同品牌']
         b=company('乙有限公司');b['brands']=['同品牌']
