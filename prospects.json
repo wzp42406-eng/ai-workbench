@@ -1,0 +1,550 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-04",
+  "generated_at": "2026-12-04T15:40:53+08:00",
+  "companies": [
+    {
+      "name": "伟龙食品有限公司",
+      "sector": "电商",
+      "city": "山东济宁",
+      "business": "饼干等休闲食品生产销售，传统商超渠道与电商并行。",
+      "scale": "报道提到4个工厂、1100余名员工；现时规模需确认。",
+      "channels": [
+        "拼多多",
+        "线下商超",
+        "出口"
+      ],
+      "brands": [
+        "伟龙食品"
+      ],
+      "aliases": [],
+      "sources": [
+        {
+          "id": "wl-news",
+          "url": "https://finance.sina.com.cn/jjxw/2026-02-03/doc-inhknavw7780614.shtml",
+          "title": "一款饼干卖出百万盒，拼多多如何留住童年味道",
+          "publisher": "齐鲁晚报/新浪财经",
+          "kind": "media",
+          "published_at": "2026-02-03",
+          "accessed_at": "2026-12-04"
+        },
+        {
+          "id": "wl-trade",
+          "url": "https://www.tyjzk.com/article/60482.html",
+          "title": "山东国货小饼干线上转型报道",
+          "publisher": "糖烟酒周刊",
+          "kind": "media",
+          "published_at": null,
+          "accessed_at": "2026-12-04",
+          "note": "2025年数字为品牌销售额"
+        }
+      ],
+      "contacts": [],
+      "listing": {
+        "status": "unknown",
+        "as_of": "2026-12-04",
+        "evidence": "经营主体为伟龙食品；不能因同音而当成港股上市的卫龙美味。当前上市状态仍待独立核验。",
+        "source_ids": [
+          "wl-news"
+        ]
+      },
+      "revenue": {
+        "amount_cny": 520000000,
+        "upper_bound_cny": null,
+        "period": null,
+        "metric": "revenue",
+        "confidence": "medium",
+        "scope": "group",
+        "source_ids": [
+          "wl-news",
+          "wl-trade"
+        ],
+        "evidence": "齐鲁晚报记载过年营业总收入5.2亿元，但未明确对应2025完整年度；另一报道2025年数字是品牌销售额，不能直接视作该法人营收。"
+      },
+      "fit": {
+        "priority": "high",
+        "reason": "从传统商超增加电商渠道，适合先验证渠道与规格利润。",
+        "pain_hypotheses": [
+          "比较线下、电商专供规格的净销售额和贡献利润。",
+          "统一商品、规格、渠道与退款费用口径。"
+        ],
+        "validation_question": "电商专供规格和商超规格，目前能在一张表中比较贡献利润吗？",
+        "opener": "看到伟龙在发展电商专供规格，想了解现在跨渠道的商品利润是如何比较的。"
+      },
+      "id": "co-c5a98944c1b88f7c",
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-04",
+      "last_verified": "2026-12-04",
+      "qualification": {
+        "status": "review",
+        "reasons": [
+          "上市状态或主体关系待核验",
+          "营收证据或统计主体待核验",
+          "缺少最近完整年度营收"
+        ]
+      }
+    },
+    {
+      "name": "四川省老邻居连锁股份有限公司",
+      "sector": "连锁",
+      "city": "四川成都",
+      "business": "社区连锁门店、线上销售与社会配送。",
+      "scale": "主管部门报道智慧云仓配送能力可覆盖1500家门店；这不等于自有门店数。",
+      "channels": [
+        "实体门店",
+        "线上销售",
+        "社会配送"
+      ],
+      "brands": [
+        "老邻居"
+      ],
+      "aliases": [
+        "四川省老邻居商贸连锁有限责任公司"
+      ],
+      "sources": [
+        {
+          "id": "llj-gov",
+          "url": "https://www.sccoop.com.cn/go-a1309067.htm",
+          "title": "四川省老邻居连锁股份有限公司介绍",
+          "publisher": "四川省供销社",
+          "kind": "government",
+          "published_at": "2026-03-10",
+          "accessed_at": "2026-12-04"
+        },
+        {
+          "id": "llj-cloud",
+          "url": "https://www.sccoop.com.cn/go-a1317435.htm",
+          "title": "从深夜便利店看社有企业转型",
+          "publisher": "四川省供销社/中华合作时报",
+          "kind": "government",
+          "published_at": "2026-05-20",
+          "accessed_at": "2026-12-04"
+        },
+        {
+          "id": "llj-2025",
+          "url": "https://www.sichuancoopig.com/shows/10/599.html",
+          "title": "2025年度总结与2026年部署大会",
+          "publisher": "四川省供销投资集团",
+          "kind": "official",
+          "published_at": "2026-03-30",
+          "accessed_at": "2026-12-04"
+        }
+      ],
+      "contacts": [
+        {
+          "label": "公司官网（核对公开合作入口）",
+          "url": "https://www.scllj.com/",
+          "kind": "official"
+        }
+      ],
+      "listing": {
+        "status": "unknown",
+        "as_of": "2026-12-04",
+        "evidence": "2026年3月公司材料称进入上市培育阶段，不能据此确认12月仍未上市；需复核最新上市进程。",
+        "source_ids": [
+          "llj-gov"
+        ]
+      },
+      "revenue": {
+        "amount_cny": null,
+        "upper_bound_cny": null,
+        "period": "2025",
+        "metric": "revenue",
+        "confidence": "low",
+        "scope": "group",
+        "source_ids": [
+          "llj-2025"
+        ],
+        "evidence": "公司2025总结披露合并营收增长7.54%，未给出绝对金额，无法判断是否超过30亿元。"
+      },
+      "fit": {
+        "priority": "high",
+        "reason": "仓配、门店与线上销售联动，存在可验证的跨环节分析场景。",
+        "pain_hypotheses": [
+          "核对门店、仓配和线上订单的同口径经营表现。",
+          "验证冷链损耗、缺货及补货效率的统计方式。"
+        ],
+        "validation_question": "现有数字化系统能否直接给出门店到商品的损耗、毛利和补货分析？",
+        "opener": "看到老邻居在推进智慧云仓和多渠道经营，想了解现有系统的经营分析覆盖到了哪一层。"
+      },
+      "id": "co-334122432a6f4a3f",
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-04",
+      "last_verified": "2026-12-04",
+      "qualification": {
+        "status": "review",
+        "reasons": [
+          "上市状态或主体关系待核验",
+          "缺少可核对的营收上限",
+          "营收证据或统计主体待核验"
+        ]
+      }
+    },
+    {
+      "name": "杭州白昼与梦生物科技有限公司",
+      "sector": "电商",
+      "city": "浙江杭州",
+      "business": "运营馥郁满铺，布局护肤、香氛及线下体验门店。",
+      "scale": "2026年融资报道与线下扩店信息；门店现数需核验。",
+      "channels": [
+        "线上电商",
+        "线下门店"
+      ],
+      "brands": [
+        "馥郁满铺",
+        "AromeManpo"
+      ],
+      "aliases": [],
+      "sources": [
+        {
+          "id": "fy-jm",
+          "url": "https://www.jiemian.com/article/15386553.html",
+          "title": "馥郁满铺渠道与融资分析",
+          "publisher": "界面新闻/JMedia",
+          "kind": "media",
+          "published_at": null,
+          "accessed_at": "2026-12-04"
+        },
+        {
+          "id": "fy-sina",
+          "url": "https://finance.sina.cn/2026-05-14/detail-inhxvpqq8836309.d.html?cid=76524&node_id=76524&vt=4",
+          "title": "颖通控股投资馥郁满铺",
+          "publisher": "界面新闻/新浪",
+          "kind": "search_only",
+          "published_at": "2026-05-14",
+          "accessed_at": "2026-12-04",
+          "note": "仅搜索摘要可读，正文未成功打开"
+        },
+        {
+          "id": "fy-36kr",
+          "url": "https://36kr.com/p/3832924137138057",
+          "title": "馥郁满铺B轮融资与全渠道GMV",
+          "publisher": "36氪",
+          "kind": "search_only",
+          "published_at": "2026-06-01",
+          "accessed_at": "2026-12-04",
+          "note": "原网页安全检测，仅搜索摘要可读"
+        }
+      ],
+      "contacts": [],
+      "listing": {
+        "status": "unknown",
+        "as_of": "2026-12-04",
+        "evidence": "公开融资信息显示颖通取得15%股权；少数股权投资不等于该主体已上市或受上市公司控股。仍需核对最新股权及上市状态。",
+        "source_ids": [
+          "fy-jm"
+        ]
+      },
+      "revenue": {
+        "amount_cny": null,
+        "upper_bound_cny": null,
+        "period": "2025",
+        "metric": "gmv",
+        "confidence": "low",
+        "scope": "unknown",
+        "source_ids": [
+          "fy-jm",
+          "fy-sina",
+          "fy-36kr"
+        ],
+        "evidence": "2025年约6亿元的公开数字为GMV；另有当前年营收约5亿元的采访自述，未明确年度和法人范围，未用于确认资格。"
+      },
+      "fit": {
+        "priority": "high",
+        "reason": "线上经营与线下门店扩张并行，可验证渠道贡献和店效。",
+        "pain_hypotheses": [
+          "比较线上投放与线下门店的贡献利润。",
+          "核对会员复购、商品组合与门店库存周转。"
+        ],
+        "validation_question": "目前如何判断新门店带来的增量，以及对线上复购的影响？",
+        "opener": "看到品牌在扩展线下体验店，想了解线上和门店的经营数据现在如何一起看。"
+      },
+      "id": "co-729da55c741f9d37",
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-04",
+      "last_verified": "2026-12-04",
+      "qualification": {
+        "status": "review",
+        "reasons": [
+          "上市状态或主体关系待核验",
+          "GMV、销售额不能替代营业收入",
+          "缺少可核对的营收上限",
+          "营收证据或统计主体待核验"
+        ]
+      }
+    },
+    {
+      "name": "浙江天齐国际贸易集团有限公司",
+      "sector": "跨境电商",
+      "city": "浙江宁波",
+      "business": "多品类跨境 B2C，覆盖电商平台、独立站与海外仓。",
+      "scale": "旧招聘页150–500人，新招聘页自述全球逾1000人；统计主体和时间待核对。",
+      "channels": [
+        "Amazon",
+        "Shopify",
+        "Wayfair",
+        "Shopee",
+        "Lazada",
+        "TikTok",
+        "Temu"
+      ],
+      "brands": [],
+      "aliases": [],
+      "sources": [
+        {
+          "id": "tq-campus",
+          "url": "https://www.dooynet.com/company/view/id/521991",
+          "title": "天齐集团单位介绍",
+          "publisher": "高校就业平台",
+          "kind": "employer_statement",
+          "published_at": null,
+          "accessed_at": "2026-12-04"
+        },
+        {
+          "id": "tq-boss",
+          "url": "https://m.zhipin.com/companys/693593a791936f9e1Xd82tm0FVA~.html",
+          "title": "天齐集团招聘与公司简介",
+          "publisher": "BOSS直聘",
+          "kind": "employer_statement",
+          "published_at": null,
+          "accessed_at": "2026-12-04"
+        },
+        {
+          "id": "tq-zhaopin",
+          "url": "https://www.zhaopin.com/companydetail/CZ347382730.htm",
+          "title": "天齐集团公司介绍",
+          "publisher": "智联招聘",
+          "kind": "employer_statement",
+          "published_at": null,
+          "accessed_at": "2026-12-04"
+        }
+      ],
+      "contacts": [],
+      "listing": {
+        "status": "unknown",
+        "as_of": "2026-12-04",
+        "evidence": "未取得可确认该经营主体当前未上市的直接证据；勿与天齐锂业混淆。",
+        "source_ids": [
+          "tq-campus"
+        ]
+      },
+      "revenue": {
+        "amount_cny": null,
+        "upper_bound_cny": null,
+        "period": null,
+        "metric": "sales",
+        "confidence": "low",
+        "scope": "group",
+        "source_ids": [
+          "tq-campus",
+          "tq-boss",
+          "tq-zhaopin"
+        ],
+        "conflicting": true,
+        "evidence": "页面分别出现销售额超5亿元、年均超2亿美元销售额及数十亿元产值；未见同年度、同主体营业收入及明确上限。"
+      },
+      "fit": {
+        "priority": "high",
+        "reason": "跨平台、多仓与多品类使核算维度较多。",
+        "pain_hypotheses": [
+          "核对平台结算、广告、退款与汇率后的 SKU 贡献利润。",
+          "识别海外仓库存周转和跨渠道滞销风险。"
+        ],
+        "validation_question": "不同平台和海外仓的数据，现在按什么粒度对账、分摊费用？",
+        "opener": "看到贵司覆盖多个平台和海外仓，想了解目前跨平台经营分析是怎样统一口径的。"
+      },
+      "id": "co-bf6fc77dd2c9e46f",
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-04",
+      "last_verified": "2026-12-04",
+      "qualification": {
+        "status": "review",
+        "reasons": [
+          "上市状态或主体关系待核验",
+          "GMV、销售额不能替代营业收入",
+          "缺少可核对的营收上限",
+          "营收证据或统计主体待核验",
+          "营收证据存在冲突",
+          "缺少最近完整年度营收"
+        ]
+      }
+    },
+    {
+      "name": "沃谷果蔬好超市（北京）有限公司",
+      "sector": "零售",
+      "city": "北京",
+      "business": "果蔬好品牌相关生鲜零售经营主体；集团与各门店法人关系尚待核对。",
+      "scale": "较早行业报道记载品牌在北京、天津、杭州运营多家门店，当前数量未知。",
+      "channels": [
+        "线下生鲜超市"
+      ],
+      "brands": [
+        "果蔬好"
+      ],
+      "aliases": [],
+      "sources": [
+        {
+          "id": "gsh-gov",
+          "url": "https://scjgj.beijing.gov.cn/zwxx/gs/spzlgs/202404/P020240430684442660493.pdf",
+          "title": "食品抽检公开名单（经营主体名称）",
+          "publisher": "北京市市场监管局",
+          "kind": "government",
+          "published_at": "2024-04-30",
+          "accessed_at": "2026-12-04"
+        },
+        {
+          "id": "gsh-retail",
+          "url": "https://www.10100.com/article/39006840",
+          "title": "果蔬好品类与鲜度管理报道",
+          "publisher": "大数跨境/转载行业报道",
+          "kind": "media",
+          "published_at": null,
+          "accessed_at": "2026-12-04"
+        }
+      ],
+      "contacts": [],
+      "listing": {
+        "status": "unknown",
+        "as_of": "2026-12-04",
+        "evidence": "待核对品牌、门店主体、母公司关系以及境内外上市状态。",
+        "source_ids": [
+          "gsh-gov"
+        ]
+      },
+      "revenue": {
+        "amount_cny": null,
+        "upper_bound_cny": null,
+        "period": null,
+        "metric": "unknown",
+        "confidence": "low",
+        "scope": "unknown",
+        "source_ids": [
+          "gsh-gov"
+        ],
+        "evidence": "未取得该法人或相关集团最近完整年度营业收入；门店日销售额不能外推为集团年营收。"
+      },
+      "fit": {
+        "priority": "medium",
+        "reason": "鲜度、商品结构和门店周转适合先做经营问题访谈。",
+        "pain_hypotheses": [
+          "核对商品进销存、鲜度损耗与门店贡献利润。",
+          "比较不同门店品类结构与周转。"
+        ],
+        "validation_question": "鲜度损耗和商品毛利在各门店之间，是否采用一致统计口径？",
+        "opener": "想了解贵司在做生鲜品类分析时，如何同时看周转、损耗和毛利。"
+      },
+      "id": "co-2723680736afe07e",
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-04",
+      "last_verified": "2026-12-04",
+      "qualification": {
+        "status": "review",
+        "reasons": [
+          "上市状态或主体关系待核验",
+          "GMV、销售额不能替代营业收入",
+          "缺少可核对的营收上限",
+          "营收证据或统计主体待核验",
+          "缺少最近完整年度营收"
+        ]
+      }
+    },
+    {
+      "name": "深圳市三态电子商务股份有限公司",
+      "sector": "跨境电商",
+      "city": "广东深圳",
+      "business": "跨境出口电商零售及物流。",
+      "scale": "2025年营业收入约16.92亿元。",
+      "channels": [
+        "海外电商平台",
+        "跨境物流"
+      ],
+      "brands": [],
+      "aliases": [],
+      "sources": [
+        {
+          "id": "st-annual",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-04-29/1225242582.PDF",
+          "title": "三态股份2025年年度报告",
+          "publisher": "巨潮资讯/公司披露",
+          "kind": "disclosure",
+          "published_at": "2026-04-29",
+          "accessed_at": "2026-12-04"
+        }
+      ],
+      "contacts": [],
+      "listing": {
+        "status": "listed",
+        "as_of": "2026-12-04",
+        "evidence": "创业板上市公司三态股份（301558），按规则排除。",
+        "source_ids": [
+          "st-annual"
+        ]
+      },
+      "revenue": {
+        "amount_cny": 1692000000,
+        "upper_bound_cny": null,
+        "period": "2025",
+        "metric": "revenue",
+        "confidence": "high",
+        "scope": "group",
+        "source_ids": [
+          "st-annual"
+        ],
+        "evidence": "年度报告披露营业收入约16.92亿元；金额低于门槛仍因已上市排除。"
+      },
+      "fit": {
+        "priority": "low",
+        "reason": "已上市，不进入拓客候选。",
+        "pain_hypotheses": [],
+        "validation_question": "",
+        "opener": ""
+      },
+      "id": "co-4fdf797ec5475b34",
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-04",
+      "last_verified": "2026-12-04",
+      "qualification": {
+        "status": "excluded",
+        "reasons": [
+          "已上市或为上市集团控股主体"
+        ]
+      }
+    }
+  ],
+  "run": {
+    "status": "partial",
+    "attempted_at": "2026-12-04T15:40:53+08:00",
+    "new_count": 6,
+    "updated_count": 0,
+    "query_count": 15,
+    "queries": [
+      "电商 跨境电商 零售 连锁 企业 年营收 5亿元 2025 2026 非上市",
+      "跨境电商 营收 亿元 未上市 2025 2026",
+      "浙江天齐国际贸易集团 官网 营收",
+      "2025 电商 营业收入 未上市",
+      "2025 跨境电商 营业收入 10亿元 公司",
+      "2025 连锁 营业收入 未上市",
+      "2025 伟龙食品 官网 营业收入",
+      "2026 馥郁满铺 官网 公司",
+      "金好来 超市 官网 2025 销售额 门店",
+      "2026 果蔬好 超市 官方 门店 营收",
+      "2026 乐尔乐 超市 官网 公司 营收",
+      "北京果蔬好 官网 公司",
+      "老邻居 2025 营业收入",
+      "伟龙食品 上市 股票 2026",
+      "浙江天齐 国际贸易 上市 股票"
+    ],
+    "source_count": 14,
+    "summary": "首轮覆盖四类行业，按主体交叉核对公开报道、企业招聘介绍、主管部门与年报。候选的营收年度/上限或上市身份仍有缺口；首轮不将任何待核验记录伪装为已合格。",
+    "errors": [
+      "部分官网、36氪及新浪移动页正文无法读取；仅摘要信息未用于确认资格。",
+      "候选境内外最新上市/股权关系与2025营业收入上限尚未完成核验。"
+    ]
+  },
+  "schedule": {
+    "label": "每天 08:30 · Codex 定时检索（需此 Mac 上的 Codex 可运行）",
+    "timezone": "Asia/Shanghai",
+    "automation_id": "automation",
+    "runner": "codex_desktop"
+  }
+}
