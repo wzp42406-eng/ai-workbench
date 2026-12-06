@@ -1,126 +1,14 @@
 {
   "schema_version": 1,
-  "date": "2026-12-04",
-  "generated_at": "2026-12-04T15:40:53+08:00",
+  "date": "2026-12-07",
+  "generated_at": "2026-12-07T07:25:41+08:00",
   "companies": [
-    {
-      "name": "伟龙食品有限公司",
-      "sector": "电商",
-      "city": "山东济宁",
-      "business": "饼干等休闲食品生产销售，传统商超渠道与电商并行。",
-      "scale": "报道提到4个工厂、1100余名员工；现时规模需确认。",
-      "channels": [
-        "拼多多",
-        "线下商超",
-        "出口"
-      ],
-      "brands": [
-        "伟龙食品"
-      ],
-      "aliases": [],
-      "sources": [
-        {
-          "id": "wl-news",
-          "url": "https://finance.sina.com.cn/jjxw/2026-02-03/doc-inhknavw7780614.shtml",
-          "title": "一款饼干卖出百万盒，拼多多如何留住童年味道",
-          "publisher": "齐鲁晚报/新浪财经",
-          "kind": "media",
-          "published_at": "2026-02-03",
-          "accessed_at": "2026-12-04"
-        },
-        {
-          "id": "wl-trade",
-          "url": "https://www.tyjzk.com/article/60482.html",
-          "title": "山东国货小饼干线上转型报道",
-          "publisher": "糖烟酒周刊",
-          "kind": "media",
-          "published_at": null,
-          "accessed_at": "2026-12-04",
-          "note": "2025年数字为品牌销售额"
-        }
-      ],
-      "contacts": [],
-      "listing": {
-        "status": "unknown",
-        "as_of": "2026-12-04",
-        "evidence": "经营主体为伟龙食品；不能因同音而当成港股上市的卫龙美味。当前上市状态仍待独立核验。",
-        "source_ids": [
-          "wl-news"
-        ]
-      },
-      "revenue": {
-        "amount_cny": 520000000,
-        "upper_bound_cny": null,
-        "period": null,
-        "metric": "revenue",
-        "confidence": "medium",
-        "scope": "group",
-        "source_ids": [
-          "wl-news",
-          "wl-trade"
-        ],
-        "evidence": "齐鲁晚报记载过年营业总收入5.2亿元，但未明确对应2025完整年度；另一报道2025年数字是品牌销售额，不能直接视作该法人营收。"
-      },
-      "fit": {
-        "priority": "high",
-        "reason": "从传统商超增加电商渠道，适合先验证渠道与规格利润。",
-        "pain_hypotheses": [
-          "比较线下、电商专供规格的净销售额和贡献利润。",
-          "统一商品、规格、渠道与退款费用口径。"
-        ],
-        "validation_question": "电商专供规格和商超规格，目前能在一张表中比较贡献利润吗？",
-        "opener": "看到伟龙在发展电商专供规格，想了解现在跨渠道的商品利润是如何比较的。",
-        "signals": [
-          {
-            "dimension": "data_complexity",
-            "evidence": "商超、电商与出口并行，涉及多渠道和多规格商品。",
-            "source_ids": [
-              "wl-news"
-            ]
-          },
-          {
-            "dimension": "operating_change",
-            "evidence": "报道记载电商扩展至4家旗舰店，并推出平台专供规格。",
-            "source_ids": [
-              "wl-news"
-            ]
-          }
-        ],
-        "cautions": []
-      },
-      "id": "co-c5a98944c1b88f7c",
-      "first_seen": "2026-12-04",
-      "last_seen": "2026-12-04",
-      "last_verified": "2026-12-04",
-      "qualification": {
-        "status": "review",
-        "reasons": [
-          "上市状态或主体关系待核验",
-          "营收证据或统计主体待核验",
-          "缺少最近完整年度营收"
-        ]
-      },
-      "ranking": {
-        "revenue_tier": "unknown",
-        "revenue_label": "营收分层待核验",
-        "match_level": "high",
-        "match_label": "画像高匹配",
-        "match_score": 4,
-        "reasons": [
-          "商超、电商与出口并行，涉及多渠道和多规格商品。",
-          "报道记载电商扩展至4家旗舰店，并推出平台专供规格。"
-        ],
-        "cautions": [],
-        "highlight": true,
-        "highlight_label": "高匹配 · 优先核验"
-      }
-    },
     {
       "name": "杭州白昼与梦生物科技有限公司",
       "sector": "电商",
       "city": "浙江杭州",
       "business": "运营馥郁满铺，布局护肤、香氛及线下体验门店。",
-      "scale": "2026年融资报道与线下扩店信息；门店现数需核验。",
+      "scale": "界面转载报道：截至2026-06落地5家直营店，2026-09北京700平方米旗舰店开业；扩店计划不作实际门店数。",
       "channels": [
         "线上电商",
         "线下门店"
@@ -138,7 +26,7 @@
           "publisher": "界面新闻/JMedia",
           "kind": "media",
           "published_at": null,
-          "accessed_at": "2026-12-04"
+          "accessed_at": "2026-12-07"
         },
         {
           "id": "fy-sina",
@@ -164,7 +52,7 @@
       "contacts": [],
       "listing": {
         "status": "unknown",
-        "as_of": "2026-12-04",
+        "as_of": "2026-12-07",
         "evidence": "公开融资信息显示颖通取得15%股权；少数股权投资不等于该主体已上市或受上市公司控股。仍需核对最新股权及上市状态。",
         "source_ids": [
           "fy-jm"
@@ -182,7 +70,7 @@
           "fy-sina",
           "fy-36kr"
         ],
-        "evidence": "2025年约6亿元的公开数字为GMV；另有当前年营收约5亿元的采访自述，未明确年度和法人范围，未用于确认资格。"
+        "evidence": "本轮重读报道中的约6亿元仍为GMV线索，未提供2025年度该法人营业收入。其他5亿元采访自述缺年度与范围，均不填营收金额。"
       },
       "fit": {
         "priority": "high",
@@ -203,7 +91,7 @@
           },
           {
             "dimension": "operating_change",
-            "evidence": "融资后加快线下布局，存在新增门店投入线索。",
+            "evidence": "报道记载2026-09北京旗舰店开业，线上经营同时推进线下体验门店。",
             "source_ids": [
               "fy-jm"
             ]
@@ -213,8 +101,8 @@
       },
       "id": "co-729da55c741f9d37",
       "first_seen": "2026-12-04",
-      "last_seen": "2026-12-04",
-      "last_verified": "2026-12-04",
+      "last_seen": "2026-12-07",
+      "last_verified": "2026-12-07",
       "qualification": {
         "status": "review",
         "reasons": [
@@ -232,11 +120,300 @@
         "match_score": 4,
         "reasons": [
           "护肤、香氛产品覆盖线上销售和线下体验门店。",
-          "融资后加快线下布局，存在新增门店投入线索。"
+          "报道记载2026-09北京旗舰店开业，线上经营同时推进线下体验门店。"
         ],
         "cautions": [],
         "highlight": true,
         "highlight_label": "高匹配 · 优先核验"
+      }
+    },
+    {
+      "name": "深圳市几素科技有限公司",
+      "credit_code": null,
+      "aliases": [],
+      "brands": [
+        "几素",
+        "JisuLife"
+      ],
+      "sector": "跨境电商",
+      "city": "广东深圳",
+      "business": "便携风扇等小家电品牌，通过国内电商、海外电商及零售渠道销售。",
+      "scale": "官网2025历程自述全球入驻线下门店超2万家、累计出货超6000万台；渠道网点不等于自营门店，员工规模未知。",
+      "channels": [
+        "天猫",
+        "京东",
+        "抖音",
+        "有赞官方商城",
+        "Amazon",
+        "海外线下零售"
+      ],
+      "sources": [
+        {
+          "id": "js-brand",
+          "url": "https://www.jisulife.com.cn/brand-story",
+          "title": "几素品牌故事与发展历程",
+          "publisher": "几素官网",
+          "kind": "official",
+          "published_at": null,
+          "accessed_at": "2026-12-07"
+        },
+        {
+          "id": "js-contact",
+          "url": "https://www.jisulife.com.cn/contact-us",
+          "title": "几素官方联系资料与购买渠道",
+          "publisher": "几素官网",
+          "kind": "official",
+          "published_at": null,
+          "accessed_at": "2026-12-07"
+        },
+        {
+          "id": "js-privacy",
+          "url": "https://www.jisulife.com.cn/privacy-policy",
+          "title": "几素网站运营主体说明",
+          "publisher": "几素官网",
+          "kind": "official",
+          "published_at": null,
+          "accessed_at": "2026-12-07"
+        },
+        {
+          "id": "js-gov",
+          "url": "https://scjgj.sh.gov.cn/923/20261130/2c984a72a21a8de301a22bc3c08718eb.html",
+          "title": "2026年上海市加湿器产品质量监督抽查结果（JisuLife标称生产者）",
+          "publisher": "上海市市场监督管理局",
+          "kind": "government",
+          "published_at": "2026-11-30",
+          "accessed_at": "2026-12-07"
+        },
+        {
+          "id": "js-interview",
+          "url": "https://finance.sina.com.cn/wm/2025-05-25/doc-inexuunc0748318.shtml",
+          "title": "90后广东人创业卖小风扇，年销超10亿",
+          "publisher": "天下网商/新浪财经",
+          "kind": "media",
+          "published_at": "2025-05-25",
+          "accessed_at": "2026-12-07"
+        }
+      ],
+      "contacts": [
+        {
+          "label": "官方销售、渠道及市场合作入口",
+          "url": "https://www.jisulife.com.cn/contact-us"
+        }
+      ],
+      "listing": {
+        "status": "unknown",
+        "as_of": "2026-12-07",
+        "evidence": "官网提供深圳经营地址；上海市监公告将JisuLife产品生产者列为深圳市几素科技有限公司，支持品牌与主体关联。最新股权和境内外上市状态未完成穿透核验，不能据未搜到认定未上市。",
+        "source_ids": [
+          "js-contact",
+          "js-gov"
+        ]
+      },
+      "revenue": {
+        "amount_cny": null,
+        "lower_bound_cny": null,
+        "upper_bound_cny": null,
+        "period": null,
+        "metric": "revenue",
+        "scope": "unknown",
+        "confidence": "medium",
+        "evidence": "2025-05天下网商报道使用年营收10亿级描述，但未明确财年、法人范围与上限。不能确认2025完整年度，也不将10亿级当精确10亿元。",
+        "source_ids": [
+          "js-interview"
+        ]
+      },
+      "fit": {
+        "reason": "广东本地、多平台与海外零售并行，适合验证渠道/SKU贡献及旺淡季库存；资格待核验。",
+        "pain_hypotheses": [
+          "假设：不同国家、平台、退款和广告费用的口径需要统一，先核对SKU贡献利润。",
+          "假设：不同气候市场的季节错峰销售会增加备货与库存周转分析维度。"
+        ],
+        "validation_question": "现在是否能按SKU、国家和平台，同时看扣除退款、履约和广告后的贡献利润与库存周转？",
+        "opener": "看到几素既做国内电商也进入海外零售渠道，想了解各市场和SKU的利润、备货数据目前怎样一起分析。",
+        "signals": [
+          {
+            "dimension": "data_complexity",
+            "evidence": "官网列出天猫、京东、抖音及有赞，品牌历程另列Amazon与线下渠道。",
+            "source_ids": [
+              "js-brand",
+              "js-contact"
+            ]
+          },
+          {
+            "dimension": "region_fit",
+            "evidence": "官方联系地址位于深圳龙岗天安云谷，符合广东区域优先线索。",
+            "source_ids": [
+              "js-contact"
+            ]
+          }
+        ],
+        "cautions": []
+      },
+      "id": "co-09c0028fb8c9febe",
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "last_verified": "2026-12-07",
+      "qualification": {
+        "status": "review",
+        "reasons": [
+          "上市状态或主体关系待核验",
+          "缺少可核对的营收上限",
+          "营收证据或统计主体待核验",
+          "缺少最近完整年度营收"
+        ]
+      },
+      "ranking": {
+        "revenue_tier": "unknown",
+        "revenue_label": "营收分层待核验",
+        "match_level": "high",
+        "match_label": "画像高匹配",
+        "match_score": 4,
+        "reasons": [
+          "官网列出天猫、京东、抖音及有赞，品牌历程另列Amazon与线下渠道。",
+          "官方联系地址位于深圳龙岗天安云谷，符合广东区域优先线索。"
+        ],
+        "cautions": [],
+        "highlight": true,
+        "highlight_label": "高匹配 · 优先核验"
+      }
+    },
+    {
+      "name": "湖南绿叶水果有限公司",
+      "credit_code": null,
+      "aliases": [],
+      "brands": [
+        "绿叶水果"
+      ],
+      "sector": "连锁",
+      "city": "湖南长沙",
+      "business": "水果供应链、批发、零售连锁及电商业务。",
+      "scale": "官网企业介绍当前自述1600余门店、6000余就业岗位、800万活跃会员及5万余平方米配送中心，未注明统计截止日；产业模式页仍写1300余店，不作统一同日数。",
+      "channels": [
+        "连锁专卖店",
+        "KA卖场联营配送",
+        "线上商城",
+        "O2O"
+      ],
+      "sources": [
+        {
+          "id": "ly-profile",
+          "url": "https://www.cslysg.com/qyjs/index.aspx",
+          "title": "绿叶水果企业介绍",
+          "publisher": "湖南绿叶水果官网",
+          "kind": "official",
+          "published_at": null,
+          "accessed_at": "2026-12-07"
+        },
+        {
+          "id": "ly-retail",
+          "url": "https://www.cslysg.com/dzd/index.aspx",
+          "title": "绿叶水果产业模式：大终端",
+          "publisher": "湖南绿叶水果官网",
+          "kind": "official",
+          "published_at": null,
+          "accessed_at": "2026-12-07"
+        },
+        {
+          "id": "ly-join",
+          "url": "https://www.cslysg.com/IWantToJoin/index.aspx",
+          "title": "绿叶水果官方加盟入口",
+          "publisher": "湖南绿叶水果官网",
+          "kind": "official",
+          "published_at": null,
+          "accessed_at": "2026-12-07"
+        }
+      ],
+      "contacts": [
+        {
+          "label": "官方加盟合作网页（采购职能需另核）",
+          "url": "https://www.cslysg.com/IWantToJoin/index.aspx"
+        }
+      ],
+      "listing": {
+        "status": "unknown",
+        "as_of": "2026-12-07",
+        "evidence": "官网确认经营主体与品牌，但未披露当前完整股权链和上市状态；检索到与上市企业共同设基金的摘要，不代表受上市公司控股，仍需核验。",
+        "source_ids": [
+          "ly-profile"
+        ]
+      },
+      "revenue": {
+        "amount_cny": null,
+        "lower_bound_cny": null,
+        "upper_bound_cny": null,
+        "period": null,
+        "metric": "unknown",
+        "scope": "unknown",
+        "confidence": "low",
+        "evidence": "官网给出销售吨数、门店与会员规模，未给出2025年度营业收入。历史榜单摘要中的2023收入约19.44亿元不作为2025规模确认。",
+        "source_ids": [
+          "ly-profile"
+        ]
+      },
+      "fit": {
+        "reason": "官网明确描述经营指标分析，业务复杂度较高；组织庞大且有既有数字化基础，先核对业务单元与系统补充空间。",
+        "pain_hypotheses": [
+          "假设：可按门店、品类与进货批次比较周转、损耗及贡献利润。",
+          "假设：连锁店、KA联营与电商的会员和促销口径需要对齐。"
+        ],
+        "validation_question": "现有系统已怎样分析周转率和客单价，损耗与门店贡献利润还有哪些指标不能直接获得？",
+        "opener": "看到官网已在用销售额、客单价和周转率指导KA经营，想了解连锁店和联营业务能否共用一套经营口径。",
+        "signals": [
+          {
+            "dimension": "data_complexity",
+            "evidence": "官网披露连锁门店、KA联营、供应链和电商业务并行。",
+            "source_ids": [
+              "ly-profile",
+              "ly-retail"
+            ]
+          },
+          {
+            "dimension": "analysis_need",
+            "evidence": "官网明确描述用销售额、来客数、客单价、升降率和周转率制定营销策略；只证明分析场景，不证明当前工具不足。",
+            "source_ids": [
+              "ly-retail"
+            ]
+          }
+        ],
+        "cautions": [
+          {
+            "kind": "large_team",
+            "evidence": "官网自述6000余就业岗位，集团组织远超优先团队范围；实际使用团队与决策链需确认。",
+            "source_ids": [
+              "ly-profile"
+            ]
+          }
+        ]
+      },
+      "id": "co-529257dea015d763",
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "last_verified": "2026-12-07",
+      "qualification": {
+        "status": "review",
+        "reasons": [
+          "上市状态或主体关系待核验",
+          "GMV、销售额不能替代营业收入",
+          "缺少可核对的营收上限",
+          "营收证据或统计主体待核验",
+          "缺少最近完整年度营收"
+        ]
+      },
+      "ranking": {
+        "revenue_tier": "unknown",
+        "revenue_label": "营收分层待核验",
+        "match_level": "medium",
+        "match_label": "画像较匹配",
+        "match_score": 4,
+        "reasons": [
+          "官网披露连锁门店、KA联营、供应链和电商业务并行。",
+          "官网明确描述用销售额、来客数、客单价、升降率和周转率制定营销策略；只证明分析场景，不证明当前工具不足。"
+        ],
+        "cautions": [
+          "官网自述6000余就业岗位，集团组织远超优先团队范围；实际使用团队与决策链需确认。"
+        ],
+        "highlight": false,
+        "highlight_label": ""
       }
     },
     {
@@ -337,6 +514,128 @@
           "生鲜品类和多门店带来进销存、鲜度与损耗分析线索。"
         ],
         "cautions": [],
+        "highlight": false,
+        "highlight_label": ""
+      }
+    },
+    {
+      "name": "伟龙食品有限公司",
+      "sector": "电商",
+      "city": "山东济宁",
+      "business": "饼干等休闲食品生产销售，传统商超渠道与电商并行。",
+      "scale": "2026-02-03报道回述四个工厂、1100余员工；并非已核实的当前目标团队人数。",
+      "channels": [
+        "拼多多",
+        "线下商超",
+        "出口"
+      ],
+      "brands": [
+        "伟龙食品"
+      ],
+      "aliases": [],
+      "sources": [
+        {
+          "id": "wl-news",
+          "url": "https://finance.sina.com.cn/jjxw/2026-02-03/doc-inhknavw7780614.shtml",
+          "title": "一款饼干卖出百万盒，拼多多如何留住童年味道",
+          "publisher": "齐鲁晚报/新浪财经",
+          "kind": "media",
+          "published_at": "2026-02-03",
+          "accessed_at": "2026-12-07"
+        },
+        {
+          "id": "wl-trade",
+          "url": "https://www.tyjzk.com/article/60482.html",
+          "title": "山东国货小饼干线上转型报道",
+          "publisher": "糖烟酒周刊",
+          "kind": "media",
+          "published_at": null,
+          "accessed_at": "2026-12-04",
+          "note": "2025年数字为品牌销售额"
+        }
+      ],
+      "contacts": [],
+      "listing": {
+        "status": "unknown",
+        "as_of": "2026-12-07",
+        "evidence": "本轮重新阅读齐鲁晚报原文确认经营主体；同音品牌不能等同于港股卫龙。境内外最新上市及控股关系仍未核实，保持未知。",
+        "source_ids": [
+          "wl-news"
+        ]
+      },
+      "revenue": {
+        "amount_cny": 520000000,
+        "upper_bound_cny": null,
+        "period": null,
+        "metric": "revenue",
+        "confidence": "medium",
+        "scope": "group",
+        "source_ids": [
+          "wl-news",
+          "wl-trade"
+        ],
+        "evidence": "齐鲁晚报2026-02-03回述年营业总收入5.2亿元，语境为两三年前，未明确财年；2025年近千万元仅为拼多多平台营收。两者均不能作为2025全公司营收确认。"
+      },
+      "fit": {
+        "priority": "high",
+        "reason": "跨渠道核算有场景，但集团组织较大；先验证电商团队能否独立推进，降低直接拓客优先级。",
+        "pain_hypotheses": [
+          "比较线下、电商专供规格的净销售额和贡献利润。",
+          "统一商品、规格、渠道与退款费用口径。"
+        ],
+        "validation_question": "电商专供规格和商超规格，目前能在一张表中比较贡献利润吗？",
+        "opener": "看到伟龙在发展电商专供规格，想了解现在跨渠道的商品利润是如何比较的。",
+        "signals": [
+          {
+            "dimension": "data_complexity",
+            "evidence": "商超、电商与出口并行，涉及多渠道和多规格商品。",
+            "source_ids": [
+              "wl-news"
+            ]
+          },
+          {
+            "dimension": "operating_change",
+            "evidence": "报道记载电商扩展至4家旗舰店，并推出平台专供规格。",
+            "source_ids": [
+              "wl-news"
+            ]
+          }
+        ],
+        "cautions": [
+          {
+            "kind": "large_team",
+            "evidence": "报道回述集团1100余名员工，超过优先适配团队范围；须确认独立电商团队和决策边界。",
+            "source_ids": [
+              "wl-news"
+            ]
+          }
+        ]
+      },
+      "id": "co-c5a98944c1b88f7c",
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-07",
+      "last_verified": "2026-12-07",
+      "qualification": {
+        "status": "review",
+        "reasons": [
+          "上市状态或主体关系待核验",
+          "营收证据或统计主体待核验",
+          "缺少最近完整年度营收"
+        ]
+      },
+      "ranking": {
+        "revenue_tier": "unknown",
+        "revenue_label": "营收分层待核验",
+        "match_level": "low",
+        "match_label": "画像待补充",
+        "match_score": 2,
+        "reasons": [
+          "商超、电商与出口并行，涉及多渠道和多规格商品。",
+          "报道记载电商扩展至4家旗舰店，并推出平台专供规格。"
+        ],
+        "cautions": [
+          "报道回述集团1100余名员工，超过优先适配团队范围；须确认独立电商团队和决策边界。"
+        ],
         "highlight": false,
         "highlight_label": ""
       }
@@ -609,6 +908,136 @@
       }
     },
     {
+      "name": "上海百秋尚美科技服务集团股份有限公司",
+      "credit_code": null,
+      "aliases": [],
+      "brands": [
+        "百秋尚美"
+      ],
+      "sector": "电商",
+      "city": "上海长宁",
+      "business": "向中高端品牌提供电商运营及营销服务，另有少量过季商品销售。",
+      "scale": "2026-05界面报道确认其为多个品牌提供跨平台运营服务；服务GMV不能替代该集团营业收入，当前团队规模待核。",
+      "channels": [
+        "天猫",
+        "抖音",
+        "京东",
+        "品牌官网及社交渠道"
+      ],
+      "sources": [
+        {
+          "id": "bq-media",
+          "url": "https://finance.eastmoney.com/a/202605073729903416.html",
+          "title": "古驰、迪桑特电商操盘手百秋尚美想上市，销售费用居高不下",
+          "publisher": "界面新闻/东方财富",
+          "kind": "media",
+          "published_at": "2026-05-07",
+          "accessed_at": "2026-12-07"
+        },
+        {
+          "id": "bq-ipo-summary",
+          "url": "https://www.finet.com.cn/news/69f3432323082952cfbe0e20.html",
+          "title": "一图解码：百秋尚美赴港IPO",
+          "publisher": "财华网",
+          "kind": "search_only",
+          "published_at": "2026-04-30",
+          "accessed_at": "2026-12-07"
+        },
+        {
+          "id": "bq-filing",
+          "url": "https://www1.hkexnews.hk/app/sehk/2026/108481/documents/sehk26042904996.pdf",
+          "title": "百秋尚美港交所申请版本（正文本轮未能获取）",
+          "publisher": "港交所披露易",
+          "kind": "search_only",
+          "published_at": "2026-04-29",
+          "accessed_at": "2026-12-07"
+        }
+      ],
+      "contacts": [],
+      "listing": {
+        "status": "unknown",
+        "as_of": "2026-12-07",
+        "evidence": "2026-05媒体记载4月29日递表港交所；申请记录不证明12月仍未上市。历史上市公司参股与控制关系也需按最新股权核对，保持待核验。",
+        "source_ids": [
+          "bq-media"
+        ]
+      },
+      "revenue": {
+        "amount_cny": 1587000000,
+        "lower_bound_cny": null,
+        "upper_bound_cny": null,
+        "period": "2025",
+        "metric": "revenue",
+        "scope": "group",
+        "confidence": "medium",
+        "evidence": "已打开的界面报道援引招股书：2025年营业收入15.87亿元，金额落在优先规模线索内；官方申请PDF本轮返回404，未独立核对会计主体及原表，因此只作中等置信线索。397亿元为服务GMV不能替代。",
+        "source_ids": [
+          "bq-media"
+        ]
+      },
+      "fit": {
+        "reason": "多品牌跨平台有分析维度，收入规模线索接近目标；IPO及既有数字化能力使采购适配待确认，降低优先级。",
+        "pain_hypotheses": [
+          "假设：可按品牌客户、平台、营销项目核对服务收入与交付成本。",
+          "假设：少量自营过季商品的库存周转与贡献利润需要分开分析。"
+        ],
+        "validation_question": "现有平台是否已覆盖品牌客户到项目交付成本的利润分析，是否存在业务部门可独立补充的场景？",
+        "opener": "看到百秋同时做多平台运营与品牌营销，想了解现有数字化平台在品牌客户及项目经营分析上的覆盖范围。",
+        "signals": [
+          {
+            "dimension": "data_complexity",
+            "evidence": "同时覆盖天猫、抖音、京东及多品牌客户，另有商品销售业务。",
+            "source_ids": [
+              "bq-media"
+            ]
+          }
+        ],
+        "cautions": [
+          {
+            "kind": "ipo",
+            "evidence": "2026-04启动港股申请，本轮最新上市进展未确认。",
+            "source_ids": [
+              "bq-media"
+            ]
+          },
+          {
+            "kind": "system_fit",
+            "evidence": "业务本身提供数字零售运营服务，既有能力与补充BI空间应先核实，不能默认缺少分析工具。",
+            "source_ids": [
+              "bq-media"
+            ]
+          }
+        ]
+      },
+      "id": "co-afaa12a2efec59d7",
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-07",
+      "last_verified": "2026-12-07",
+      "qualification": {
+        "status": "review",
+        "reasons": [
+          "上市状态或主体关系待核验",
+          "营收证据或统计主体待核验"
+        ]
+      },
+      "ranking": {
+        "revenue_tier": "unknown",
+        "revenue_label": "营收分层待核验",
+        "match_level": "low",
+        "match_label": "画像待补充",
+        "match_score": 0,
+        "reasons": [
+          "同时覆盖天猫、抖音、京东及多品牌客户，另有商品销售业务。"
+        ],
+        "cautions": [
+          "2026-04启动港股申请，本轮最新上市进展未确认。",
+          "业务本身提供数字零售运营服务，既有能力与补充BI空间应先核实，不能默认缺少分析工具。"
+        ],
+        "highlight": false,
+        "highlight_label": ""
+      }
+    },
+    {
       "name": "深圳市三态电子商务股份有限公司",
       "sector": "跨境电商",
       "city": "广东深圳",
@@ -686,32 +1115,41 @@
   ],
   "run": {
     "status": "partial",
-    "attempted_at": "2026-12-04T15:40:53+08:00",
-    "new_count": 6,
-    "updated_count": 0,
-    "query_count": 15,
+    "attempted_at": "2026-12-07T07:25:41+08:00",
+    "new_count": 3,
+    "updated_count": 2,
+    "query_count": 24,
     "queries": [
-      "电商 跨境电商 零售 连锁 企业 年营收 5亿元 2025 2026 非上市",
-      "跨境电商 营收 亿元 未上市 2025 2026",
-      "浙江天齐国际贸易集团 官网 营收",
-      "2025 电商 营业收入 未上市",
-      "2025 跨境电商 营业收入 10亿元 公司",
-      "2025 连锁 营业收入 未上市",
-      "2025 伟龙食品 官网 营业收入",
-      "2026 馥郁满铺 官网 公司",
-      "金好来 超市 官网 2025 销售额 门店",
-      "2026 果蔬好 超市 官方 门店 营收",
-      "2026 乐尔乐 超市 官网 公司 营收",
-      "北京果蔬好 官网 公司",
-      "老邻居 2025 营业收入",
-      "伟龙食品 上市 股票 2026",
-      "浙江天齐 国际贸易 上市 股票"
+      "广东 电商 公司 2025 营收 亿元 品牌 多平台",
+      "深圳 跨境电商 2025 营收 10亿 未上市",
+      "广州 零售 超市 公司 2025 营收 亿元",
+      "广东 连锁 品牌 2025 营收 亿元 门店 100",
+      "电商 品牌 \"2025年\" \"营收\" \"10亿元\" 未上市",
+      "跨境电商 深圳 \"2025年\" \"营收\" \"亿元\" 乐其",
+      "广东 连锁超市 \"2025\" \"20亿\" 嘉荣",
+      "广州 电商 \"2025\" \"营收\" \"谷雨\"",
+      "几素 深圳 科技 2025 营收 官网",
+      "广东 连锁 超市 2025 \"亿元\" \"百佳永辉\"",
+      "绿叶水果 2025 营收 公司 官网",
+      "且初 2025 公司 营收 亿元 官方",
+      "site.jisulife.com 几素 科技",
+      "几素 2025 营收 何志强",
+      "且初 上海缙嘉 2025 营收",
+      "深圳市几素科技有限公司 上市 IPO 控股",
+      "百秋尚美 2026 招股说明书 2025 15.87 深交所",
+      "上海缙嘉科技有限公司 官网 上市 控股 2026",
+      "\"上海百秋尚美\" \"2026\" \"上市\" 港交所 股票代码",
+      "\"几素\" \"上市\" \"股东\" 2026",
+      "\"湖南绿叶水果有限公司\" \"营业收入\" 2025",
+      "\"伟龙食品\" \"馥郁满铺\" 上市",
+      "\"深圳市几素科技有限公司\" site:gov.cn",
+      "\"百秋尚美\" \"2026\" \"1,587\""
     ],
-    "source_count": 14,
-    "summary": "首轮覆盖四类行业，按主体交叉核对公开报道、企业招聘介绍、主管部门与年报。候选的营收年度/上限或上市身份仍有缺口；首轮不将任何待核验记录伪装为已合格。",
+    "source_count": 16,
+    "summary": "实际执行日期为2026-12-07，不补写未执行日。完成四行业发现查询，广东为主、补充上海与湖南；新增几素、百秋尚美、绿叶水果3家，重读伟龙、馥郁满铺2家。原文用于核对渠道、主体与适配信号，上市和最新完整年度收入仍有缺口，不将待核验记录计为可拓客。伟龙因已知集团1100余员工补充组织规模疑点，取消高匹配标红。全网无法穷尽，本轮未做付费工商穿透。",
     "errors": [
-      "部分官网、36氪及新浪移动页正文无法读取；仅摘要信息未用于确认资格。",
-      "候选境内外最新上市/股权关系与2025营业收入上限尚未完成核验。"
+      "百秋尚美港交所申请PDF经网页工具不可读、本机公开下载返回404，15.87亿元仅保留媒体援引线索，未升级高置信营收。",
+      "三家新增及两家复核的最新境内外上市/控股关系、2025同主体完整年度收入尚未全部核实。"
     ]
   },
   "schedule": {
@@ -722,7 +1160,7 @@
   },
   "ranking_policy": {
     "id": "2026-12-04-revenue-1-20-50",
-    "updated_at": "2026-12-04T16:42:13+08:00",
+    "updated_at": "2026-12-07T07:25:41+08:00",
     "preferred_revenue_cny": [
       100000000,
       2000000000
