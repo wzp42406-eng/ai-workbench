@@ -474,5 +474,5 @@ async function getFile(name){try{const r=await fetch(DATA_BASE+name,{cache:'no-s
 async function init(){const [data,picksFile,brief,evolution]=await Promise.all(['data.json','picks.json','brief.json','evolution.json'].map(getFile));state.data=data;state.picks=picksFile;state.brief=brief;state.evolution=evolution;setEdition();renderToday();updateScroll();if(location.hash==='#prospects')document.getElementById('prospects').scrollIntoView({behavior:'instant',block:'start'})}init();
 })();
 </script>
-<script src="prospects.js?v=6474bc44" defer></script>
+<script src="prospects.js?v=20261210-tracking" defer></script>
 </body></html>
