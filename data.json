@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-11T07:05:05+08:00",
+ "updated_at": "2026-12-11T09:05:05+08:00",
  "note": "Codex 额度与账户累计 token 来自本机 app-server 只读 API；CLI 时长与当前周期 token 来自会话记录。会话 token 不含 cache_read_tokens，缓存读取另列。Claude、ChatGPT、Kimi 桌面对话无 token 记录",
  "quota": {
   "claude": {
@@ -337,8 +337,8 @@
    },
    "codex_desktop_code": {
     "minutes": 0.0,
-    "tokens": 0,
-    "cache_read_tokens": 0
+    "tokens": 540315,
+    "cache_read_tokens": 5942912
    },
    "web_total": {
     "minutes": 0.0,
@@ -351,12 +351,12 @@
    },
    "desktop_total": {
     "minutes": 0.0,
-    "tokens": 0,
-    "cache_read_tokens": 0
+    "tokens": 540315,
+    "cache_read_tokens": 5942912
    },
    "total": {
     "minutes": 0.0,
-    "tokens": 0
+    "tokens": 540315
    },
    "from": "2026-12-11"
   },
@@ -405,8 +405,8 @@
    },
    "codex_desktop_code": {
     "minutes": 0.0,
-    "tokens": 829474,
-    "cache_read_tokens": 11865088
+    "tokens": 1369789,
+    "cache_read_tokens": 17808000
    },
    "web_total": {
     "minutes": 0.0,
@@ -419,12 +419,12 @@
    },
    "desktop_total": {
     "minutes": 92.4,
-    "tokens": 829474,
-    "cache_read_tokens": 11865088
+    "tokens": 1369789,
+    "cache_read_tokens": 17808000
    },
    "total": {
     "minutes": 92.4,
-    "tokens": 829474
+    "tokens": 1369789
    },
    "from": "2026-12-07"
   },
@@ -473,8 +473,8 @@
    },
    "codex_desktop_code": {
     "minutes": 0.0,
-    "tokens": 5410479,
-    "cache_read_tokens": 138048256
+    "tokens": 5950794,
+    "cache_read_tokens": 143991168
    },
    "web_total": {
     "minutes": 0.0,
@@ -487,12 +487,12 @@
    },
    "desktop_total": {
     "minutes": 397.8,
-    "tokens": 5410479,
-    "cache_read_tokens": 138048256
+    "tokens": 5950794,
+    "cache_read_tokens": 143991168
    },
    "total": {
     "minutes": 592.0,
-    "tokens": 7455619
+    "tokens": 7995934
    },
    "from": "2026-12-01"
   },
@@ -541,8 +541,8 @@
    },
    "codex_desktop_code": {
     "minutes": 646.7,
-    "tokens": 17715346,
-    "cache_read_tokens": 410915456
+    "tokens": 18255661,
+    "cache_read_tokens": 416858368
    },
    "web_total": {
     "minutes": 4.8,
@@ -555,12 +555,12 @@
    },
    "desktop_total": {
     "minutes": 3062.7,
-    "tokens": 23656247,
-    "cache_read_tokens": 714248084
+    "tokens": 24196562,
+    "cache_read_tokens": 720190996
    },
    "total": {
     "minutes": 5785.5,
-    "tokens": 44616598
+    "tokens": 45156913
    },
    "from": "2026-01-01"
   },
@@ -609,8 +609,8 @@
    },
    "codex_desktop_code": {
     "minutes": 646.7,
-    "tokens": 17715346,
-    "cache_read_tokens": 410915456
+    "tokens": 18255661,
+    "cache_read_tokens": 416858368
    },
    "web_total": {
     "minutes": 4.8,
@@ -623,12 +623,12 @@
    },
    "desktop_total": {
     "minutes": 3062.7,
-    "tokens": 23656247,
-    "cache_read_tokens": 714248084
+    "tokens": 24196562,
+    "cache_read_tokens": 720190996
    },
    "total": {
     "minutes": 5785.5,
-    "tokens": 44616598
+    "tokens": 45156913
    },
    "from": null
   }
@@ -5392,6 +5392,74 @@
    "total": {
     "minutes": 66.3,
     "tokens": 0
+   }
+  },
+  {
+   "date": "2026-12-11",
+   "claude": {
+    "minutes": 0.0,
+    "tokens": 0
+   },
+   "chatgpt": {
+    "minutes": 0.0,
+    "tokens": 0
+   },
+   "claude_code": {
+    "minutes": 0.0,
+    "tokens": 0,
+    "cache_read_tokens": 0
+   },
+   "codex": {
+    "minutes": 0.0,
+    "tokens": 0,
+    "cache_read_tokens": 0
+   },
+   "kimi": {
+    "minutes": 0.0,
+    "tokens": 0,
+    "cache_read_tokens": 0,
+    "input_tokens": 0,
+    "output_tokens": 0
+   },
+   "claude_desktop": {
+    "minutes": 0.0,
+    "tokens": null
+   },
+   "chatgpt_desktop": {
+    "minutes": 0.0,
+    "tokens": null
+   },
+   "kimi_desktop": {
+    "minutes": 0.0,
+    "tokens": null
+   },
+   "claude_desktop_code": {
+    "minutes": 0.0,
+    "tokens": 0,
+    "cache_read_tokens": 0
+   },
+   "codex_desktop_code": {
+    "minutes": 0.0,
+    "tokens": 540315,
+    "cache_read_tokens": 5942912
+   },
+   "web_total": {
+    "minutes": 0.0,
+    "tokens": 0
+   },
+   "cli_total": {
+    "minutes": 0.0,
+    "tokens": 0,
+    "cache_read_tokens": 0
+   },
+   "desktop_total": {
+    "minutes": 0.0,
+    "tokens": 540315,
+    "cache_read_tokens": 5942912
+   },
+   "total": {
+    "minutes": 0.0,
+    "tokens": 540315
    }
   }
  ]
