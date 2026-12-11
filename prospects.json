@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "date": "2026-12-08",
-  "generated_at": "2026-12-08T08:38:03+08:00",
+  "date": "2026-12-11",
+  "generated_at": "2026-12-11T08:48:26+08:00",
   "companies": [
     {
       "name": "浙江毛源昌眼镜股份有限公司",
@@ -47,17 +47,35 @@
           "kind": "search_only",
           "published_at": "2026-12-07",
           "accessed_at": "2026-12-08"
+        },
+        {
+          "id": "myc-cnpp",
+          "url": "https://www.cnpp.cn/pinpai/4205906.html",
+          "title": "毛源昌品牌与历史工商类型（页面注明可能陈旧）",
+          "publisher": "CNPP品牌资料库",
+          "kind": "media",
+          "published_at": null,
+          "accessed_at": "2026-12-11"
+        },
+        {
+          "id": "myc-ipo-tracker",
+          "url": "https://vc.pedaily.cn/stockmarket/n2-c322-p2",
+          "title": "投资界IPO审核列表（仅搜索摘要）",
+          "publisher": "投资界",
+          "kind": "search_only",
+          "published_at": null,
+          "accessed_at": "2026-12-11"
         }
       ],
       "contacts": [],
       "listing": {
         "status": "unknown",
-        "as_of": "2026-12-08",
-        "evidence": "申请文件主体为浙江毛源昌眼镜股份有限公司；2026-05媒体记载自然人夫妻控制78.38%表决权及此前新三板筹备终止。12月7日撤回港股申请仅为搜索摘要，原文和港交所当前页面未读取成功，不能据此断言当前未上市或最新控制关系，仍待核验。",
+        "as_of": "2026-12-11",
+        "evidence": "本轮打开CNPP：其他股份有限公司（非上市），但页面核准日期为2024-11-07且明确提示可能陈旧；投资界摘要列2026-11-11港股申请撤回，未能打开原文，港交所当前申请页返回404。历史类型与撤回摘要不足以确认当前境内外上市及控股链，不升级资格。",
         "source_ids": [
-          "myc-account",
-          "myc-media",
-          "myc-withdraw-summary"
+          "myc-cnpp",
+          "myc-ipo-tracker",
+          "myc-media"
         ]
       },
       "revenue": {
@@ -93,7 +111,7 @@
         "cautions": [
           {
             "kind": "ipo",
-            "evidence": "2026-04启动港股申请；12月撤回消息仅检索摘要，最新资本安排与上市状态须先核实。",
+            "evidence": "曾启动港股IPO；撤回进度仅检索摘要，最新资本安排和控制关系仍需确认。",
             "source_ids": [
               "myc-media"
             ]
@@ -102,8 +120,8 @@
       },
       "id": "co-a9909e8f30dd2bb5",
       "first_seen": "2026-12-08",
-      "last_seen": "2026-12-08",
-      "last_verified": "2026-12-08",
+      "last_seen": "2026-12-11",
+      "last_verified": "2026-12-11",
       "qualification": {
         "status": "review",
         "reasons": [
@@ -120,10 +138,134 @@
           "自营、加盟与少量线上渠道并行，且同时经营多个自有/第三方品牌。"
         ],
         "cautions": [
-          "2026-04启动港股申请；12月撤回消息仅检索摘要，最新资本安排与上市状态须先核实。"
+          "曾启动港股IPO；撤回进度仅检索摘要，最新资本安排和控制关系仍需确认。"
         ],
         "highlight": false,
         "highlight_label": ""
+      }
+    },
+    {
+      "name": "杭州白昼与梦生物科技有限公司",
+      "sector": "电商",
+      "city": "浙江杭州",
+      "business": "运营馥郁满铺，布局护肤、香氛及线下体验门店。",
+      "scale": "界面转载报道：截至2026-06落地5家直营店，2026-09北京700平方米旗舰店开业；扩店计划不作实际门店数。",
+      "channels": [
+        "线上电商",
+        "线下门店"
+      ],
+      "brands": [
+        "馥郁满铺",
+        "AromeManpo"
+      ],
+      "aliases": [],
+      "sources": [
+        {
+          "id": "fy-jm",
+          "url": "https://www.jiemian.com/article/15386553.html",
+          "title": "馥郁满铺渠道与融资分析",
+          "publisher": "界面新闻/JMedia",
+          "kind": "media",
+          "published_at": null,
+          "accessed_at": "2026-12-11"
+        },
+        {
+          "id": "fy-sina",
+          "url": "https://finance.sina.cn/2026-05-14/detail-inhxvpqq8836309.d.html?cid=76524&node_id=76524&vt=4",
+          "title": "颖通控股投资馥郁满铺",
+          "publisher": "界面新闻/新浪",
+          "kind": "search_only",
+          "published_at": "2026-05-14",
+          "accessed_at": "2026-12-04",
+          "note": "仅搜索摘要可读，正文未成功打开"
+        },
+        {
+          "id": "fy-36kr",
+          "url": "https://36kr.com/p/3832924137138057",
+          "title": "馥郁满铺B轮融资与全渠道GMV",
+          "publisher": "36氪",
+          "kind": "search_only",
+          "published_at": "2026-06-01",
+          "accessed_at": "2026-12-04",
+          "note": "原网页安全检测，仅搜索摘要可读"
+        }
+      ],
+      "contacts": [],
+      "listing": {
+        "status": "unknown",
+        "as_of": "2026-12-11",
+        "evidence": "重读界面转载记载2026-05颖通取得15%股权，少数股权投资不等于上市集团控股；仍无截至本轮的完整控制关系及上市状态证据。",
+        "source_ids": [
+          "fy-jm"
+        ]
+      },
+      "revenue": {
+        "amount_cny": null,
+        "upper_bound_cny": null,
+        "period": "2025",
+        "metric": "gmv",
+        "confidence": "low",
+        "scope": "unknown",
+        "source_ids": [
+          "fy-jm",
+          "fy-sina",
+          "fy-36kr"
+        ],
+        "evidence": "重读报道中的近6亿元为品牌GMV线索；未提供2025同法人全量营业收入和上限。融资估值6.5亿元及少数股权投资额都不能替代营收。"
+      },
+      "fit": {
+        "priority": "high",
+        "reason": "线上经营与线下门店扩张并行，可验证渠道贡献和店效。",
+        "pain_hypotheses": [
+          "比较线上投放与线下门店的贡献利润。",
+          "核对会员复购、商品组合与门店库存周转。"
+        ],
+        "validation_question": "线上与新门店现在能否按商品比较退款、投放、租金人工后的贡献？2025全公司财务营收与最新控股结构分别是什么口径？",
+        "opener": "看到品牌在扩展线下体验店，想了解线上和门店的经营数据现在如何一起看。",
+        "signals": [
+          {
+            "dimension": "data_complexity",
+            "evidence": "护肤、香氛产品覆盖线上销售和线下体验门店。",
+            "source_ids": [
+              "fy-jm"
+            ]
+          },
+          {
+            "dimension": "operating_change",
+            "evidence": "报道记载2026-09北京旗舰店开业，线上经营同时推进线下体验门店。",
+            "source_ids": [
+              "fy-jm"
+            ]
+          }
+        ],
+        "cautions": []
+      },
+      "id": "co-729da55c741f9d37",
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-11",
+      "last_verified": "2026-12-11",
+      "qualification": {
+        "status": "review",
+        "reasons": [
+          "上市状态或主体关系待核验",
+          "GMV、销售额不能替代营业收入",
+          "缺少可核对的营收上限",
+          "营收证据或统计主体待核验"
+        ]
+      },
+      "ranking": {
+        "revenue_tier": "unknown",
+        "revenue_label": "营收分层待核验",
+        "match_level": "high",
+        "match_label": "画像高匹配",
+        "match_score": 4,
+        "reasons": [
+          "护肤、香氛产品覆盖线上销售和线下体验门店。",
+          "报道记载2026-09北京旗舰店开业，线上经营同时推进线下体验门店。"
+        ],
+        "cautions": [],
+        "highlight": true,
+        "highlight_label": "高匹配 · 优先核验"
       }
     },
     {
@@ -416,130 +558,6 @@
       }
     },
     {
-      "name": "杭州白昼与梦生物科技有限公司",
-      "sector": "电商",
-      "city": "浙江杭州",
-      "business": "运营馥郁满铺，布局护肤、香氛及线下体验门店。",
-      "scale": "界面转载报道：截至2026-06落地5家直营店，2026-09北京700平方米旗舰店开业；扩店计划不作实际门店数。",
-      "channels": [
-        "线上电商",
-        "线下门店"
-      ],
-      "brands": [
-        "馥郁满铺",
-        "AromeManpo"
-      ],
-      "aliases": [],
-      "sources": [
-        {
-          "id": "fy-jm",
-          "url": "https://www.jiemian.com/article/15386553.html",
-          "title": "馥郁满铺渠道与融资分析",
-          "publisher": "界面新闻/JMedia",
-          "kind": "media",
-          "published_at": null,
-          "accessed_at": "2026-12-07"
-        },
-        {
-          "id": "fy-sina",
-          "url": "https://finance.sina.cn/2026-05-14/detail-inhxvpqq8836309.d.html?cid=76524&node_id=76524&vt=4",
-          "title": "颖通控股投资馥郁满铺",
-          "publisher": "界面新闻/新浪",
-          "kind": "search_only",
-          "published_at": "2026-05-14",
-          "accessed_at": "2026-12-04",
-          "note": "仅搜索摘要可读，正文未成功打开"
-        },
-        {
-          "id": "fy-36kr",
-          "url": "https://36kr.com/p/3832924137138057",
-          "title": "馥郁满铺B轮融资与全渠道GMV",
-          "publisher": "36氪",
-          "kind": "search_only",
-          "published_at": "2026-06-01",
-          "accessed_at": "2026-12-04",
-          "note": "原网页安全检测，仅搜索摘要可读"
-        }
-      ],
-      "contacts": [],
-      "listing": {
-        "status": "unknown",
-        "as_of": "2026-12-07",
-        "evidence": "公开融资信息显示颖通取得15%股权；少数股权投资不等于该主体已上市或受上市公司控股。仍需核对最新股权及上市状态。",
-        "source_ids": [
-          "fy-jm"
-        ]
-      },
-      "revenue": {
-        "amount_cny": null,
-        "upper_bound_cny": null,
-        "period": "2025",
-        "metric": "gmv",
-        "confidence": "low",
-        "scope": "unknown",
-        "source_ids": [
-          "fy-jm",
-          "fy-sina",
-          "fy-36kr"
-        ],
-        "evidence": "本轮重读报道中的约6亿元仍为GMV线索，未提供2025年度该法人营业收入。其他5亿元采访自述缺年度与范围，均不填营收金额。"
-      },
-      "fit": {
-        "priority": "high",
-        "reason": "线上经营与线下门店扩张并行，可验证渠道贡献和店效。",
-        "pain_hypotheses": [
-          "比较线上投放与线下门店的贡献利润。",
-          "核对会员复购、商品组合与门店库存周转。"
-        ],
-        "validation_question": "目前如何判断新门店带来的增量，以及对线上复购的影响？",
-        "opener": "看到品牌在扩展线下体验店，想了解线上和门店的经营数据现在如何一起看。",
-        "signals": [
-          {
-            "dimension": "data_complexity",
-            "evidence": "护肤、香氛产品覆盖线上销售和线下体验门店。",
-            "source_ids": [
-              "fy-jm"
-            ]
-          },
-          {
-            "dimension": "operating_change",
-            "evidence": "报道记载2026-09北京旗舰店开业，线上经营同时推进线下体验门店。",
-            "source_ids": [
-              "fy-jm"
-            ]
-          }
-        ],
-        "cautions": []
-      },
-      "id": "co-729da55c741f9d37",
-      "first_seen": "2026-12-04",
-      "last_seen": "2026-12-07",
-      "last_verified": "2026-12-07",
-      "qualification": {
-        "status": "review",
-        "reasons": [
-          "上市状态或主体关系待核验",
-          "GMV、销售额不能替代营业收入",
-          "缺少可核对的营收上限",
-          "营收证据或统计主体待核验"
-        ]
-      },
-      "ranking": {
-        "revenue_tier": "unknown",
-        "revenue_label": "营收分层待核验",
-        "match_level": "high",
-        "match_label": "画像高匹配",
-        "match_score": 4,
-        "reasons": [
-          "护肤、香氛产品覆盖线上销售和线下体验门店。",
-          "报道记载2026-09北京旗舰店开业，线上经营同时推进线下体验门店。"
-        ],
-        "cautions": [],
-        "highlight": true,
-        "highlight_label": "高匹配 · 优先核验"
-      }
-    },
-    {
       "name": "湖南绿叶水果有限公司",
       "credit_code": null,
       "aliases": [],
@@ -674,6 +692,244 @@
         "cautions": [
           "官网自述6000余就业岗位，集团组织远超优先团队范围；实际使用团队与决策链需确认。"
         ],
+        "highlight": false,
+        "highlight_label": ""
+      }
+    },
+    {
+      "name": "安徽凡农控股集团有限公司",
+      "aliases": [],
+      "brands": [],
+      "sector": "电商",
+      "city": "安徽宣城绩溪",
+      "business": "食品相关电商零售及生产制造、供应链、品牌运营等业务，需区分控股集团和实际店铺经营子公司。",
+      "scale": "浙江大学2026-01介绍确认为2024-04成立的集团主体；绩溪县2026政府工作报告记载其2025营收居全市电商企业首位，但未披露金额、当前员工及店铺数。",
+      "channels": [
+        "电商零售",
+        "供应链业务"
+      ],
+      "sources": [
+        {
+          "id": "fn-zju",
+          "url": "https://pi.zju.edu.cn/2026/0111/c67864a3127495/page.htm",
+          "title": "安徽凡农控股集团捐赠设立助学金",
+          "publisher": "浙江大学工程师学院",
+          "kind": "official",
+          "published_at": "2026-01-11",
+          "accessed_at": "2026-12-11"
+        },
+        {
+          "id": "fn-gov-report",
+          "url": "https://www.cnjx.gov.cn/OpennessContent/show/3660683.html",
+          "title": "绩溪县2026年政府工作报告",
+          "publisher": "绩溪县人民政府",
+          "kind": "government",
+          "published_at": "2026-01-26",
+          "accessed_at": "2026-12-11"
+        },
+        {
+          "id": "fn-plan",
+          "url": "https://www.cnjx.gov.cn/OpennessContent/show/3692532.html",
+          "title": "绩溪县2025计划执行及2026计划草案报告",
+          "publisher": "绩溪县发展和改革委员会",
+          "kind": "government",
+          "published_at": "2026-04-13",
+          "accessed_at": "2026-12-11"
+        },
+        {
+          "id": "fn-growth-summary",
+          "url": "https://ah.anhuinews.com/xc/cj/cy/202602/t20260227_9119703.html",
+          "title": "开足马力加速跑（仅搜索摘要，原文未获取）",
+          "publisher": "中安在线/宣城日报",
+          "kind": "search_only",
+          "published_at": "2026-02-27",
+          "accessed_at": "2026-12-11"
+        }
+      ],
+      "contacts": [],
+      "listing": {
+        "status": "unknown",
+        "as_of": "2026-12-11",
+        "evidence": "大学公开介绍明确准确主体及2024年设立时间；政府材料介绍电商业务，不等于未上市证明。尚无最新完整控股链和境内外上市直接证据，保持待核验。",
+        "source_ids": [
+          "fn-zju",
+          "fn-gov-report"
+        ]
+      },
+      "revenue": {
+        "amount_cny": null,
+        "lower_bound_cny": null,
+        "upper_bound_cny": null,
+        "period": "2025",
+        "metric": "unknown",
+        "scope": "group",
+        "confidence": "low",
+        "evidence": "已读政府报告仅称2025全年营收居全市电商企业首位，无绝对额；年营收/销售额超10亿元的报道仅摘要且未明确财年与口径，未填金额或上下界，不能据此认定1—20亿元或不超过50亿元。",
+        "source_ids": [
+          "fn-gov-report",
+          "fn-growth-summary"
+        ]
+      },
+      "fit": {
+        "reason": "电商零售与制造、供应链并行，可验证订单到生产分装、库存与渠道利润的分析场景；先核对实际采购和店铺主体。",
+        "pain_hypotheses": [
+          "假设：电商订单、生产分装、库存及渠道结算需要统一到商品/批次维度。",
+          "假设：食品保质期、退款、物流和推广费用可能影响渠道贡献利润及补货判断。"
+        ],
+        "validation_question": "目前经营数据覆盖的是控股集团还是电商子公司？能否按SKU、批次和渠道看库存、临期及贡献利润？",
+        "opener": "看到凡农同时布局电商零售和生产供应链，想了解业务团队怎样把订单、库存与渠道利润放在一起分析。",
+        "signals": [
+          {
+            "dimension": "data_complexity",
+            "evidence": "大学介绍明确生产制造、电商零售、供应链及品牌运营等多环节并行，为跨环节分析提供业务线索。",
+            "source_ids": [
+              "fn-zju"
+            ]
+          }
+        ],
+        "cautions": []
+      },
+      "id": "co-7492f0e99a9511ed",
+      "first_seen": "2026-12-11",
+      "last_seen": "2026-12-11",
+      "last_verified": "2026-12-11",
+      "qualification": {
+        "status": "review",
+        "reasons": [
+          "上市状态或主体关系待核验",
+          "GMV、销售额不能替代营业收入",
+          "缺少可核对的营收上限",
+          "营收证据或统计主体待核验"
+        ]
+      },
+      "ranking": {
+        "revenue_tier": "unknown",
+        "revenue_label": "营收分层待核验",
+        "match_level": "medium",
+        "match_label": "画像较匹配",
+        "match_score": 3,
+        "reasons": [
+          "大学介绍明确生产制造、电商零售、供应链及品牌运营等多环节并行，为跨环节分析提供业务线索。"
+        ],
+        "cautions": [],
+        "highlight": false,
+        "highlight_label": ""
+      }
+    },
+    {
+      "name": "徐州旭旺超市有限公司",
+      "aliases": [],
+      "brands": [
+        "旭旺超市"
+      ],
+      "sector": "连锁",
+      "city": "江苏徐州睢宁",
+      "business": "区域连锁超市，经营购物广场和生活超市，涉及多网点商品与库存。",
+      "scale": "2025-08新天地食品挂牌问询回复将其列为区域连锁客户、业务规模约8亿元，但未明确该数字年度和统计范围；2025-02新店签约为规划，不能当当前已开门店。",
+      "channels": [
+        "区域连锁门店"
+      ],
+      "sources": [
+        {
+          "id": "xw-disclosure",
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN202508131726640911_1.pdf",
+          "title": "江苏新天地食品挂牌审核问询回复：商超客户信息",
+          "publisher": "江苏新天地食品/东吴证券（东方财富披露文件）",
+          "kind": "disclosure",
+          "published_at": "2025-08-13",
+          "accessed_at": "2026-12-11"
+        },
+        {
+          "id": "xw-newstore",
+          "url": "https://www.shangchaowang.cn/index/news/read.html?id=4236",
+          "title": "旭旺超市再签3700平方米新店",
+          "publisher": "商超网",
+          "kind": "media",
+          "published_at": "2025-02-10",
+          "accessed_at": "2026-12-11"
+        },
+        {
+          "id": "xw-digital-summary",
+          "url": "https://szb.cnxz.com.cn/xzrb/pad/con/202607/27/content_53312.html",
+          "title": "商超迎来AI员工（仅检索文本，正文访问受限）",
+          "publisher": "徐州日报",
+          "kind": "search_only",
+          "published_at": "2026-07-27",
+          "accessed_at": "2026-12-11"
+        }
+      ],
+      "contacts": [],
+      "listing": {
+        "status": "unknown",
+        "as_of": "2026-12-11",
+        "evidence": "挂牌文件客户表确认主体为徐州旭旺超市有限公司，历史实际控制人列为许治；该历史客户资料不是旭旺当前未上市及完整控股链证明，境内外上市与集团关系仍需复核。",
+        "source_ids": [
+          "xw-disclosure"
+        ]
+      },
+      "revenue": {
+        "amount_cny": null,
+        "lower_bound_cny": null,
+        "upper_bound_cny": null,
+        "period": null,
+        "metric": "revenue",
+        "scope": "unknown",
+        "confidence": "medium",
+        "evidence": "已读2025-08挂牌问询回复第20页，客户表业务规模（营业收入）约8亿元；仅为第三方概数，未明确财年和合并范围，非2025全量审计数据，不填精确金额与上限。",
+        "source_ids": [
+          "xw-disclosure"
+        ]
+      },
+      "fit": {
+        "reason": "区域多网点有店效、商品和库存场景；检索资料提及已有ERP和分析工具，必须先确认尚未覆盖的业务问题，降低直接推介优先级。",
+        "pain_hypotheses": [
+          "假设：可跨门店比较商品毛利、临期损耗及扣除租金人工后的贡献。",
+          "假设：现有系统若已覆盖库存与补货，增量价值可能在跨系统财务口径或管理层经营分析；需要访谈确认。"
+        ],
+        "validation_question": "现有ERP及移动分析目前覆盖到哪些指标？还缺哪些跨门店或财务经营分析，数据能否授权导出？",
+        "opener": "看到旭旺在推进县域连锁经营，想先了解现有系统已解决哪些分析问题，以及是否还有跨门店经营口径需要补充。",
+        "signals": [
+          {
+            "dimension": "data_complexity",
+            "evidence": "披露文件确认其有遍布城乡的购物广场、生活超市网点，涉及多门店零售。",
+            "source_ids": [
+              "xw-disclosure"
+            ]
+          }
+        ],
+        "cautions": [
+          {
+            "kind": "source_gap",
+            "evidence": "徐州日报检索文本提及自有ERP、易掌通及自动补货，但原网页访问受限，当前使用和覆盖待核；本轮不据此计入正面画像分。",
+            "source_ids": [
+              "xw-digital-summary"
+            ]
+          }
+        ]
+      },
+      "id": "co-a12f1f051109ff05",
+      "first_seen": "2026-12-11",
+      "last_seen": "2026-12-11",
+      "last_verified": "2026-12-11",
+      "qualification": {
+        "status": "review",
+        "reasons": [
+          "上市状态或主体关系待核验",
+          "缺少可核对的营收上限",
+          "营收证据或统计主体待核验",
+          "缺少最近完整年度营收"
+        ]
+      },
+      "ranking": {
+        "revenue_tier": "unknown",
+        "revenue_label": "营收分层待核验",
+        "match_level": "medium",
+        "match_label": "画像较匹配",
+        "match_score": 3,
+        "reasons": [
+          "披露文件确认其有遍布城乡的购物广场、生活超市网点，涉及多门店零售。"
+        ],
+        "cautions": [],
         "highlight": false,
         "highlight_label": ""
       }
@@ -1422,32 +1678,47 @@
   ],
   "run": {
     "status": "partial",
-    "attempted_at": "2026-12-08T08:38:03+08:00",
+    "attempted_at": "2026-12-11T08:48:26+08:00",
     "new_count": 2,
-    "updated_count": 3,
-    "query_count": 14,
+    "updated_count": 2,
+    "query_count": 29,
     "queries": [
-      "宁波 电商 企业 \"2025年\" \"营收\" \"亿元\" 未上市",
-      "浙江 跨境电商 \"2025\" \"营收\" \"10亿\" 企业",
-      "浙江 零售 超市 \"2025\" \"营业收入\" \"亿元\" 非上市",
-      "浙江 连锁 \"2025\" \"营收\" \"亿元\" 门店",
-      "\"毛源昌\" \"2025\" 营收 招股书",
-      "\"义乌\" \"夏歌\" 公司 官网 2025",
-      "\"宁波\" \"电商\" \"2025年营收\" 非上市",
-      "\"几素\" \"2025年\" 营收 亿元",
-      "毛源昌 2026 11月 12月 上市 股票代码",
-      "义乌夏歌信息科技有限公司 2025 营收 上市 控股",
-      "浙江天齐国际贸易集团有限公司 官网 2025 营收",
-      "\"毛源昌\" \"撤回\" \"2026年12月7日\"",
-      "\"义乌夏歌信息科技有限公司\" 上市 股权 2026",
-      "\"四川省老邻居连锁股份有限公司\" \"2025\" 营业收入 上市"
+      "南京 电商 企业 \"2025\" \"亿元\" 品牌",
+      "安徽 跨境电商 公司 \"2025年\" \"亿元\"",
+      "江苏 零售 企业 \"2025\" \"营业收入\" \"亿元\" 未上市",
+      "安徽 连锁 超市 \"2025\" \"亿元\" 家",
+      "\"安徽\" \"电商\" \"2025年\" \"3亿元\"",
+      "\"南京\" \"电商\" \"2025年\" \"10亿元\"",
+      "\"安徽\" \"跨境电商\" \"企业\" \"销售额\"",
+      "\"江苏\" \"连锁\" \"超市\" \"10亿元\"",
+      "\"合肥梵海电子商务有限公司\" 官网 营收",
+      "\"徐州旭旺超市有限公司\" 官网 门店",
+      "\"毛源昌\" \"撤回\" 上市 2026",
+      "\"浙江毛源昌眼镜股份有限公司\" \"非上市\"",
+      "梵海 跨境电商 官网 公司 合肥",
+      "徐州旭旺超市 2025 营收 官网",
+      "绩溪 电商 年营收 10亿元 企业 2026",
+      "安徽 汉海 电商 公司 官网",
+      "\"安徽凡农控股集团有限公司\" 官网",
+      "\"凡农控股\" \"品牌\" \"员工\"",
+      "\"徐州旭旺超市有限公司\" \"2026\" 官网",
+      "\"梵海\" \"2026\" 电商 经营",
+      "\"安徽凡农控股集团有限公司\" \"公司简介\"",
+      "\"安徽凡农控股\" \"2026\" \"工厂\"",
+      "\"徐州旭旺超市有限公司\" \"上市\" \"股东\"",
+      "\"毛源昌眼镜\" \"撤回\" site:hkexnews.hk",
+      "\"凡农控股集团\" \"上市\" 股东",
+      "\"商超迎来\" \"AI员工\" 旭旺 补货 能耗",
+      "\"凡农\" \"1200万元\" 扩建 2026",
+      "\"旭旺\" \"易掌通\" 数据分析",
+      "\"安徽凡农控股集团有限公司\" 品牌 电商 淘宝"
     ],
-    "source_count": 20,
-    "summary": "12月8日实际覆盖电商、跨境电商、零售、连锁四类发现查询，轮换宁波/义乌/杭州并补充广东团队线索。新增毛源昌与夏歌2家，复核几素、老邻居、天齐3家。毛源昌已核2025集团收入2.65358亿元，处优先区间但上市资格仍待核；夏歌多平台与广东办公室有来源，营收未知不推算。老邻居19.33亿元是直营业务销售收入，不能当集团营收；几素超10亿证据明确为2024年，不作2025资格。全网不能穷尽，本轮未查询付费工商/私人客户资料。",
+    "source_count": 15,
+    "summary": "实际执行日12月11日，未为12月9—10日补造采集。完成电商、跨境电商、零售、连锁四类发现查询，轮换江苏/安徽；新增凡农控股与旭旺超市2家，复核毛源昌及馥郁满铺2家。新线索的超10亿、约8亿均缺年度/主体范围或可读原文，不作2025优先层确认。毛源昌保留已核2025集团收入优先层，但旧非上市登记与撤回摘要不足以解除上市/控股待核。梵海同名和不同年份材料冲突，未作为新增入库。全网不能穷尽，本次未查私人客户资料或付费工商穿透。",
     "errors": [
-      "毛源昌12月7日撤回申请仅搜索摘要，原文与港交所当前申请状态页不可读，未据此确认未上市。",
-      "毛源昌财务PDF表格截图接口失败，已核正文I-4页年度列、人民币千元单位及会计主体；保留申请草稿属性。",
-      "夏歌、几素、老邻居、天齐缺2025同主体全量营收或最新上市/股权证据，继续待核验。"
+      "部分安徽新闻原文无法读取、徐州日报原文访问受限；相应信息保留search_only，未用于确认资格或正面画像加分。",
+      "毛源昌当前港交所申请页不可读，品牌库非上市类型为旧登记，仍需最新境内外上市及控制关系证据。",
+      "新增两家均缺2025同主体全量营业收入及上市/控制关系证据，继续待核验。"
     ]
   },
   "schedule": {
@@ -1458,7 +1729,7 @@
   },
   "ranking_policy": {
     "id": "2026-12-04-revenue-1-20-50",
-    "updated_at": "2026-12-08T08:38:03+08:00",
+    "updated_at": "2026-12-11T08:48:26+08:00",
     "preferred_revenue_cny": [
       100000000,
       2000000000
