@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "date": "2026-12-11",
-  "generated_at": "2026-12-11T08:48:26+08:00",
+  "date": "2026-12-12",
+  "generated_at": "2026-12-12T12:19:10+08:00",
   "companies": [
     {
       "name": "浙江毛源昌眼镜股份有限公司",
@@ -145,6 +145,459 @@
       }
     },
     {
+      "name": "深圳市几素科技有限公司",
+      "credit_code": null,
+      "aliases": [],
+      "brands": [
+        "几素",
+        "JisuLife"
+      ],
+      "sector": "跨境电商",
+      "city": "广东深圳",
+      "business": "便携风扇等小家电品牌，通过国内电商、海外电商及零售渠道销售。",
+      "scale": "12月12日重读官网：2025历程写全球入驻线下门店超2万家、累计出货超6000万台；同页汇总另写6000余入驻网点，未解释口径差异，不视为同日可比数据或自营门店。招聘平台标100—499人，非审计人数。",
+      "channels": [
+        "天猫",
+        "京东",
+        "抖音",
+        "有赞官方商城",
+        "Amazon",
+        "海外线下零售"
+      ],
+      "sources": [
+        {
+          "id": "js-brand",
+          "url": "https://www.jisulife.com.cn/brand-story",
+          "title": "几素品牌故事与发展历程",
+          "publisher": "几素官网",
+          "kind": "official",
+          "published_at": null,
+          "accessed_at": "2026-12-12"
+        },
+        {
+          "id": "js-contact",
+          "url": "https://www.jisulife.com.cn/contact-us",
+          "title": "几素官方联系资料与购买渠道",
+          "publisher": "几素官网",
+          "kind": "official",
+          "published_at": null,
+          "accessed_at": "2026-12-12"
+        },
+        {
+          "id": "js-privacy",
+          "url": "https://www.jisulife.com.cn/privacy-policy",
+          "title": "几素网站运营主体说明",
+          "publisher": "几素官网",
+          "kind": "official",
+          "published_at": null,
+          "accessed_at": "2026-12-07"
+        },
+        {
+          "id": "js-gov",
+          "url": "https://scjgj.sh.gov.cn/923/20261130/2c984a72a21a8de301a22bc3c08718eb.html",
+          "title": "2026年上海市加湿器产品质量监督抽查结果（JisuLife标称生产者）",
+          "publisher": "上海市市场监督管理局",
+          "kind": "government",
+          "published_at": "2026-11-30",
+          "accessed_at": "2026-12-07"
+        },
+        {
+          "id": "js-interview",
+          "url": "https://finance.sina.com.cn/wm/2025-05-25/doc-inexuunc0748318.shtml",
+          "title": "90后广东人创业卖小风扇，年销超10亿",
+          "publisher": "天下网商/新浪财经",
+          "kind": "media",
+          "published_at": "2025-05-25",
+          "accessed_at": "2026-12-07"
+        },
+        {
+          "id": "js-sznews-2024",
+          "url": "https://sznews.com/news/content/2025-07/06/content_31621237.htm",
+          "title": "深圳小风扇走红东南亚",
+          "publisher": "深圳商报/深圳新闻网",
+          "kind": "media",
+          "published_at": "2025-07-06",
+          "accessed_at": "2026-12-08"
+        },
+        {
+          "id": "js-employer-2026",
+          "url": "https://m.zhipin.com/companys/4af0fae3dbc77d5b1XR70tW_EQ~~.html",
+          "title": "几素企业招聘介绍与人数范围（不采集招聘联系人）",
+          "publisher": "BOSS直聘/企业自述",
+          "kind": "employer_statement",
+          "published_at": null,
+          "accessed_at": "2026-12-12"
+        }
+      ],
+      "contacts": [
+        {
+          "label": "官方销售、渠道及市场合作入口",
+          "url": "https://www.jisulife.com.cn/contact-us"
+        }
+      ],
+      "listing": {
+        "status": "unknown",
+        "as_of": "2026-12-12",
+        "evidence": "本轮重读品牌官网、深圳联系地址及招聘页，品牌主体关联延续原官方材料；未获得当前完整股权链及适用境内外市场上市核验证据。招聘页未融资和有限责任公司名称都不能证明未上市或无上市控股方，继续unknown。",
+        "source_ids": [
+          "js-brand",
+          "js-contact",
+          "js-gov",
+          "js-employer-2026"
+        ]
+      },
+      "revenue": {
+        "amount_cny": null,
+        "lower_bound_cny": 1000000000,
+        "upper_bound_cny": null,
+        "period": "2024",
+        "metric": "revenue",
+        "scope": "unknown",
+        "confidence": "medium",
+        "source_ids": [
+          "js-sznews-2024"
+        ],
+        "evidence": "2025-07-06深圳商报报道明确：2024年品牌年营收突破10亿元。不是2025年完整财务营收，且无上限与法人范围，不填精确10亿元、不据此确认为1—20亿元层级。"
+      },
+      "fit": {
+        "reason": "广东本地、多平台与海外零售并行，招聘人数范围符合优先核验团队线索；适合先验证渠道/SKU贡献和库存分析。2025完整营收及当前控股关系仍缺，不能认定资格。",
+        "pain_hypotheses": [
+          "假设：不同国家、平台、退款和广告费用的口径需要统一，先核对SKU贡献利润。",
+          "假设：不同气候市场的季节错峰销售会增加备货与库存周转分析维度。"
+        ],
+        "validation_question": "现在是否能按SKU、国家和平台，同时看扣除退款、履约和广告后的贡献利润与库存周转？",
+        "opener": "看到几素既做国内电商也进入海外零售渠道，想了解各市场和SKU的利润、备货数据目前怎样一起分析。",
+        "signals": [
+          {
+            "dimension": "data_complexity",
+            "evidence": "官网列出天猫、京东、抖音及有赞，品牌历程另列Amazon与线下渠道。",
+            "source_ids": [
+              "js-brand",
+              "js-contact"
+            ]
+          },
+          {
+            "dimension": "region_fit",
+            "evidence": "官方联系地址位于深圳龙岗天安云谷，符合广东区域优先线索。",
+            "source_ids": [
+              "js-contact"
+            ]
+          },
+          {
+            "dimension": "team_fit",
+            "evidence": "已打开企业招聘介绍，平台标100—499人；仅作团队规模线索，仍需核对实际采购和使用团队。",
+            "source_ids": [
+              "js-employer-2026"
+            ]
+          }
+        ],
+        "cautions": []
+      },
+      "id": "co-09c0028fb8c9febe",
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-12",
+      "last_verified": "2026-12-12",
+      "qualification": {
+        "status": "review",
+        "reasons": [
+          "上市状态或主体关系待核验",
+          "缺少可核对的营收上限",
+          "营收证据或统计主体待核验",
+          "缺少最近完整年度营收"
+        ]
+      },
+      "ranking": {
+        "revenue_tier": "unknown",
+        "revenue_label": "营收分层待核验",
+        "match_level": "high",
+        "match_label": "画像高匹配",
+        "match_score": 5,
+        "reasons": [
+          "官网列出天猫、京东、抖音及有赞，品牌历程另列Amazon与线下渠道。",
+          "官方联系地址位于深圳龙岗天安云谷，符合广东区域优先线索。",
+          "已打开企业招聘介绍，平台标100—499人；仅作团队规模线索，仍需核对实际采购和使用团队。"
+        ],
+        "cautions": [],
+        "highlight": true,
+        "highlight_label": "高匹配 · 优先核验"
+      }
+    },
+    {
+      "name": "福建和翌昌国际贸易有限公司",
+      "aliases": [],
+      "brands": [],
+      "sector": "跨境电商",
+      "city": "福建福州（保税仓网络涉及平潭、南沙、义乌）",
+      "business": "跨境进口品牌电商运营、全渠道分销及保税仓储配送服务。",
+      "scale": "福建省发改委2025-12-31案例称日均处理包裹超3万、服务500余分销客户、保税仓储网络3万平方米；是案例时点业务量，非2025审计收入。12月12日招聘页自述100—299人、约70家平台店铺，统计日不明。",
+      "channels": [
+        "天猫国际",
+        "京东国际",
+        "唯品会",
+        "考拉海购",
+        "抖音",
+        "快手",
+        "小红书",
+        "小程序/微信商城",
+        "品牌分销/保税仓配送"
+      ],
+      "sources": [
+        {
+          "id": "hyc-government",
+          "url": "https://fgw.fujian.gov.cn/zfxxgkzl/zfxxgkml/yzdgkdqtxx/202512/t20251231_7070046.htm",
+          "title": "民营经济发展典型案例（2025年第二批）：案例13和翌昌",
+          "publisher": "福建省发展和改革委员会",
+          "kind": "government",
+          "published_at": "2025-12-31",
+          "accessed_at": "2026-12-12"
+        },
+        {
+          "id": "hyc-hiring",
+          "url": "https://www.zhaopin.com/jobdetail/CC542078780J40875706714.htm",
+          "title": "电商渠道销售：企业自述与经营分析职责",
+          "publisher": "智联招聘/企业自述",
+          "kind": "employer_statement",
+          "published_at": null,
+          "accessed_at": "2026-12-12"
+        },
+        {
+          "id": "hyc-website-search",
+          "url": "https://www.hyc.ltd/",
+          "title": "和翌昌官网检索摘要（原文未成功打开）",
+          "publisher": "和翌昌官网/搜索索引",
+          "kind": "search_only",
+          "published_at": null,
+          "accessed_at": "2026-12-12"
+        }
+      ],
+      "contacts": [],
+      "listing": {
+        "status": "unknown",
+        "as_of": "2026-12-12",
+        "evidence": "招聘页自述为传祈科技旗下子公司；这不是当前全量股权穿透证明。公开检索未取得能同时核实境内外上市与最终控股方的资料，保持unknown；政府业务案例不证明未上市。",
+        "source_ids": [
+          "hyc-hiring",
+          "hyc-government"
+        ]
+      },
+      "revenue": {
+        "amount_cny": null,
+        "lower_bound_cny": null,
+        "upper_bound_cny": null,
+        "period": null,
+        "metric": "unknown",
+        "scope": "unknown",
+        "confidence": "low",
+        "evidence": "政府案例仅称年出区金额超30亿元，未给收入确认口径及对应完整年度；不能当作企业营业收入，也不能归入20—50亿元或据此排除。招聘页与未打开的官网均未给2025同主体全量营收，金额全部留空。",
+        "source_ids": [
+          "hyc-government",
+          "hyc-hiring"
+        ]
+      },
+      "fit": {
+        "reason": "多平台店铺、进口分销与仓储并行，招聘原文明示渠道费用/毛利、SKU库存、回款和ROI分析职责，场景具体；已有WMS及平台分析工具，需先确认跨系统补充空间。营收和控股仍待核验。",
+        "pain_hypotheses": [
+          "假设：可按品牌、渠道和SKU对齐含退款、履约与推广费用的贡献利润。",
+          "假设：仓储批次库存与分销回款可联合分析周转和资金占用；现有WMS覆盖程度需先确认。"
+        ],
+        "validation_question": "已有WMS、生意参谋和京东商智后，品牌/渠道毛利、库存和回款能否按一致口径合并复盘，哪些仍要人工汇总？",
+        "opener": "看到渠道岗位同时负责毛利、SKU库存、回款与投放复盘，想了解这些指标现在如何跨平台、跨仓库放在一起看。",
+        "signals": [
+          {
+            "dimension": "data_complexity",
+            "evidence": "政府案例明确多电商平台、品牌分销、保税仓与批次/SKU管理，属于多个经营数据源并行。",
+            "source_ids": [
+              "hyc-government"
+            ]
+          },
+          {
+            "dimension": "analysis_need",
+            "evidence": "已打开招聘职责要求管控SKU库存与回款，监控流量、转化及ROI，并理解渠道费用和毛利；证明分析职责存在，不证明当前工具不足。",
+            "source_ids": [
+              "hyc-hiring"
+            ]
+          },
+          {
+            "dimension": "team_fit",
+            "evidence": "公开招聘页标100—299人，作为中型团队线索；实际法人范围和采购团队规模仍待确认。",
+            "source_ids": [
+              "hyc-hiring"
+            ]
+          }
+        ],
+        "cautions": [
+          {
+            "kind": "system_fit",
+            "evidence": "政府案例称已自研WMS并对接通关，招聘要求使用生意参谋与京东商智；先核对现有系统能力及追加分析价值。",
+            "source_ids": [
+              "hyc-government",
+              "hyc-hiring"
+            ]
+          }
+        ]
+      },
+      "id": "co-7ab0ab159fe165c6",
+      "first_seen": "2026-12-12",
+      "last_seen": "2026-12-12",
+      "last_verified": "2026-12-12",
+      "qualification": {
+        "status": "review",
+        "reasons": [
+          "上市状态或主体关系待核验",
+          "GMV、销售额不能替代营业收入",
+          "缺少可核对的营收上限",
+          "营收证据或统计主体待核验",
+          "缺少最近完整年度营收"
+        ]
+      },
+      "ranking": {
+        "revenue_tier": "unknown",
+        "revenue_label": "营收分层待核验",
+        "match_level": "medium",
+        "match_label": "画像较匹配",
+        "match_score": 5,
+        "reasons": [
+          "政府案例明确多电商平台、品牌分销、保税仓与批次/SKU管理，属于多个经营数据源并行。",
+          "已打开招聘职责要求管控SKU库存与回款，监控流量、转化及ROI，并理解渠道费用和毛利；证明分析职责存在，不证明当前工具不足。",
+          "公开招聘页标100—299人，作为中型团队线索；实际法人范围和采购团队规模仍待确认。"
+        ],
+        "cautions": [
+          "政府案例称已自研WMS并对接通关，招聘要求使用生意参谋与京东商智；先核对现有系统能力及追加分析价值。"
+        ],
+        "highlight": false,
+        "highlight_label": ""
+      }
+    },
+    {
+      "name": "义乌夏歌信息科技有限公司",
+      "aliases": [],
+      "brands": [
+        "夏歌电商"
+      ],
+      "sector": "跨境电商",
+      "city": "浙江义乌/杭州（官网另列深圳、广州办公室）",
+      "business": "多品类跨境电商，通过海外平台与自营网站销售家居、服饰、饰品及电子产品等。",
+      "scale": "12月12日重读官网：自述500人在职、义乌杭州双总部及四地分公司，未给人数统计日；官网有2025标杆企业荣誉，不代表2025营收或近期扩张。",
+      "channels": [
+        "Amazon",
+        "eBay",
+        "速卖通",
+        "Shopee",
+        "Lazada",
+        "TikTok",
+        "自营网站"
+      ],
+      "sources": [
+        {
+          "id": "xg-about",
+          "url": "https://www.xiage.com.cn/aboutus.html",
+          "title": "夏歌官网：关于公司与平台业务",
+          "publisher": "义乌夏歌信息科技有限公司官网",
+          "kind": "official",
+          "published_at": null,
+          "accessed_at": "2026-12-12"
+        },
+        {
+          "id": "xg-contact",
+          "url": "https://www.xiage.com.cn/contactus.html",
+          "title": "夏歌各地办公地点",
+          "publisher": "义乌夏歌信息科技有限公司官网",
+          "kind": "official",
+          "published_at": null,
+          "accessed_at": "2026-12-12"
+        },
+        {
+          "id": "xg-supplier",
+          "url": "https://www.xiage.com.cn/supplierapplication.html",
+          "title": "夏歌官方供应商合作入口",
+          "publisher": "义乌夏歌信息科技有限公司官网",
+          "kind": "official",
+          "published_at": null,
+          "accessed_at": "2026-12-08"
+        }
+      ],
+      "contacts": [
+        {
+          "label": "官方供应商申请网页（采购类别是否适用BI需先核对）",
+          "url": "https://www.xiage.com.cn/supplierapplication.html"
+        }
+      ],
+      "listing": {
+        "status": "unknown",
+        "as_of": "2026-12-12",
+        "evidence": "12月12日重读官网关于公司与办公点，页脚主体仍为义乌夏歌信息科技有限公司；经营平台、广东办公室得到复核，但未补足当前控股链与境内外上市证明，不以未搜到判未上市，也不与义乌市夏歌贸易有限公司混并。",
+        "source_ids": [
+          "xg-about"
+        ]
+      },
+      "revenue": {
+        "amount_cny": null,
+        "lower_bound_cny": null,
+        "upper_bound_cny": null,
+        "period": "2025",
+        "metric": "unknown",
+        "scope": "unknown",
+        "confidence": "low",
+        "evidence": "本轮重读官网关于公司：仍未披露2025完整年度营业收入及上限；荣誉、平台业务和500人规模不能用来推算收入。保留未知。",
+        "source_ids": [
+          "xg-about"
+        ]
+      },
+      "fit": {
+        "reason": "多平台、多品类并行，有广东办公点，可先定位当地业务团队验证SKU利润与库存分析；当前营收资格待核。",
+        "pain_hypotheses": [
+          "假设：跨平台结算、广告、退款和汇率需按SKU及国家统一核算贡献利润。",
+          "假设：多品类和多市场可能需要联合看库存周转、滞销与补货。"
+        ],
+        "validation_question": "各平台、国家和SKU的费用与库存，目前是否能按统一币种及退款口径一起分析？",
+        "opener": "看到夏歌覆盖多个跨境平台和自营网站，想了解业务团队现在如何统一看SKU利润与库存周转。",
+        "signals": [
+          {
+            "dimension": "data_complexity",
+            "evidence": "官网明确列出多个海外平台、自营网站及家居、美妆、服饰、饰品、电子品类。",
+            "source_ids": [
+              "xg-about"
+            ]
+          },
+          {
+            "dimension": "region_fit",
+            "evidence": "官网列深圳宝安及广州办公地点，属于广东可核对的业务团队线索；总部在浙江。",
+            "source_ids": [
+              "xg-contact"
+            ]
+          }
+        ],
+        "cautions": []
+      },
+      "id": "co-9587c7bb8f89fcfd",
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-12",
+      "last_verified": "2026-12-12",
+      "qualification": {
+        "status": "review",
+        "reasons": [
+          "上市状态或主体关系待核验",
+          "GMV、销售额不能替代营业收入",
+          "缺少可核对的营收上限",
+          "营收证据或统计主体待核验"
+        ]
+      },
+      "ranking": {
+        "revenue_tier": "unknown",
+        "revenue_label": "营收分层待核验",
+        "match_level": "high",
+        "match_label": "画像高匹配",
+        "match_score": 4,
+        "reasons": [
+          "官网明确列出多个海外平台、自营网站及家居、美妆、服饰、饰品、电子品类。",
+          "官网列深圳宝安及广州办公地点，属于广东可核对的业务团队线索；总部在浙江。"
+        ],
+        "cautions": [],
+        "highlight": true,
+        "highlight_label": "高匹配 · 优先核验"
+      }
+    },
+    {
       "name": "杭州白昼与梦生物科技有限公司",
       "sector": "电商",
       "city": "浙江杭州",
@@ -262,295 +715,6 @@
         "reasons": [
           "护肤、香氛产品覆盖线上销售和线下体验门店。",
           "报道记载2026-09北京旗舰店开业，线上经营同时推进线下体验门店。"
-        ],
-        "cautions": [],
-        "highlight": true,
-        "highlight_label": "高匹配 · 优先核验"
-      }
-    },
-    {
-      "name": "义乌夏歌信息科技有限公司",
-      "aliases": [],
-      "brands": [
-        "夏歌电商"
-      ],
-      "sector": "跨境电商",
-      "city": "浙江义乌/杭州（官网另列深圳、广州办公室）",
-      "business": "多品类跨境电商，通过海外平台与自营网站销售家居、服饰、饰品及电子产品等。",
-      "scale": "官网自述在职员工500人、义乌杭州双总部与四地分公司；人数未注明统计时点，需确认当前集团与采购团队规模。",
-      "channels": [
-        "Amazon",
-        "eBay",
-        "速卖通",
-        "Shopee",
-        "Lazada",
-        "TikTok",
-        "自营网站"
-      ],
-      "sources": [
-        {
-          "id": "xg-about",
-          "url": "https://www.xiage.com.cn/aboutus.html",
-          "title": "夏歌官网：关于公司与平台业务",
-          "publisher": "义乌夏歌信息科技有限公司官网",
-          "kind": "official",
-          "published_at": null,
-          "accessed_at": "2026-12-08"
-        },
-        {
-          "id": "xg-contact",
-          "url": "https://www.xiage.com.cn/contactus.html",
-          "title": "夏歌各地办公地点",
-          "publisher": "义乌夏歌信息科技有限公司官网",
-          "kind": "official",
-          "published_at": null,
-          "accessed_at": "2026-12-08"
-        },
-        {
-          "id": "xg-supplier",
-          "url": "https://www.xiage.com.cn/supplierapplication.html",
-          "title": "夏歌官方供应商合作入口",
-          "publisher": "义乌夏歌信息科技有限公司官网",
-          "kind": "official",
-          "published_at": null,
-          "accessed_at": "2026-12-08"
-        }
-      ],
-      "contacts": [
-        {
-          "label": "官方供应商申请网页（采购类别是否适用BI需先核对）",
-          "url": "https://www.xiage.com.cn/supplierapplication.html"
-        }
-      ],
-      "listing": {
-        "status": "unknown",
-        "as_of": "2026-12-08",
-        "evidence": "官网页脚明确主体为义乌夏歌信息科技有限公司，不能将义乌市夏歌贸易有限公司直接当同一法人。未获得最新股权穿透与境内外上市证明，保持待核验。",
-        "source_ids": [
-          "xg-about"
-        ]
-      },
-      "revenue": {
-        "amount_cny": null,
-        "lower_bound_cny": null,
-        "upper_bound_cny": null,
-        "period": "2025",
-        "metric": "unknown",
-        "scope": "unknown",
-        "confidence": "low",
-        "evidence": "官网披露渠道、品类、人员及荣誉，未提供2025财年营业收入和上限；未用平台荣誉、团队人数或集团业务量推算收入。",
-        "source_ids": [
-          "xg-about",
-          "xg-supplier"
-        ]
-      },
-      "fit": {
-        "reason": "多平台、多品类并行，有广东办公点，可先定位当地业务团队验证SKU利润与库存分析；当前营收资格待核。",
-        "pain_hypotheses": [
-          "假设：跨平台结算、广告、退款和汇率需按SKU及国家统一核算贡献利润。",
-          "假设：多品类和多市场可能需要联合看库存周转、滞销与补货。"
-        ],
-        "validation_question": "各平台、国家和SKU的费用与库存，目前是否能按统一币种及退款口径一起分析？",
-        "opener": "看到夏歌覆盖多个跨境平台和自营网站，想了解业务团队现在如何统一看SKU利润与库存周转。",
-        "signals": [
-          {
-            "dimension": "data_complexity",
-            "evidence": "官网明确列出多个海外平台、自营网站及家居、美妆、服饰、饰品、电子品类。",
-            "source_ids": [
-              "xg-about"
-            ]
-          },
-          {
-            "dimension": "region_fit",
-            "evidence": "官网列深圳宝安及广州办公地点，属于广东可核对的业务团队线索；总部在浙江。",
-            "source_ids": [
-              "xg-contact"
-            ]
-          }
-        ],
-        "cautions": []
-      },
-      "id": "co-9587c7bb8f89fcfd",
-      "first_seen": "2026-12-08",
-      "last_seen": "2026-12-08",
-      "last_verified": "2026-12-08",
-      "qualification": {
-        "status": "review",
-        "reasons": [
-          "上市状态或主体关系待核验",
-          "GMV、销售额不能替代营业收入",
-          "缺少可核对的营收上限",
-          "营收证据或统计主体待核验"
-        ]
-      },
-      "ranking": {
-        "revenue_tier": "unknown",
-        "revenue_label": "营收分层待核验",
-        "match_level": "high",
-        "match_label": "画像高匹配",
-        "match_score": 4,
-        "reasons": [
-          "官网明确列出多个海外平台、自营网站及家居、美妆、服饰、饰品、电子品类。",
-          "官网列深圳宝安及广州办公地点，属于广东可核对的业务团队线索；总部在浙江。"
-        ],
-        "cautions": [],
-        "highlight": true,
-        "highlight_label": "高匹配 · 优先核验"
-      }
-    },
-    {
-      "name": "深圳市几素科技有限公司",
-      "credit_code": null,
-      "aliases": [],
-      "brands": [
-        "几素",
-        "JisuLife"
-      ],
-      "sector": "跨境电商",
-      "city": "广东深圳",
-      "business": "便携风扇等小家电品牌，通过国内电商、海外电商及零售渠道销售。",
-      "scale": "官网2025历程自述全球入驻线下门店超2万家、累计出货超6000万台；渠道网点不等于自营门店，员工规模未知。",
-      "channels": [
-        "天猫",
-        "京东",
-        "抖音",
-        "有赞官方商城",
-        "Amazon",
-        "海外线下零售"
-      ],
-      "sources": [
-        {
-          "id": "js-brand",
-          "url": "https://www.jisulife.com.cn/brand-story",
-          "title": "几素品牌故事与发展历程",
-          "publisher": "几素官网",
-          "kind": "official",
-          "published_at": null,
-          "accessed_at": "2026-12-08"
-        },
-        {
-          "id": "js-contact",
-          "url": "https://www.jisulife.com.cn/contact-us",
-          "title": "几素官方联系资料与购买渠道",
-          "publisher": "几素官网",
-          "kind": "official",
-          "published_at": null,
-          "accessed_at": "2026-12-07"
-        },
-        {
-          "id": "js-privacy",
-          "url": "https://www.jisulife.com.cn/privacy-policy",
-          "title": "几素网站运营主体说明",
-          "publisher": "几素官网",
-          "kind": "official",
-          "published_at": null,
-          "accessed_at": "2026-12-07"
-        },
-        {
-          "id": "js-gov",
-          "url": "https://scjgj.sh.gov.cn/923/20261130/2c984a72a21a8de301a22bc3c08718eb.html",
-          "title": "2026年上海市加湿器产品质量监督抽查结果（JisuLife标称生产者）",
-          "publisher": "上海市市场监督管理局",
-          "kind": "government",
-          "published_at": "2026-11-30",
-          "accessed_at": "2026-12-07"
-        },
-        {
-          "id": "js-interview",
-          "url": "https://finance.sina.com.cn/wm/2025-05-25/doc-inexuunc0748318.shtml",
-          "title": "90后广东人创业卖小风扇，年销超10亿",
-          "publisher": "天下网商/新浪财经",
-          "kind": "media",
-          "published_at": "2025-05-25",
-          "accessed_at": "2026-12-07"
-        },
-        {
-          "id": "js-sznews-2024",
-          "url": "https://sznews.com/news/content/2025-07/06/content_31621237.htm",
-          "title": "深圳小风扇走红东南亚",
-          "publisher": "深圳商报/深圳新闻网",
-          "kind": "media",
-          "published_at": "2025-07-06",
-          "accessed_at": "2026-12-08"
-        }
-      ],
-      "contacts": [
-        {
-          "label": "官方销售、渠道及市场合作入口",
-          "url": "https://www.jisulife.com.cn/contact-us"
-        }
-      ],
-      "listing": {
-        "status": "unknown",
-        "as_of": "2026-12-07",
-        "evidence": "官网提供深圳经营地址；上海市监公告将JisuLife产品生产者列为深圳市几素科技有限公司，支持品牌与主体关联。最新股权和境内外上市状态未完成穿透核验，不能据未搜到认定未上市。",
-        "source_ids": [
-          "js-contact",
-          "js-gov"
-        ]
-      },
-      "revenue": {
-        "amount_cny": null,
-        "lower_bound_cny": 1000000000,
-        "upper_bound_cny": null,
-        "period": "2024",
-        "metric": "revenue",
-        "scope": "unknown",
-        "confidence": "medium",
-        "source_ids": [
-          "js-sznews-2024"
-        ],
-        "evidence": "2025-07-06深圳商报报道明确：2024年品牌年营收突破10亿元。不是2025年完整财务营收，且无上限与法人范围，不填精确10亿元、不据此确认为1—20亿元层级。"
-      },
-      "fit": {
-        "reason": "广东本地、多平台与海外零售并行，适合验证渠道/SKU贡献及旺淡季库存；资格待核验。",
-        "pain_hypotheses": [
-          "假设：不同国家、平台、退款和广告费用的口径需要统一，先核对SKU贡献利润。",
-          "假设：不同气候市场的季节错峰销售会增加备货与库存周转分析维度。"
-        ],
-        "validation_question": "现在是否能按SKU、国家和平台，同时看扣除退款、履约和广告后的贡献利润与库存周转？",
-        "opener": "看到几素既做国内电商也进入海外零售渠道，想了解各市场和SKU的利润、备货数据目前怎样一起分析。",
-        "signals": [
-          {
-            "dimension": "data_complexity",
-            "evidence": "官网列出天猫、京东、抖音及有赞，品牌历程另列Amazon与线下渠道。",
-            "source_ids": [
-              "js-brand",
-              "js-contact"
-            ]
-          },
-          {
-            "dimension": "region_fit",
-            "evidence": "官方联系地址位于深圳龙岗天安云谷，符合广东区域优先线索。",
-            "source_ids": [
-              "js-contact"
-            ]
-          }
-        ],
-        "cautions": []
-      },
-      "id": "co-09c0028fb8c9febe",
-      "first_seen": "2026-12-07",
-      "last_seen": "2026-12-08",
-      "last_verified": "2026-12-08",
-      "qualification": {
-        "status": "review",
-        "reasons": [
-          "上市状态或主体关系待核验",
-          "缺少可核对的营收上限",
-          "营收证据或统计主体待核验",
-          "缺少最近完整年度营收"
-        ]
-      },
-      "ranking": {
-        "revenue_tier": "unknown",
-        "revenue_label": "营收分层待核验",
-        "match_level": "high",
-        "match_label": "画像高匹配",
-        "match_score": 4,
-        "reasons": [
-          "官网列出天猫、京东、抖音及有赞，品牌历程另列Amazon与线下渠道。",
-          "官方联系地址位于深圳龙岗天安云谷，符合广东区域优先线索。"
         ],
         "cautions": [],
         "highlight": true,
@@ -1678,47 +1842,41 @@
   ],
   "run": {
     "status": "partial",
-    "attempted_at": "2026-12-11T08:48:26+08:00",
-    "new_count": 2,
+    "attempted_at": "2026-12-12T12:19:10+08:00",
+    "new_count": 1,
     "updated_count": 2,
-    "query_count": 29,
+    "query_count": 23,
     "queries": [
-      "南京 电商 企业 \"2025\" \"亿元\" 品牌",
-      "安徽 跨境电商 公司 \"2025年\" \"亿元\"",
-      "江苏 零售 企业 \"2025\" \"营业收入\" \"亿元\" 未上市",
-      "安徽 连锁 超市 \"2025\" \"亿元\" 家",
-      "\"安徽\" \"电商\" \"2025年\" \"3亿元\"",
-      "\"南京\" \"电商\" \"2025年\" \"10亿元\"",
-      "\"安徽\" \"跨境电商\" \"企业\" \"销售额\"",
-      "\"江苏\" \"连锁\" \"超市\" \"10亿元\"",
-      "\"合肥梵海电子商务有限公司\" 官网 营收",
-      "\"徐州旭旺超市有限公司\" 官网 门店",
-      "\"毛源昌\" \"撤回\" 上市 2026",
-      "\"浙江毛源昌眼镜股份有限公司\" \"非上市\"",
-      "梵海 跨境电商 官网 公司 合肥",
-      "徐州旭旺超市 2025 营收 官网",
-      "绩溪 电商 年营收 10亿元 企业 2026",
-      "安徽 汉海 电商 公司 官网",
-      "\"安徽凡农控股集团有限公司\" 官网",
-      "\"凡农控股\" \"品牌\" \"员工\"",
-      "\"徐州旭旺超市有限公司\" \"2026\" 官网",
-      "\"梵海\" \"2026\" 电商 经营",
-      "\"安徽凡农控股集团有限公司\" \"公司简介\"",
-      "\"安徽凡农控股\" \"2026\" \"工厂\"",
-      "\"徐州旭旺超市有限公司\" \"上市\" \"股东\"",
-      "\"毛源昌眼镜\" \"撤回\" site:hkexnews.hk",
-      "\"凡农控股集团\" \"上市\" 股东",
-      "\"商超迎来\" \"AI员工\" 旭旺 补货 能耗",
-      "\"凡农\" \"1200万元\" 扩建 2026",
-      "\"旭旺\" \"易掌通\" 数据分析",
-      "\"安徽凡农控股集团有限公司\" 品牌 电商 淘宝"
+      "广东 电商 企业 \"2025\" \"营收\" \"亿元\" 品牌",
+      "福建 跨境电商 公司 \"2025年\" \"营业收入\"",
+      "广东 零售 连锁 企业 \"2025\" \"亿元\" 超市",
+      "福建 连锁 企业 \"2025年\" \"营收\" 未上市",
+      "\"几素\" \"2025\" \"营收\"",
+      "\"义乌夏歌\" \"2026\"",
+      "广东 电商 \"2025年\" \"营收\" \"宠物\" 未上市",
+      "\"福建和翌昌国际贸易有限公司\" 官网 上市 股东",
+      "\"昌大昌\" \"2025\" \"有限公司\"",
+      "\"昌大昌\" 官网 集团 营收",
+      "\"湖南绿叶水果有限公司\" \"2026\"",
+      "\"义乌夏歌信息科技有限公司\" 官网",
+      "\"昌大昌\" \"集团有限公司\" 官网",
+      "\"昌大昌\" \"2025年\" \"营业收入\"",
+      "\"福建和翌昌\" \"2025\" 营收 股东 上市",
+      "\"深圳市几素科技有限公司\" \"2026\" 上市 股东",
+      "\"福建和翌昌\" \"控股\"",
+      "\"昌大昌\" \"商业有限公司\" \"总部\"",
+      "\"义乌夏歌信息科技有限公司\" \"上市\" \"股东\"",
+      "\"传祈科技\" 上市 控股 福建 和翌昌",
+      "\"几素\" \"2025年\" \"全年\" \"营收\"",
+      "\"义乌夏歌\" \"2025\" \"营业收入\"",
+      "\"福建和翌昌国际贸易有限公司\" 港股 A股 纳斯达克 控股"
     ],
-    "source_count": 15,
-    "summary": "实际执行日12月11日，未为12月9—10日补造采集。完成电商、跨境电商、零售、连锁四类发现查询，轮换江苏/安徽；新增凡农控股与旭旺超市2家，复核毛源昌及馥郁满铺2家。新线索的超10亿、约8亿均缺年度/主体范围或可读原文，不作2025优先层确认。毛源昌保留已核2025集团收入优先层，但旧非上市登记与撤回摘要不足以解除上市/控股待核。梵海同名和不同年份材料冲突，未作为新增入库。全网不能穷尽，本次未查私人客户资料或付费工商穿透。",
+    "source_count": 13,
+    "summary": "12月12日实际检索电商、跨境电商、零售、连锁四类，轮换广东/福建。新增和翌昌1家；重读官网与公开企业招聘资料，复核几素、夏歌2家。和翌昌的30亿元是年出区金额，不能作为营收；其招聘分析职责和既有WMS均保留。昌大昌集团与各地法人、品牌网站关系未核清，不凑数入库。部分官网不可访问，全网不可穷尽；未查私人客户资料、付费工商穿透或联系企业。",
     "errors": [
-      "部分安徽新闻原文无法读取、徐州日报原文访问受限；相应信息保留search_only，未用于确认资格或正面画像加分。",
-      "毛源昌当前港交所申请页不可读，品牌库非上市类型为旧登记，仍需最新境内外上市及控制关系证据。",
-      "新增两家均缺2025同主体全量营业收入及上市/控制关系证据，继续待核验。"
+      "和翌昌官网HTTPS连接失败，仅保留search_only；未将索引中的商务邮箱或入口加入contacts。省发改委原文已通过本机公开访问读取。",
+      "昌之选官网证书主机名不匹配，未绕过证书校验；昌大昌主体关系未确认，不新增。",
+      "和翌昌、几素、夏歌均未补齐2025同主体完整营收与最新控股/境内外上市证据，继续待核验。"
     ]
   },
   "schedule": {
@@ -1729,7 +1887,7 @@
   },
   "ranking_policy": {
     "id": "2026-12-04-revenue-1-20-50",
-    "updated_at": "2026-12-11T08:48:26+08:00",
+    "updated_at": "2026-12-12T12:19:10+08:00",
     "preferred_revenue_cny": [
       100000000,
       2000000000
