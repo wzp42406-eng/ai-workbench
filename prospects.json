@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "date": "2026-12-12",
-  "generated_at": "2026-12-12T12:19:10+08:00",
+  "date": "2026-12-14",
+  "generated_at": "2026-12-14T10:31:11+08:00",
   "companies": [
     {
       "name": "浙江毛源昌眼镜股份有限公司",
@@ -139,6 +139,125 @@
         ],
         "cautions": [
           "曾启动港股IPO；撤回进度仅检索摘要，最新资本安排和控制关系仍需确认。"
+        ],
+        "highlight": false,
+        "highlight_label": ""
+      }
+    },
+    {
+      "name": "郑州意塑网络科技有限公司",
+      "aliases": [],
+      "brands": [],
+      "sector": "跨境电商",
+      "city": "河南郑州",
+      "business": "跨境电商运营企业；招聘自述以Amazon美国市场为主，并布局多渠道，具体品牌及店铺法人仍待核。",
+      "scale": "12月14日公开招聘页标100—299人、自述约400个SKU；同页企业介绍称2023成立，工商栏却为2025-05-29，历史业绩不能直接归给本法人。",
+      "channels": [
+        "Amazon（企业自述主要渠道）",
+        "SHEIN（运营岗位线索）",
+        "Walmart、Temu、TikTok Shop及DTC独立站（自述布局中）"
+      ],
+      "sources": [
+        {
+          "id": "ys-hiring",
+          "url": "https://www.zhaopin.com/jobdetail/CCL1512883610J40872103203.htm",
+          "title": "SHEIN运营岗位：经营分析职责、企业自述与工商栏",
+          "publisher": "智联招聘/企业自述",
+          "kind": "employer_statement",
+          "published_at": null,
+          "accessed_at": "2026-12-14"
+        }
+      ],
+      "contacts": [],
+      "listing": {
+        "status": "unknown",
+        "as_of": "2026-12-14",
+        "evidence": "招聘工商栏为法人独资有限责任公司，但没有股东全链、当前境内外上市及最终控制关系证明；未融资标签不证明符合排除条件。介绍与注册时间矛盾，保持unknown。",
+        "source_ids": [
+          "ys-hiring"
+        ]
+      },
+      "revenue": {
+        "amount_cny": null,
+        "lower_bound_cny": null,
+        "upper_bound_cny": null,
+        "period": null,
+        "metric": "sales",
+        "scope": "unknown",
+        "confidence": "low",
+        "evidence": "招聘自述2024业绩3.5亿元、约400个SKU对应4亿元级销售规模；不是2025营业收入，且自述2023成立与工商2025成立矛盾，历史业绩主体未清。不填金额、上下界，不据销售额认定1—20亿元。",
+        "source_ids": [
+          "ys-hiring"
+        ]
+      },
+      "fit": {
+        "reason": "岗位原文明确要求毛利制定、备补货、销量/流量/转化/库存分析及定期报告，适合验证SKU贡献和库存分析；先核历史业绩与当前采购主体。",
+        "pain_hypotheses": [
+          "假设：可按SKU对齐毛利、广告费用、退款和履约成本，区分销售规模与贡献利润。",
+          "假设：多渠道布局时，备货和周转可按平台/商品统一分析；当前覆盖渠道需先确认。"
+        ],
+        "validation_question": "当前约400个SKU的利润、广告费用和库存报告怎样合并？2023团队与2025注册法人是什么关系、采购由谁负责？",
+        "opener": "看到SHEIN岗位同时负责毛利、备补货与定期数据报告，想了解现在商品利润和库存能否放在同一口径下复盘。",
+        "signals": [
+          {
+            "dimension": "data_complexity",
+            "evidence": "招聘自述约400个SKU、Amazon主业务及多渠道布局，岗位覆盖库存、订单运营等数据。",
+            "source_ids": [
+              "ys-hiring"
+            ]
+          },
+          {
+            "dimension": "analysis_need",
+            "evidence": "岗位原文明确要求分析销量、流量、转化率、库存并定期出数据报告，另有毛利制定职责；证明分析职责，不能认定工具缺失。",
+            "source_ids": [
+              "ys-hiring"
+            ]
+          },
+          {
+            "dimension": "team_fit",
+            "evidence": "公开招聘页标100—299人，为团队规模线索，当前法人及采购团队人数需确认。",
+            "source_ids": [
+              "ys-hiring"
+            ]
+          }
+        ],
+        "cautions": [
+          {
+            "kind": "source_gap",
+            "evidence": "同页企业介绍与工商栏成立时间相冲突，历史销售规模、公司团队和当前法人不可直接等同。",
+            "source_ids": [
+              "ys-hiring"
+            ]
+          }
+        ]
+      },
+      "id": "co-139c2a444a4c1ff9",
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-14",
+      "last_verified": "2026-12-14",
+      "qualification": {
+        "status": "review",
+        "reasons": [
+          "上市状态或主体关系待核验",
+          "GMV、销售额不能替代营业收入",
+          "缺少可核对的营收上限",
+          "营收证据或统计主体待核验",
+          "缺少最近完整年度营收"
+        ]
+      },
+      "ranking": {
+        "revenue_tier": "unknown",
+        "revenue_label": "营收分层待核验",
+        "match_level": "medium",
+        "match_label": "画像较匹配",
+        "match_score": 5,
+        "reasons": [
+          "招聘自述约400个SKU、Amazon主业务及多渠道布局，岗位覆盖库存、订单运营等数据。",
+          "岗位原文明确要求分析销量、流量、转化率、库存并定期出数据报告，另有毛利制定职责；证明分析职责，不能认定工具缺失。",
+          "公开招聘页标100—299人，为团队规模线索，当前法人及采购团队人数需确认。"
+        ],
+        "cautions": [
+          "同页企业介绍与工商栏成立时间相冲突，历史销售规模、公司团队和当前法人不可直接等同。"
         ],
         "highlight": false,
         "highlight_label": ""
@@ -1099,108 +1218,6 @@
       }
     },
     {
-      "name": "沃谷果蔬好超市（北京）有限公司",
-      "sector": "零售",
-      "city": "北京",
-      "business": "果蔬好品牌相关生鲜零售经营主体；集团与各门店法人关系尚待核对。",
-      "scale": "较早行业报道记载品牌在北京、天津、杭州运营多家门店，当前数量未知。",
-      "channels": [
-        "线下生鲜超市"
-      ],
-      "brands": [
-        "果蔬好"
-      ],
-      "aliases": [],
-      "sources": [
-        {
-          "id": "gsh-gov",
-          "url": "https://scjgj.beijing.gov.cn/zwxx/gs/spzlgs/202404/P020240430684442660493.pdf",
-          "title": "食品抽检公开名单（经营主体名称）",
-          "publisher": "北京市市场监管局",
-          "kind": "government",
-          "published_at": "2024-04-30",
-          "accessed_at": "2026-12-04"
-        },
-        {
-          "id": "gsh-retail",
-          "url": "https://www.10100.com/article/39006840",
-          "title": "果蔬好品类与鲜度管理报道",
-          "publisher": "大数跨境/转载行业报道",
-          "kind": "media",
-          "published_at": null,
-          "accessed_at": "2026-12-04"
-        }
-      ],
-      "contacts": [],
-      "listing": {
-        "status": "unknown",
-        "as_of": "2026-12-04",
-        "evidence": "待核对品牌、门店主体、母公司关系以及境内外上市状态。",
-        "source_ids": [
-          "gsh-gov"
-        ]
-      },
-      "revenue": {
-        "amount_cny": null,
-        "upper_bound_cny": null,
-        "period": null,
-        "metric": "unknown",
-        "confidence": "low",
-        "scope": "unknown",
-        "source_ids": [
-          "gsh-gov"
-        ],
-        "evidence": "未取得该法人或相关集团最近完整年度营业收入；门店日销售额不能外推为集团年营收。"
-      },
-      "fit": {
-        "priority": "medium",
-        "reason": "鲜度、商品结构和门店周转适合先做经营问题访谈。",
-        "pain_hypotheses": [
-          "核对商品进销存、鲜度损耗与门店贡献利润。",
-          "比较不同门店品类结构与周转。"
-        ],
-        "validation_question": "鲜度损耗和商品毛利在各门店之间，是否采用一致统计口径？",
-        "opener": "想了解贵司在做生鲜品类分析时，如何同时看周转、损耗和毛利。",
-        "signals": [
-          {
-            "dimension": "data_complexity",
-            "evidence": "生鲜品类和多门店带来进销存、鲜度与损耗分析线索。",
-            "source_ids": [
-              "gsh-retail"
-            ]
-          }
-        ],
-        "cautions": []
-      },
-      "id": "co-2723680736afe07e",
-      "first_seen": "2026-12-04",
-      "last_seen": "2026-12-04",
-      "last_verified": "2026-12-04",
-      "qualification": {
-        "status": "review",
-        "reasons": [
-          "上市状态或主体关系待核验",
-          "GMV、销售额不能替代营业收入",
-          "缺少可核对的营收上限",
-          "营收证据或统计主体待核验",
-          "缺少最近完整年度营收"
-        ]
-      },
-      "ranking": {
-        "revenue_tier": "unknown",
-        "revenue_label": "营收分层待核验",
-        "match_level": "medium",
-        "match_label": "画像较匹配",
-        "match_score": 3,
-        "reasons": [
-          "生鲜品类和多门店带来进销存、鲜度与损耗分析线索。"
-        ],
-        "cautions": [],
-        "highlight": false,
-        "highlight_label": ""
-      }
-    },
-    {
       "name": "伟龙食品有限公司",
       "sector": "电商",
       "city": "山东济宁",
@@ -1317,6 +1334,433 @@
         ],
         "cautions": [
           "报道回述集团1100余名员工，超过优先适配团队范围；须确认独立电商团队和决策边界。"
+        ],
+        "highlight": false,
+        "highlight_label": ""
+      }
+    },
+    {
+      "name": "沃谷果蔬好超市（北京）有限公司",
+      "sector": "零售",
+      "city": "北京",
+      "business": "果蔬好品牌相关生鲜零售经营主体；集团与各门店法人关系尚待核对。",
+      "scale": "本轮重读2025-02行业报道：品牌当时在北京、天津、杭州共12店，通常约2000个SKU；为历史品牌口径，非当前门店数，也不能归并给单一法人。",
+      "channels": [
+        "线下生鲜超市"
+      ],
+      "brands": [
+        "果蔬好"
+      ],
+      "aliases": [],
+      "sources": [
+        {
+          "id": "gsh-gov",
+          "url": "https://scjgj.beijing.gov.cn/zwxx/gs/spzlgs/202404/P020240430684442660493.pdf",
+          "title": "食品抽检公开名单（经营主体名称）",
+          "publisher": "北京市市场监管局",
+          "kind": "government",
+          "published_at": "2024-04-30",
+          "accessed_at": "2026-12-04"
+        },
+        {
+          "id": "gsh-retail",
+          "url": "https://www.10100.com/article/39006840",
+          "title": "果蔬好品类与鲜度管理报道",
+          "publisher": "大数跨境/转载行业报道",
+          "kind": "media",
+          "published_at": "2025-02-26",
+          "accessed_at": "2026-12-14"
+        },
+        {
+          "id": "gsh-2026-summary",
+          "url": "https://www.bjchy.gov.cn/UserFiles/File/ae27ba72ce4b4df19350f440a1fbddfe.pdf",
+          "title": "朝阳区2026食品抽检名单（仅检索摘要，原文未成功打开）",
+          "publisher": "北京市朝阳区政府",
+          "kind": "search_only",
+          "published_at": null,
+          "accessed_at": "2026-12-14"
+        }
+      ],
+      "contacts": [],
+      "listing": {
+        "status": "unknown",
+        "as_of": "2026-12-14",
+        "evidence": "本轮重读行业报道：果蔬好品牌与北京沃谷农业发展有限公司存在业务来源关系，但不能据此认定与当前收录法人为同一主体。2026抽检仅摘要出现本法人名称；最新品牌—门店—集团控股链与境内外上市状态仍待核。",
+        "source_ids": [
+          "gsh-retail",
+          "gsh-gov",
+          "gsh-2026-summary"
+        ]
+      },
+      "revenue": {
+        "amount_cny": null,
+        "upper_bound_cny": null,
+        "period": null,
+        "metric": "unknown",
+        "confidence": "low",
+        "scope": "unknown",
+        "source_ids": [
+          "gsh-retail",
+          "gsh-gov"
+        ],
+        "evidence": "2025-02报道回述2023个别门店年销及品类日销，不是2025完整年度法人/集团营业收入；当前2026抽检摘要仅支持主体线索，不支持规模推算。金额与最近完整年度营收继续未知。",
+        "lower_bound_cny": null
+      },
+      "fit": {
+        "reason": "品牌多品类和鲜度管理值得核验，先确认采购法人及门店范围，再验证损耗、周转和贡献利润；不能直接把品牌业绩归给当前法人。",
+        "pain_hypotheses": [
+          "假设：可联合核对商品进销存、鲜度损耗与门店贡献利润。",
+          "假设：不同门店的品类结构与周转可用统一口径比较，需先确认法人及门店范围。"
+        ],
+        "validation_question": "鲜度损耗和商品毛利在各门店之间，是否采用一致统计口径？",
+        "opener": "想了解贵司在做生鲜品类分析时，如何同时看周转、损耗和毛利。",
+        "signals": [
+          {
+            "dimension": "data_complexity",
+            "evidence": "2025-02行业报道描述品牌多门店、多生鲜品类和约2000个SKU；仅品牌经营复杂度线索，具体归属当前法人的范围未清。",
+            "source_ids": [
+              "gsh-retail"
+            ]
+          }
+        ],
+        "cautions": [
+          {
+            "kind": "source_gap",
+            "evidence": "行业报道以果蔬好品牌和沃谷农业为背景，当前法人、品牌集团和各店之间不能直接合并，需确认采购与数据覆盖范围。",
+            "source_ids": [
+              "gsh-retail",
+              "gsh-gov"
+            ]
+          }
+        ]
+      },
+      "id": "co-2723680736afe07e",
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-14",
+      "last_verified": "2026-12-14",
+      "qualification": {
+        "status": "review",
+        "reasons": [
+          "上市状态或主体关系待核验",
+          "GMV、销售额不能替代营业收入",
+          "缺少可核对的营收上限",
+          "营收证据或统计主体待核验",
+          "缺少最近完整年度营收"
+        ]
+      },
+      "ranking": {
+        "revenue_tier": "unknown",
+        "revenue_label": "营收分层待核验",
+        "match_level": "low",
+        "match_label": "画像待补充",
+        "match_score": 1,
+        "reasons": [
+          "2025-02行业报道描述品牌多门店、多生鲜品类和约2000个SKU；仅品牌经营复杂度线索，具体归属当前法人的范围未清。"
+        ],
+        "cautions": [
+          "行业报道以果蔬好品牌和沃谷农业为背景，当前法人、品牌集团和各店之间不能直接合并，需确认采购与数据覆盖范围。"
+        ],
+        "highlight": false,
+        "highlight_label": ""
+      }
+    },
+    {
+      "name": "上海百秋尚美科技服务集团股份有限公司",
+      "credit_code": null,
+      "aliases": [
+        "上海百秋网络科技有限公司"
+      ],
+      "brands": [
+        "百秋尚美"
+      ],
+      "sector": "电商",
+      "city": "上海长宁",
+      "business": "向中高端品牌提供电商运营及营销服务，另有少量过季商品销售。",
+      "scale": "2026-05界面报道确认其为多个品牌提供跨平台运营服务；服务GMV不能替代该集团营业收入，当前团队规模待核。",
+      "channels": [
+        "天猫",
+        "抖音",
+        "京东",
+        "品牌官网及社交渠道"
+      ],
+      "sources": [
+        {
+          "id": "bq-media",
+          "url": "https://finance.eastmoney.com/a/202605073729903416.html",
+          "title": "古驰、迪桑特电商操盘手百秋尚美想上市，销售费用居高不下",
+          "publisher": "界面新闻/东方财富",
+          "kind": "media",
+          "published_at": "2026-05-07",
+          "accessed_at": "2026-12-14"
+        },
+        {
+          "id": "bq-ipo-summary",
+          "url": "https://www.finet.com.cn/news/69f3432323082952cfbe0e20.html",
+          "title": "一图解码：百秋尚美赴港IPO",
+          "publisher": "财华网",
+          "kind": "search_only",
+          "published_at": "2026-04-30",
+          "accessed_at": "2026-12-07"
+        },
+        {
+          "id": "bq-filing",
+          "url": "https://www1.hkexnews.hk/app/sehk/2026/108481/documents/sehk26042904996.pdf",
+          "title": "百秋尚美港交所申请版本（正文本轮未能获取）",
+          "publisher": "港交所披露易",
+          "kind": "search_only",
+          "published_at": "2026-04-29",
+          "accessed_at": "2026-12-07"
+        },
+        {
+          "id": "bq-ellassay-annual",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-04-25/1225192312.PDF",
+          "title": "歌力思2025年年报：百秋曾用名、联营关系及主要财务信息",
+          "publisher": "歌力思/巨潮资讯",
+          "kind": "disclosure",
+          "published_at": "2026-04-25",
+          "accessed_at": "2026-12-14"
+        },
+        {
+          "id": "bq-ellassay-half",
+          "url": "https://stock.stockstar.com/notice/SN2026082700039804.shtml",
+          "title": "歌力思2026半年报：百秋持股与表决权（披露转载）",
+          "publisher": "歌力思/证券之星",
+          "kind": "disclosure",
+          "published_at": "2026-08-27",
+          "accessed_at": "2026-12-14"
+        }
+      ],
+      "contacts": [],
+      "listing": {
+        "status": "unknown",
+        "as_of": "2026-12-14",
+        "evidence": "已读歌力思2025年报及2026半年报：百秋为权益法联营公司，半年末歌力思持股20%、表决权9.78%，不能按上市集团控股直接排除。曾用名由年报释义确认。但最新境内外上市进展及全量控股链未核完，港交所申请索引不可读，继续unknown。",
+        "source_ids": [
+          "bq-ellassay-annual",
+          "bq-ellassay-half",
+          "bq-media"
+        ]
+      },
+      "revenue": {
+        "amount_cny": null,
+        "lower_bound_cny": null,
+        "upper_bound_cny": null,
+        "period": "2025",
+        "metric": "revenue",
+        "scope": "group",
+        "confidence": "medium",
+        "evidence": "本轮重读媒体报道为2025营收15.87亿元；歌力思2025年报第251—253页重要联营企业主要财务信息列百秋营业收入1,576,392,841.89元（15.7639284189亿元）。两者差异尚未取得调节表或主体范围解释，不能选一个数字直接确认优先层，金额及上下界暂留空并标conflicting。2026半年报9.066亿元为半年数据，不外推全年。",
+        "source_ids": [
+          "bq-media",
+          "bq-ellassay-annual",
+          "bq-ellassay-half"
+        ],
+        "conflicting": true
+      },
+      "fit": {
+        "reason": "多品牌、跨平台运营存在经营分析维度；营收公开口径出现差异，IPO与既有数字化能力仍需核实，保持低优先级。",
+        "pain_hypotheses": [
+          "假设：可按品牌客户、平台、营销项目核对服务收入与交付成本。",
+          "假设：少量自营过季商品的库存周转与贡献利润需要分开分析。"
+        ],
+        "validation_question": "现有平台是否已覆盖品牌客户到项目交付成本的利润分析，是否存在业务部门可独立补充的场景？",
+        "opener": "看到百秋同时做多平台运营与品牌营销，想了解现有数字化平台在品牌客户及项目经营分析上的覆盖范围。",
+        "signals": [
+          {
+            "dimension": "data_complexity",
+            "evidence": "同时覆盖天猫、抖音、京东及多品牌客户，另有商品销售业务。",
+            "source_ids": [
+              "bq-media"
+            ]
+          }
+        ],
+        "cautions": [
+          {
+            "kind": "ipo",
+            "evidence": "2026-04启动港股申请，本轮最新上市进展未确认。",
+            "source_ids": [
+              "bq-media"
+            ]
+          },
+          {
+            "kind": "system_fit",
+            "evidence": "业务本身提供数字零售运营服务，既有能力与补充BI空间应先核实，不能默认缺少分析工具。",
+            "source_ids": [
+              "bq-media"
+            ]
+          },
+          {
+            "kind": "source_gap",
+            "evidence": "媒体2025营收15.87亿元与上市公司年报列百秋15.763928亿元不一致，尚未核清范围与调整差异。",
+            "source_ids": [
+              "bq-media",
+              "bq-ellassay-annual"
+            ]
+          }
+        ]
+      },
+      "id": "co-afaa12a2efec59d7",
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-14",
+      "last_verified": "2026-12-14",
+      "qualification": {
+        "status": "review",
+        "reasons": [
+          "上市状态或主体关系待核验",
+          "缺少可核对的营收上限",
+          "营收证据或统计主体待核验",
+          "营收证据存在冲突"
+        ]
+      },
+      "ranking": {
+        "revenue_tier": "unknown",
+        "revenue_label": "营收分层待核验",
+        "match_level": "low",
+        "match_label": "画像待补充",
+        "match_score": 0,
+        "reasons": [
+          "同时覆盖天猫、抖音、京东及多品牌客户，另有商品销售业务。"
+        ],
+        "cautions": [
+          "2026-04启动港股申请，本轮最新上市进展未确认。",
+          "业务本身提供数字零售运营服务，既有能力与补充BI空间应先核实，不能默认缺少分析工具。",
+          "媒体2025营收15.87亿元与上市公司年报列百秋15.763928亿元不一致，尚未核清范围与调整差异。"
+        ],
+        "highlight": false,
+        "highlight_label": ""
+      }
+    },
+    {
+      "name": "泽鹿视界数字科技（杭州）有限公司",
+      "aliases": [],
+      "brands": [
+        "ZEELOOL",
+        "VOOGLAM",
+        "泽鹿视界"
+      ],
+      "sector": "跨境电商",
+      "city": "浙江杭州",
+      "business": "跨境眼镜品牌与DTC独立站运营，涉及研发、生产及销售；官网页脚主体与区商务局报道名称相符，集团合并范围待核。",
+      "scale": "12月14日官网自述180多个国家/地区、累计注册用户1500万余、累计销量2000万余副及500余团队成员，均未注明统计截止日；累计量不是年度财务营收。",
+      "channels": [
+        "ZEELOOL品牌独立站",
+        "VOOGLAM品牌独立站"
+      ],
+      "sources": [
+        {
+          "id": "zl-official",
+          "url": "https://nextmar.com/about",
+          "title": "集团简介、双品牌与网站经营主体",
+          "publisher": "泽鹿视界官网",
+          "kind": "official",
+          "published_at": null,
+          "accessed_at": "2026-12-14"
+        },
+        {
+          "id": "zl-local",
+          "url": "https://www.hzsc.com.cn/content/content_9904521.html",
+          "title": "浙江出口名牌：泽鹿视界主体与一体化经营模式",
+          "publisher": "上城新闻网/区商务局 浙江发布",
+          "kind": "government",
+          "published_at": "2026-06-09",
+          "accessed_at": "2026-12-14"
+        },
+        {
+          "id": "zl-campus-summary",
+          "url": "https://www.career.zju.edu.cn/jyxt/sczp/zpztgl/ckZpgwXq.zf?zpxxbh=3b0fd4608e864857a16aec1c8a5a7a1e",
+          "title": "浙大招聘企业介绍营收线索（仅搜索摘要）",
+          "publisher": "浙江大学就业平台/企业自述",
+          "kind": "search_only",
+          "published_at": "2025-10-30",
+          "accessed_at": "2026-12-14"
+        }
+      ],
+      "contacts": [],
+      "listing": {
+        "status": "unknown",
+        "as_of": "2026-12-14",
+        "evidence": "官网页脚及区商务局报道可支持当前法律主体与Zeelool品牌关系；郑州小魔兽与杭州主体的更名/集团关系未取得完整证明，不作别名合并。未取得当前股权全链及境内外上市证明，保持unknown。",
+        "source_ids": [
+          "zl-official",
+          "zl-local"
+        ]
+      },
+      "revenue": {
+        "amount_cny": null,
+        "lower_bound_cny": null,
+        "upper_bound_cny": null,
+        "period": null,
+        "metric": "unknown",
+        "scope": "unknown",
+        "confidence": "low",
+        "evidence": "官网与区商务局报道未披露2025完整年度营业收入。就业页摘要称2025营收突破15亿元，但原文未打开、页面日期早于2025年末，且无收入上界与合并范围；只作核验问题，不填金额或营收层级。",
+        "source_ids": [
+          "zl-official",
+          "zl-local",
+          "zl-campus-summary"
+        ]
+      },
+      "fit": {
+        "reason": "双品牌、多个国家市场与研发生产销售并行，可验证订单、SKU及履约贡献分析；官网团队500余人且已有数字化能力，需先明确业务团队与补充价值。",
+        "pain_hypotheses": [
+          "假设：可按品牌/国家/SKU对齐订单、退款、投放和履约成本，比较贡献利润。",
+          "假设：定制生产、成品库存与跨境履约可联合分析周转，需先核可用数据与现有系统。"
+        ],
+        "validation_question": "两品牌与各市场订单、生产和履约成本现在如何联合分析？采购由哪个法人和业务团队牵头？",
+        "opener": "看到集团同时经营两个眼镜品牌并覆盖多国市场，想了解品牌经营团队如何统一看订单贡献与生产履约表现。",
+        "signals": [
+          {
+            "dimension": "data_complexity",
+            "evidence": "官网列出双独立站品牌及多国市场；区商务局介绍研发、独立生产、品牌站和自主运营一体化模式。",
+            "source_ids": [
+              "zl-official",
+              "zl-local"
+            ]
+          }
+        ],
+        "cautions": [
+          {
+            "kind": "large_team",
+            "evidence": "官网自述500余团队成员，集团规模超出优先团队范围；实际使用部门和决策链需确认。",
+            "source_ids": [
+              "zl-official"
+            ]
+          },
+          {
+            "kind": "system_fit",
+            "evidence": "2026-06区商务局报道已提及智能化数字系统，当前范围与经营分析补充空间需先确认，不能默认缺少工具。",
+            "source_ids": [
+              "zl-local"
+            ]
+          }
+        ]
+      },
+      "id": "co-4cb14c4c8f5aec14",
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-14",
+      "last_verified": "2026-12-14",
+      "qualification": {
+        "status": "review",
+        "reasons": [
+          "上市状态或主体关系待核验",
+          "GMV、销售额不能替代营业收入",
+          "缺少可核对的营收上限",
+          "营收证据或统计主体待核验",
+          "缺少最近完整年度营收"
+        ]
+      },
+      "ranking": {
+        "revenue_tier": "unknown",
+        "revenue_label": "营收分层待核验",
+        "match_level": "low",
+        "match_label": "画像待补充",
+        "match_score": 0,
+        "reasons": [
+          "官网列出双独立站品牌及多国市场；区商务局介绍研发、独立生产、品牌站和自主运营一体化模式。"
+        ],
+        "cautions": [
+          "官网自述500余团队成员，集团规模超出优先团队范围；实际使用部门和决策链需确认。",
+          "2026-06区商务局报道已提及智能化数字系统，当前范围与经营分析补充空间需先确认，不能默认缺少工具。"
         ],
         "highlight": false,
         "highlight_label": ""
@@ -1635,136 +2079,6 @@
       }
     },
     {
-      "name": "上海百秋尚美科技服务集团股份有限公司",
-      "credit_code": null,
-      "aliases": [],
-      "brands": [
-        "百秋尚美"
-      ],
-      "sector": "电商",
-      "city": "上海长宁",
-      "business": "向中高端品牌提供电商运营及营销服务，另有少量过季商品销售。",
-      "scale": "2026-05界面报道确认其为多个品牌提供跨平台运营服务；服务GMV不能替代该集团营业收入，当前团队规模待核。",
-      "channels": [
-        "天猫",
-        "抖音",
-        "京东",
-        "品牌官网及社交渠道"
-      ],
-      "sources": [
-        {
-          "id": "bq-media",
-          "url": "https://finance.eastmoney.com/a/202605073729903416.html",
-          "title": "古驰、迪桑特电商操盘手百秋尚美想上市，销售费用居高不下",
-          "publisher": "界面新闻/东方财富",
-          "kind": "media",
-          "published_at": "2026-05-07",
-          "accessed_at": "2026-12-07"
-        },
-        {
-          "id": "bq-ipo-summary",
-          "url": "https://www.finet.com.cn/news/69f3432323082952cfbe0e20.html",
-          "title": "一图解码：百秋尚美赴港IPO",
-          "publisher": "财华网",
-          "kind": "search_only",
-          "published_at": "2026-04-30",
-          "accessed_at": "2026-12-07"
-        },
-        {
-          "id": "bq-filing",
-          "url": "https://www1.hkexnews.hk/app/sehk/2026/108481/documents/sehk26042904996.pdf",
-          "title": "百秋尚美港交所申请版本（正文本轮未能获取）",
-          "publisher": "港交所披露易",
-          "kind": "search_only",
-          "published_at": "2026-04-29",
-          "accessed_at": "2026-12-07"
-        }
-      ],
-      "contacts": [],
-      "listing": {
-        "status": "unknown",
-        "as_of": "2026-12-07",
-        "evidence": "2026-05媒体记载4月29日递表港交所；申请记录不证明12月仍未上市。历史上市公司参股与控制关系也需按最新股权核对，保持待核验。",
-        "source_ids": [
-          "bq-media"
-        ]
-      },
-      "revenue": {
-        "amount_cny": 1587000000,
-        "lower_bound_cny": null,
-        "upper_bound_cny": null,
-        "period": "2025",
-        "metric": "revenue",
-        "scope": "group",
-        "confidence": "medium",
-        "evidence": "已打开的界面报道援引招股书：2025年营业收入15.87亿元，金额落在优先规模线索内；官方申请PDF本轮返回404，未独立核对会计主体及原表，因此只作中等置信线索。397亿元为服务GMV不能替代。",
-        "source_ids": [
-          "bq-media"
-        ]
-      },
-      "fit": {
-        "reason": "多品牌跨平台有分析维度，收入规模线索接近目标；IPO及既有数字化能力使采购适配待确认，降低优先级。",
-        "pain_hypotheses": [
-          "假设：可按品牌客户、平台、营销项目核对服务收入与交付成本。",
-          "假设：少量自营过季商品的库存周转与贡献利润需要分开分析。"
-        ],
-        "validation_question": "现有平台是否已覆盖品牌客户到项目交付成本的利润分析，是否存在业务部门可独立补充的场景？",
-        "opener": "看到百秋同时做多平台运营与品牌营销，想了解现有数字化平台在品牌客户及项目经营分析上的覆盖范围。",
-        "signals": [
-          {
-            "dimension": "data_complexity",
-            "evidence": "同时覆盖天猫、抖音、京东及多品牌客户，另有商品销售业务。",
-            "source_ids": [
-              "bq-media"
-            ]
-          }
-        ],
-        "cautions": [
-          {
-            "kind": "ipo",
-            "evidence": "2026-04启动港股申请，本轮最新上市进展未确认。",
-            "source_ids": [
-              "bq-media"
-            ]
-          },
-          {
-            "kind": "system_fit",
-            "evidence": "业务本身提供数字零售运营服务，既有能力与补充BI空间应先核实，不能默认缺少分析工具。",
-            "source_ids": [
-              "bq-media"
-            ]
-          }
-        ]
-      },
-      "id": "co-afaa12a2efec59d7",
-      "first_seen": "2026-12-07",
-      "last_seen": "2026-12-07",
-      "last_verified": "2026-12-07",
-      "qualification": {
-        "status": "review",
-        "reasons": [
-          "上市状态或主体关系待核验",
-          "营收证据或统计主体待核验"
-        ]
-      },
-      "ranking": {
-        "revenue_tier": "unknown",
-        "revenue_label": "营收分层待核验",
-        "match_level": "low",
-        "match_label": "画像待补充",
-        "match_score": 0,
-        "reasons": [
-          "同时覆盖天猫、抖音、京东及多品牌客户，另有商品销售业务。"
-        ],
-        "cautions": [
-          "2026-04启动港股申请，本轮最新上市进展未确认。",
-          "业务本身提供数字零售运营服务，既有能力与补充BI空间应先核实，不能默认缺少分析工具。"
-        ],
-        "highlight": false,
-        "highlight_label": ""
-      }
-    },
-    {
       "name": "深圳市三态电子商务股份有限公司",
       "sector": "跨境电商",
       "city": "广东深圳",
@@ -1842,41 +2156,38 @@
   ],
   "run": {
     "status": "partial",
-    "attempted_at": "2026-12-12T12:19:10+08:00",
-    "new_count": 1,
+    "attempted_at": "2026-12-14T10:31:11+08:00",
+    "new_count": 2,
     "updated_count": 2,
-    "query_count": 23,
+    "query_count": 21,
     "queries": [
-      "广东 电商 企业 \"2025\" \"营收\" \"亿元\" 品牌",
-      "福建 跨境电商 公司 \"2025年\" \"营业收入\"",
-      "广东 零售 连锁 企业 \"2025\" \"亿元\" 超市",
-      "福建 连锁 企业 \"2025年\" \"营收\" 未上市",
-      "\"几素\" \"2025\" \"营收\"",
-      "\"义乌夏歌\" \"2026\"",
-      "广东 电商 \"2025年\" \"营收\" \"宠物\" 未上市",
-      "\"福建和翌昌国际贸易有限公司\" 官网 上市 股东",
-      "\"昌大昌\" \"2025\" \"有限公司\"",
-      "\"昌大昌\" 官网 集团 营收",
-      "\"湖南绿叶水果有限公司\" \"2026\"",
-      "\"义乌夏歌信息科技有限公司\" 官网",
-      "\"昌大昌\" \"集团有限公司\" 官网",
-      "\"昌大昌\" \"2025年\" \"营业收入\"",
-      "\"福建和翌昌\" \"2025\" 营收 股东 上市",
-      "\"深圳市几素科技有限公司\" \"2026\" 上市 股东",
-      "\"福建和翌昌\" \"控股\"",
-      "\"昌大昌\" \"商业有限公司\" \"总部\"",
-      "\"义乌夏歌信息科技有限公司\" \"上市\" \"股东\"",
-      "\"传祈科技\" 上市 控股 福建 和翌昌",
-      "\"几素\" \"2025年\" \"全年\" \"营收\"",
-      "\"义乌夏歌\" \"2025\" \"营业收入\"",
-      "\"福建和翌昌国际贸易有限公司\" 港股 A股 纳斯达克 控股"
+      "青岛 电商 企业 \"2025\" \"营收\" \"亿元\" 品牌",
+      "郑州 跨境电商 企业 \"2025\" \"营业收入\"",
+      "山东 连锁 超市 \"2025\" \"营业收入\" 未上市",
+      "河南 零售 企业 \"2025年\" \"营收\" \"亿元\"",
+      "\"日照凌云\" \"2025\" 营收",
+      "\"韩都衣舍\" \"2025\" 营收",
+      "\"百秋尚美\" \"2026\" 招股书 港交所",
+      "\"郑州\" 跨境电商 \"年销售额\" 公司",
+      "\"日照\" \"凌云\" 超市 官网 公司",
+      "\"郑州意塑网络科技有限公司\" 官网",
+      "\"sehk26042904996\" \"pdf\"",
+      "\"百秋尚美\" \"上市\" \"2026年12月\"",
+      "\"郑州小魔兽\" 公司 官网",
+      "\"山东婴贝儿\" 官网 \"2026\"",
+      "\"青岛\" \"跨境电商\" \"年营收\" \"2025\"",
+      "\"沃谷果蔬好超市\" \"2026\"",
+      "\"2025年年度报告\" \"百秋尚美\" \"营业收入\"",
+      "\"郑州小魔兽电子商务有限公司\" \"2026\" \"上市\"",
+      "\"沃谷果蔬好超市\" 股东 上市 营收",
+      "\"泽鹿视界数字科技(杭州)有限公司\" 上市 控股",
+      "\"郑州意塑网络科技有限公司\" 股东 上市"
     ],
-    "source_count": 13,
-    "summary": "12月12日实际检索电商、跨境电商、零售、连锁四类，轮换广东/福建。新增和翌昌1家；重读官网与公开企业招聘资料，复核几素、夏歌2家。和翌昌的30亿元是年出区金额，不能作为营收；其招聘分析职责和既有WMS均保留。昌大昌集团与各地法人、品牌网站关系未核清，不凑数入库。部分官网不可访问，全网不可穷尽；未查私人客户资料、付费工商穿透或联系企业。",
+    "source_count": 12,
+    "summary": "实际执行12月14日，未为12月13日补造记录。四类发现检索轮换山东/河南，并沿线复核杭州品牌主体。新增意塑、泽鹿视界2家，复核百秋尚美、沃谷果蔬好2家。百秋媒体15.87亿元与歌力思年报15.763928亿元口径未调节，撤下精确金额并标冲突；歌力思2026半年报仅表明少数股权联营，不按控股排除。意塑历史业绩与法人时间矛盾；泽鹿收入仅招聘摘要，不认定优先营收层。不凑数收录旧日照规模或小魔兽同名集团主体。全网不可穷尽，未读取私人客户原表或联系企业。",
     "errors": [
-      "和翌昌官网HTTPS连接失败，仅保留search_only；未将索引中的商务邮箱或入口加入contacts。省发改委原文已通过本机公开访问读取。",
-      "昌之选官网证书主机名不匹配，未绕过证书校验；昌大昌主体关系未确认，不新增。",
-      "和翌昌、几素、夏歌均未补齐2025同主体完整营收与最新控股/境内外上市证据，继续待核验。"
+      "港交所百秋申请索引、浙大就业页与朝阳区抽检PDF原文未成功读取；相关搜索摘要不作资格或正面画像证据。",
+      "百秋营收来源存在未消解差异，意塑历史业绩主体不清；新增两家及两家复核均未取得当前完整上市/控制证据，继续待核验。"
     ]
   },
   "schedule": {
@@ -1887,7 +2198,7 @@
   },
   "ranking_policy": {
     "id": "2026-12-04-revenue-1-20-50",
-    "updated_at": "2026-12-12T12:19:10+08:00",
+    "updated_at": "2026-12-14T10:31:11+08:00",
     "preferred_revenue_cny": [
       100000000,
       2000000000
