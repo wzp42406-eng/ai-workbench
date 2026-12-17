@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "date": "2026-12-14",
-  "generated_at": "2026-12-14T10:31:11+08:00",
+  "date": "2026-12-17",
+  "generated_at": "2026-12-17T08:37:38+08:00",
   "companies": [
     {
       "name": "浙江毛源昌眼镜股份有限公司",
@@ -588,6 +588,143 @@
       }
     },
     {
+      "name": "杭州白昼与梦生物科技有限公司",
+      "sector": "电商",
+      "city": "浙江杭州",
+      "business": "运营馥郁满铺，布局护肤、香氛及线下体验门店。",
+      "scale": "界面转载报道：截至2026-06落地5家直营店，2026-09北京700平方米旗舰店开业；扩店计划不作实际门店数。",
+      "channels": [
+        "天猫",
+        "内容电商",
+        "线下体验门店"
+      ],
+      "brands": [
+        "馥郁满铺",
+        "AromeManpo"
+      ],
+      "aliases": [],
+      "sources": [
+        {
+          "id": "fy-jm",
+          "url": "https://www.jiemian.com/article/15386553.html",
+          "title": "馥郁满铺渠道与融资分析",
+          "publisher": "界面新闻/JMedia",
+          "kind": "media",
+          "published_at": null,
+          "accessed_at": "2026-12-17"
+        },
+        {
+          "id": "fy-sina",
+          "url": "https://finance.sina.cn/2026-05-14/detail-inhxvpqq8836309.d.html?cid=76524&node_id=76524&vt=4",
+          "title": "颖通控股投资馥郁满铺",
+          "publisher": "界面新闻/新浪",
+          "kind": "search_only",
+          "published_at": "2026-05-14",
+          "accessed_at": "2026-12-04",
+          "note": "仅搜索摘要可读，正文未成功打开"
+        },
+        {
+          "id": "fy-36kr",
+          "url": "https://36kr.com/p/3832924137138057",
+          "title": "馥郁满铺B轮融资与全渠道GMV",
+          "publisher": "36氪",
+          "kind": "search_only",
+          "published_at": "2026-06-01",
+          "accessed_at": "2026-12-04",
+          "note": "原网页安全检测，仅搜索摘要可读"
+        },
+        {
+          "id": "fy-channel-review",
+          "url": "https://cj.sina.com.cn/articles/view/7935425109/1d8fcfa5500101oypw",
+          "title": "双11渠道报道：品牌6亿元口径及投放渠道调整",
+          "publisher": "新浪财经头条",
+          "kind": "media",
+          "published_at": null,
+          "accessed_at": "2026-12-17"
+        }
+      ],
+      "contacts": [],
+      "listing": {
+        "status": "unknown",
+        "as_of": "2026-12-17",
+        "evidence": "本轮重读报道支持2026年颖通15%参股线索。最新实控关系与境内外上市状态仍需核验，少数参股不足以确认上市集团控股。",
+        "source_ids": [
+          "fy-jm"
+        ]
+      },
+      "revenue": {
+        "amount_cny": null,
+        "upper_bound_cny": null,
+        "period": "2025",
+        "metric": "unknown",
+        "confidence": "low",
+        "scope": "unknown",
+        "source_ids": [
+          "fy-jm",
+          "fy-channel-review"
+        ],
+        "evidence": "两份已打开报道均给出2025全渠道约6亿元，界面转载称品牌GMV，新浪财经头条使用营收表述。待取得财务报表及法人或合并范围后核对口径，营收金额与层级暂留空。",
+        "lower_bound_cny": null,
+        "conflicting": true
+      },
+      "fit": {
+        "reason": "线上渠道投入调整与线下门店运营并行，可核验渠道利润与店效。法人营收和控制关系仍待核实。",
+        "pain_hypotheses": [
+          "假设：跨平台广告、退款与门店租金人工需要统一口径才能比较渠道贡献。",
+          "假设：品牌体验门店和线上商店的会员复购及商品组合可联合分析。"
+        ],
+        "validation_question": "天猫、内容平台和门店能否按SKU对齐净收入、投放与履约成本？2025年约6亿元对应哪个主体与指标？",
+        "opener": "看到品牌同时优化线上投入和拓展线下体验店，想了解团队怎样比较各渠道的贡献利润与复购。",
+        "signals": [
+          {
+            "dimension": "data_complexity",
+            "evidence": "品牌同时经营天猫、内容电商和线下体验门店，涉及跨渠道数据。",
+            "source_ids": [
+              "fy-jm",
+              "fy-channel-review"
+            ]
+          },
+          {
+            "dimension": "operating_change",
+            "evidence": "报道记载2026年北京旗舰店开业，近期双11报道也描述品牌调整内容投流与天猫投入。",
+            "source_ids": [
+              "fy-jm",
+              "fy-channel-review"
+            ]
+          }
+        ],
+        "cautions": []
+      },
+      "id": "co-729da55c741f9d37",
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-17",
+      "last_verified": "2026-12-17",
+      "qualification": {
+        "status": "review",
+        "reasons": [
+          "上市状态或主体关系待核验",
+          "GMV、销售额不能替代营业收入",
+          "缺少可核对的营收上限",
+          "营收证据或统计主体待核验",
+          "营收证据存在冲突"
+        ]
+      },
+      "ranking": {
+        "revenue_tier": "unknown",
+        "revenue_label": "营收分层待核验",
+        "match_level": "high",
+        "match_label": "画像高匹配",
+        "match_score": 4,
+        "reasons": [
+          "品牌同时经营天猫、内容电商和线下体验门店，涉及跨渠道数据。",
+          "报道记载2026年北京旗舰店开业，近期双11报道也描述品牌调整内容投流与天猫投入。"
+        ],
+        "cautions": [],
+        "highlight": true,
+        "highlight_label": "高匹配 · 优先核验"
+      }
+    },
+    {
       "name": "义乌夏歌信息科技有限公司",
       "aliases": [],
       "brands": [
@@ -710,130 +847,6 @@
         "reasons": [
           "官网明确列出多个海外平台、自营网站及家居、美妆、服饰、饰品、电子品类。",
           "官网列深圳宝安及广州办公地点，属于广东可核对的业务团队线索；总部在浙江。"
-        ],
-        "cautions": [],
-        "highlight": true,
-        "highlight_label": "高匹配 · 优先核验"
-      }
-    },
-    {
-      "name": "杭州白昼与梦生物科技有限公司",
-      "sector": "电商",
-      "city": "浙江杭州",
-      "business": "运营馥郁满铺，布局护肤、香氛及线下体验门店。",
-      "scale": "界面转载报道：截至2026-06落地5家直营店，2026-09北京700平方米旗舰店开业；扩店计划不作实际门店数。",
-      "channels": [
-        "线上电商",
-        "线下门店"
-      ],
-      "brands": [
-        "馥郁满铺",
-        "AromeManpo"
-      ],
-      "aliases": [],
-      "sources": [
-        {
-          "id": "fy-jm",
-          "url": "https://www.jiemian.com/article/15386553.html",
-          "title": "馥郁满铺渠道与融资分析",
-          "publisher": "界面新闻/JMedia",
-          "kind": "media",
-          "published_at": null,
-          "accessed_at": "2026-12-11"
-        },
-        {
-          "id": "fy-sina",
-          "url": "https://finance.sina.cn/2026-05-14/detail-inhxvpqq8836309.d.html?cid=76524&node_id=76524&vt=4",
-          "title": "颖通控股投资馥郁满铺",
-          "publisher": "界面新闻/新浪",
-          "kind": "search_only",
-          "published_at": "2026-05-14",
-          "accessed_at": "2026-12-04",
-          "note": "仅搜索摘要可读，正文未成功打开"
-        },
-        {
-          "id": "fy-36kr",
-          "url": "https://36kr.com/p/3832924137138057",
-          "title": "馥郁满铺B轮融资与全渠道GMV",
-          "publisher": "36氪",
-          "kind": "search_only",
-          "published_at": "2026-06-01",
-          "accessed_at": "2026-12-04",
-          "note": "原网页安全检测，仅搜索摘要可读"
-        }
-      ],
-      "contacts": [],
-      "listing": {
-        "status": "unknown",
-        "as_of": "2026-12-11",
-        "evidence": "重读界面转载记载2026-05颖通取得15%股权，少数股权投资不等于上市集团控股；仍无截至本轮的完整控制关系及上市状态证据。",
-        "source_ids": [
-          "fy-jm"
-        ]
-      },
-      "revenue": {
-        "amount_cny": null,
-        "upper_bound_cny": null,
-        "period": "2025",
-        "metric": "gmv",
-        "confidence": "low",
-        "scope": "unknown",
-        "source_ids": [
-          "fy-jm",
-          "fy-sina",
-          "fy-36kr"
-        ],
-        "evidence": "重读报道中的近6亿元为品牌GMV线索；未提供2025同法人全量营业收入和上限。融资估值6.5亿元及少数股权投资额都不能替代营收。"
-      },
-      "fit": {
-        "priority": "high",
-        "reason": "线上经营与线下门店扩张并行，可验证渠道贡献和店效。",
-        "pain_hypotheses": [
-          "比较线上投放与线下门店的贡献利润。",
-          "核对会员复购、商品组合与门店库存周转。"
-        ],
-        "validation_question": "线上与新门店现在能否按商品比较退款、投放、租金人工后的贡献？2025全公司财务营收与最新控股结构分别是什么口径？",
-        "opener": "看到品牌在扩展线下体验店，想了解线上和门店的经营数据现在如何一起看。",
-        "signals": [
-          {
-            "dimension": "data_complexity",
-            "evidence": "护肤、香氛产品覆盖线上销售和线下体验门店。",
-            "source_ids": [
-              "fy-jm"
-            ]
-          },
-          {
-            "dimension": "operating_change",
-            "evidence": "报道记载2026-09北京旗舰店开业，线上经营同时推进线下体验门店。",
-            "source_ids": [
-              "fy-jm"
-            ]
-          }
-        ],
-        "cautions": []
-      },
-      "id": "co-729da55c741f9d37",
-      "first_seen": "2026-12-04",
-      "last_seen": "2026-12-11",
-      "last_verified": "2026-12-11",
-      "qualification": {
-        "status": "review",
-        "reasons": [
-          "上市状态或主体关系待核验",
-          "GMV、销售额不能替代营业收入",
-          "缺少可核对的营收上限",
-          "营收证据或统计主体待核验"
-        ]
-      },
-      "ranking": {
-        "revenue_tier": "unknown",
-        "revenue_label": "营收分层待核验",
-        "match_level": "high",
-        "match_label": "画像高匹配",
-        "match_score": 4,
-        "reasons": [
-          "护肤、香氛产品覆盖线上销售和线下体验门店。",
-          "报道记载2026-09北京旗舰店开业，线上经营同时推进线下体验门店。"
         ],
         "cautions": [],
         "highlight": true,
@@ -1334,6 +1347,165 @@
         ],
         "cautions": [
           "报道回述集团1100余名员工，超过优先适配团队范围；须确认独立电商团队和决策边界。"
+        ],
+        "highlight": false,
+        "highlight_label": ""
+      }
+    },
+    {
+      "name": "武汉今天梦想商贸有限公司",
+      "sector": "连锁",
+      "city": "湖北武汉",
+      "aliases": [],
+      "brands": [
+        "Today今天便利店"
+      ],
+      "business": "便利店零售、门店加盟及鲜食供应链运营。官网页脚与2026年校企合作报道可核对经营主体。",
+      "scale": "中国连锁经营协会2026榜单公开转载列截至2025-12-31品牌门店共742家，直营和加盟门店拆分、当前门店总数及采购团队人数待核。",
+      "channels": [
+        "线下便利店",
+        "加盟网络"
+      ],
+      "sources": [
+        {
+          "id": "td-join",
+          "url": "https://www.today36524.com/mobile/join",
+          "title": "Today便利店官网加盟页与经营主体",
+          "publisher": "Today今天便利店",
+          "kind": "official",
+          "published_at": null,
+          "accessed_at": "2026-12-17"
+        },
+        {
+          "id": "td-contact",
+          "url": "https://www.today36524.com/mobile/contact",
+          "title": "Today官网供应商合作入口",
+          "publisher": "Today今天便利店",
+          "kind": "official",
+          "published_at": null,
+          "accessed_at": "2026-12-17"
+        },
+        {
+          "id": "td-ccfa",
+          "url": "https://www.ccfa.org.cn/portal/cn/xiangxi.jsp?id=447141",
+          "title": "2026年中国便利店Top100发布及统计日期",
+          "publisher": "中国连锁经营协会",
+          "kind": "official",
+          "published_at": "2026-04-21",
+          "accessed_at": "2026-12-17"
+        },
+        {
+          "id": "td-ccfa-copy",
+          "url": "https://www.scribd.com/document/1031373094/2026%E5%B9%B4%E4%B8%AD%E5%9B%BD%E4%BE%BF%E5%88%A9%E5%BA%97Top100",
+          "title": "便利店榜单公开转载，第42行武汉今天梦想742家",
+          "publisher": "中国连锁经营协会榜单/Scribd转载",
+          "kind": "media",
+          "published_at": null,
+          "accessed_at": "2026-12-17"
+        },
+        {
+          "id": "td-college",
+          "url": "https://www.whcibe.com/info/1027/58691.htm",
+          "title": "2026年Today校企合作和门店运营介绍",
+          "publisher": "武汉纺织大学外经贸学院",
+          "kind": "official",
+          "published_at": "2026-05-25",
+          "accessed_at": "2026-12-17"
+        },
+        {
+          "id": "td-kpmg",
+          "url": "https://assets.kpmg.com/content/dam/kpmgsites/cn/pdf/zh/2025/02/kpmg-china-consumer-50.pdf.coredownload.inline.pdf#page=56",
+          "title": "消费50企业评选，第56页Today零售云平台案例",
+          "publisher": "毕马威中国",
+          "kind": "media",
+          "published_at": null,
+          "accessed_at": "2026-12-17"
+        }
+      ],
+      "contacts": [
+        {
+          "label": "官网供应商合作页面，软件采购职能需确认",
+          "url": "https://www.today36524.com/mobile/contact"
+        }
+      ],
+      "listing": {
+        "status": "unknown",
+        "as_of": "2026-12-17",
+        "evidence": "官网与校企合作原文核对经营主体，公开检索尚未取得可确认当前实控方及境内外上市状态的完整材料。",
+        "source_ids": [
+          "td-contact",
+          "td-college"
+        ]
+      },
+      "revenue": {
+        "amount_cny": null,
+        "lower_bound_cny": null,
+        "upper_bound_cny": null,
+        "period": null,
+        "metric": "unknown",
+        "scope": "unknown",
+        "confidence": "low",
+        "evidence": "已读榜单统计品牌店数，公开原文尚缺2025同主体的完整年度营业收入。加盟店流水、单店销售、供货收入与合并营业收入需要分别核对。",
+        "source_ids": [
+          "td-ccfa",
+          "td-ccfa-copy",
+          "td-join"
+        ]
+      },
+      "fit": {
+        "reason": "多门店与直营/加盟经营口径带来店效、鲜食损耗和供应链分析场景。历史案例已描述自建零售云平台，先核现有系统的数据覆盖。",
+        "pain_hypotheses": [
+          "假设：直营与加盟的销售、库存和报损需要不同的核算口径。",
+          "假设：鲜食到货、售罄和报损数据可交叉分析，以验证各店订货与损耗。"
+        ],
+        "validation_question": "自建系统目前怎样比较直营与加盟店的鲜食售罄、报损和周转？总部还有哪些门店经营数据需要跨系统汇总？",
+        "opener": "看到Today运营多门店及鲜食业务，想了解现有系统对各店周转和损耗分析的覆盖范围。",
+        "signals": [
+          {
+            "dimension": "data_complexity",
+            "evidence": "榜单公开行显示多门店，官网有加盟业务，适合核验总部、门店与加盟数据的口径。",
+            "source_ids": [
+              "td-ccfa-copy",
+              "td-join"
+            ]
+          }
+        ],
+        "cautions": [
+          {
+            "kind": "system_fit",
+            "evidence": "毕马威案例提及自建零售云平台，当前运营、库存、报损与经营分析覆盖仍待确认。",
+            "source_ids": [
+              "td-kpmg",
+              "td-college"
+            ]
+          }
+        ]
+      },
+      "id": "co-91f9291dfb81db41",
+      "first_seen": "2026-12-17",
+      "last_seen": "2026-12-17",
+      "last_verified": "2026-12-17",
+      "qualification": {
+        "status": "review",
+        "reasons": [
+          "上市状态或主体关系待核验",
+          "GMV、销售额不能替代营业收入",
+          "缺少可核对的营收上限",
+          "营收证据或统计主体待核验",
+          "缺少最近完整年度营收"
+        ]
+      },
+      "ranking": {
+        "revenue_tier": "unknown",
+        "revenue_label": "营收分层待核验",
+        "match_level": "low",
+        "match_label": "画像待补充",
+        "match_score": 1,
+        "reasons": [
+          "榜单公开行显示多门店，官网有加盟业务，适合核验总部、门店与加盟数据的口径。"
+        ],
+        "cautions": [
+          "毕马威案例提及自建零售云平台，当前运营、库存、报损与经营分析覆盖仍待确认。"
         ],
         "highlight": false,
         "highlight_label": ""
@@ -2156,38 +2328,35 @@
   ],
   "run": {
     "status": "partial",
-    "attempted_at": "2026-12-14T10:31:11+08:00",
-    "new_count": 2,
-    "updated_count": 2,
-    "query_count": 21,
+    "attempted_at": "2026-12-17T08:37:38+08:00",
+    "new_count": 1,
+    "updated_count": 1,
+    "query_count": 18,
     "queries": [
-      "青岛 电商 企业 \"2025\" \"营收\" \"亿元\" 品牌",
-      "郑州 跨境电商 企业 \"2025\" \"营业收入\"",
-      "山东 连锁 超市 \"2025\" \"营业收入\" 未上市",
-      "河南 零售 企业 \"2025年\" \"营收\" \"亿元\"",
-      "\"日照凌云\" \"2025\" 营收",
-      "\"韩都衣舍\" \"2025\" 营收",
-      "\"百秋尚美\" \"2026\" 招股书 港交所",
-      "\"郑州\" 跨境电商 \"年销售额\" 公司",
-      "\"日照\" \"凌云\" 超市 官网 公司",
-      "\"郑州意塑网络科技有限公司\" 官网",
-      "\"sehk26042904996\" \"pdf\"",
-      "\"百秋尚美\" \"上市\" \"2026年12月\"",
-      "\"郑州小魔兽\" 公司 官网",
-      "\"山东婴贝儿\" 官网 \"2026\"",
-      "\"青岛\" \"跨境电商\" \"年营收\" \"2025\"",
-      "\"沃谷果蔬好超市\" \"2026\"",
-      "\"2025年年度报告\" \"百秋尚美\" \"营业收入\"",
-      "\"郑州小魔兽电子商务有限公司\" \"2026\" \"上市\"",
-      "\"沃谷果蔬好超市\" 股东 上市 营收",
-      "\"泽鹿视界数字科技(杭州)有限公司\" 上市 控股",
-      "\"郑州意塑网络科技有限公司\" 股东 上市"
+      "湖北 电商 品牌 \"2025年\" \"营收\" 亿元 公司",
+      "武汉 跨境电商 \"2025年\" \"销售额\" 亿元 企业",
+      "武汉 有家便利店 \"2025年\" 营收",
+      "长沙 千惠 连锁 超市 2025 营收 门店",
+      "\"有家便利店\" \"有限公司\" 官网 门店 股东 武汉",
+      "\"武汉可多\" \"2025\" 门店 营收",
+      "\"湖南珊珊\" 便利店 \"2025\" 门店 公司",
+      "武汉 \"2025年\" \"营业收入\" 超市 联营 企业",
+      "\"伟龙食品有限公司\" \"2025年\" 营业收入",
+      "\"馥郁满铺\" \"2025\" \"营收\" 2026",
+      "\"湖北省新华书店（集团）有限公司\" \"2025\" 营业收入 控股",
+      "\"珊珊便利有限公司\" 2026 官网 门店 股东",
+      "\"武汉今天梦想商贸有限公司\" 2026 官网 加盟 营收",
+      "\"馥郁满铺\" \"2025年全渠道6亿元\" 营收 GMV",
+      "\"2026年中国便利店Top100\" \"武汉今天梦想\" \"742\"",
+      "\"武汉今天梦想商贸有限公司\" \"营业收入\" \"2025\" 股东 控股",
+      "\"武汉今天梦想商贸有限公司\" 门店 数字化 2026 湖北",
+      "site:ccfa.org.cn \"2026年中国便利店Top100\""
     ],
-    "source_count": 12,
-    "summary": "实际执行12月14日，未为12月13日补造记录。四类发现检索轮换山东/河南，并沿线复核杭州品牌主体。新增意塑、泽鹿视界2家，复核百秋尚美、沃谷果蔬好2家。百秋媒体15.87亿元与歌力思年报15.763928亿元口径未调节，撤下精确金额并标冲突；歌力思2026半年报仅表明少数股权联营，不按控股排除。意塑历史业绩与法人时间矛盾；泽鹿收入仅招聘摘要，不认定优先营收层。不凑数收录旧日照规模或小魔兽同名集团主体。全网不可穷尽，未读取私人客户原表或联系企业。",
+    "source_count": 10,
+    "summary": "12月17日采集覆盖电商、跨境电商、零售、连锁，发现查询轮换湖北、湖南。新增武汉Today，复核馥郁满铺。Today的742家是2025年末品牌门店统计，营收和控股仍待核，已有数字化系统线索。馥郁满铺约6亿元存在指标口径差异，维持高匹配优先核验。检索覆盖限上述公开来源。",
     "errors": [
-      "港交所百秋申请索引、浙大就业页与朝阳区抽检PDF原文未成功读取；相关搜索摘要不作资格或正面画像证据。",
-      "百秋营收来源存在未消解差异，意塑历史业绩主体不清；新增两家及两家复核均未取得当前完整上市/控制证据，继续待核验。"
+      "协会网页已读，门店明细通过可读的协会榜单公开转载核对。伟龙报纸PDF原文访问受限，本轮未据摘要刷新其核验日期。",
+      "新增主体与复核主体均缺完整2025财务营收及截至本轮的上市、实控证据，继续待核验。"
     ]
   },
   "schedule": {
@@ -2198,7 +2367,7 @@
   },
   "ranking_policy": {
     "id": "2026-12-04-revenue-1-20-50",
-    "updated_at": "2026-12-14T10:31:11+08:00",
+    "updated_at": "2026-12-17T08:37:38+08:00",
     "preferred_revenue_cny": [
       100000000,
       2000000000
