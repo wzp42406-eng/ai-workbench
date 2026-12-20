@@ -1,8 +1,170 @@
 {
   "schema_version": 1,
-  "date": "2026-12-17",
-  "generated_at": "2026-12-17T08:37:38+08:00",
+  "date": "2026-12-20",
+  "generated_at": "2026-12-20T13:49:50+08:00",
   "companies": [
+    {
+      "name": "尚睿科技股份有限公司",
+      "credit_code": "9144190056825226X6",
+      "aliases": [
+        "东莞市尚睿电子商务有限公司"
+      ],
+      "brands": [
+        "SainStore",
+        "ORORO"
+      ],
+      "sector": "跨境电商",
+      "city": "广东东莞",
+      "business": "自主消费品牌研发、销售及少量电商代运营，覆盖功能服饰、家居生活、数码与创客硬件。",
+      "scale": "2025年度经审计合并营收约17.07亿元。12月20日查看官网，官网展示服务覆盖32个品牌、2000余件商品，统计截止日未披露。当前采购团队规模待核。",
+      "channels": [
+        "Amazon",
+        "自有品牌官网",
+        "跨境商品销售与代运营"
+      ],
+      "sources": [
+        {
+          "id": "sr-annual",
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN202604091821096187_1.pdf?1775761255000.pdf=#page=80",
+          "title": "2025年年度报告及审计意见",
+          "publisher": "尚睿科技/东方财富披露转载",
+          "kind": "disclosure",
+          "published_at": "2026-04-09",
+          "accessed_at": "2026-12-20"
+        },
+        {
+          "id": "sr-half",
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN202608201828209341_1.pdf?1787248049000.pdf=#page=5",
+          "title": "2026半年报的挂牌场所与实控关系",
+          "publisher": "尚睿科技/东方财富披露转载",
+          "kind": "disclosure",
+          "published_at": "2026-08-20",
+          "accessed_at": "2026-12-20"
+        },
+        {
+          "id": "sr-dec",
+          "url": "https://file.finance.sina.com.cn/211.154.219.97%3A9494/MRGG/SBGG/2026/2026-12/2026-12-04/9ED340F19C-11C6A29D18FE08F71CDCAD9A3B48929F.PDF#page=5",
+          "title": "12月公告的北交所发行上市决议延期",
+          "publisher": "尚睿科技/新浪披露转载",
+          "kind": "disclosure",
+          "published_at": "2026-12-04",
+          "accessed_at": "2026-12-20"
+        },
+        {
+          "id": "sr-reg",
+          "url": "https://www.cnverify.com/company/Sainstore-Technology-Co-Ltd",
+          "title": "企业登记类型公开汇编",
+          "publisher": "CNVerify",
+          "kind": "media",
+          "published_at": null,
+          "accessed_at": "2026-12-20"
+        },
+        {
+          "id": "sr-rule",
+          "url": "https://www.csrc.gov.cn/csrc/c101953/c7547341/7547341/files/%E9%99%84%E4%BB%B61%EF%BC%9A%E3%80%8A%E5%85%B3%E4%BA%8E%E4%BF%AE%E6%94%B9%E9%83%A8%E5%88%86%E8%AF%81%E5%88%B8%E6%9C%9F%E8%B4%A7%E8%A7%84%E7%AB%A0%E7%9A%84%E5%86%B3%E5%AE%9A%E3%80%8B.pdf#page=110",
+          "title": "非上市公众公司监管定义，2025年修正",
+          "publisher": "中国证监会",
+          "kind": "government",
+          "published_at": "2025-02-19",
+          "accessed_at": "2026-12-20"
+        },
+        {
+          "id": "sr-site",
+          "url": "https://www.sainstore.com.cn/",
+          "title": "官网经营品牌、品类及商品规模",
+          "publisher": "尚睿科技",
+          "kind": "official",
+          "published_at": null,
+          "accessed_at": "2026-12-20"
+        }
+      ],
+      "contacts": [],
+      "listing": {
+        "status": "unlisted",
+        "as_of": "2026-12-20",
+        "evidence": "按证券交易所上市口径核对。2026半年报列股票交易场所为全国股转系统创新层（874727），控股股东为东莞班天、实控人为自然人。12月4日披露仍在延长北交所申报决议有效期，登记公开汇编列非上市。本轮也按披露的中英文名称检索适用港美市场，以发行人列明的交易场所、近期申报和实控披露相互印证。后续发行上市或控制权变化需复核。",
+        "source_ids": [
+          "sr-half",
+          "sr-dec",
+          "sr-reg",
+          "sr-rule"
+        ]
+      },
+      "revenue": {
+        "amount_cny": 1707296586.88,
+        "lower_bound_cny": null,
+        "upper_bound_cny": null,
+        "period": "2025",
+        "metric": "revenue",
+        "scope": "group",
+        "confidence": "high",
+        "evidence": "2025年年报主要会计数据列本期营业收入人民币1,707,296,586.88元，审计意见覆盖2025年合并及母公司财务报表。采用合并营业收入进入1亿—20亿元优先层。",
+        "source_ids": [
+          "sr-annual"
+        ]
+      },
+      "fit": {
+        "reason": "自主品牌、多渠道商品与跨境仓配构成渠道和库存分析场景。东莞本地可核验，IPO进度和现有经营分析工具需在跟进前确认。",
+        "pain_hypotheses": [
+          "假设：Amazon和品牌官网的退款、平台费与履约成本可按SKU对齐以比较贡献利润。",
+          "假设：平台仓和自营仓的数据可联合分析备货及周转。"
+        ],
+        "validation_question": "品牌官网和Amazon结算能否与仓配成本按SKU合并比较？当前报表覆盖哪些跨币种利润与库存口径？",
+        "opener": "看到尚睿同时运营自有品牌和海外电商渠道，想了解各站点SKU的贡献利润与仓库周转现在怎样一起看。",
+        "signals": [
+          {
+            "dimension": "data_complexity",
+            "evidence": "年报与官网显示多品类、自主品牌及跨境销售，官网展示的服务商品超过2000件。",
+            "source_ids": [
+              "sr-annual",
+              "sr-site"
+            ]
+          },
+          {
+            "dimension": "region_fit",
+            "evidence": "半年报登记办公地为广东东莞。",
+            "source_ids": [
+              "sr-half"
+            ]
+          }
+        ],
+        "cautions": [
+          {
+            "kind": "ipo",
+            "evidence": "12月公告披露北交所申报决议延期，采购时间和决策边界需结合申报进度确认。",
+            "source_ids": [
+              "sr-dec"
+            ]
+          }
+        ]
+      },
+      "id": "co-1940754fd9d5513f",
+      "first_seen": "2026-12-20",
+      "last_seen": "2026-12-20",
+      "last_verified": "2026-12-20",
+      "qualification": {
+        "status": "eligible",
+        "reasons": [
+          "未上市，最近完整年度营收不超过50亿元"
+        ]
+      },
+      "ranking": {
+        "revenue_tier": "preferred",
+        "revenue_label": "1亿—20亿元 · 优先",
+        "match_level": "low",
+        "match_label": "画像待补充",
+        "match_score": 2,
+        "reasons": [
+          "年报与官网显示多品类、自主品牌及跨境销售，官网展示的服务商品超过2000件。",
+          "半年报登记办公地为广东东莞。"
+        ],
+        "cautions": [
+          "12月公告披露北交所申报决议延期，采购时间和决策边界需结合申报进度确认。"
+        ],
+        "highlight": false,
+        "highlight_label": ""
+      }
+    },
     {
       "name": "浙江毛源昌眼镜股份有限公司",
       "aliases": [],
@@ -145,6 +307,184 @@
       }
     },
     {
+      "name": "深圳市几素科技有限公司",
+      "credit_code": null,
+      "aliases": [],
+      "brands": [
+        "几素",
+        "JisuLife"
+      ],
+      "sector": "跨境电商",
+      "city": "广东深圳",
+      "business": "便携风扇等小家电品牌，通过国内电商、海外电商及零售渠道销售。",
+      "scale": "12月20日重读官网公开页面。2025历程记载全球入驻线下门店超过2万家、累计出货超过6000万台。同页另有6000余入驻网点的汇总，统计范围与日期待核。招聘平台标100—499人，待核采购团队。",
+      "channels": [
+        "天猫",
+        "京东",
+        "抖音",
+        "有赞官方商城",
+        "Amazon",
+        "海外线下零售"
+      ],
+      "sources": [
+        {
+          "id": "js-brand",
+          "url": "https://www.jisulife.com.cn/brand-story",
+          "title": "几素品牌故事与发展历程",
+          "publisher": "几素官网",
+          "kind": "official",
+          "published_at": null,
+          "accessed_at": "2026-12-20"
+        },
+        {
+          "id": "js-contact",
+          "url": "https://www.jisulife.com.cn/contact-us",
+          "title": "几素官方联系资料与购买渠道",
+          "publisher": "几素官网",
+          "kind": "official",
+          "published_at": null,
+          "accessed_at": "2026-12-12"
+        },
+        {
+          "id": "js-privacy",
+          "url": "https://www.jisulife.com.cn/privacy-policy",
+          "title": "几素网站运营主体说明",
+          "publisher": "几素官网",
+          "kind": "official",
+          "published_at": null,
+          "accessed_at": "2026-12-07"
+        },
+        {
+          "id": "js-gov",
+          "url": "https://scjgj.sh.gov.cn/923/20261130/2c984a72a21a8de301a22bc3c08718eb.html",
+          "title": "2026年上海市加湿器产品质量监督抽查结果（JisuLife标称生产者）",
+          "publisher": "上海市市场监督管理局",
+          "kind": "government",
+          "published_at": "2026-11-30",
+          "accessed_at": "2026-12-07"
+        },
+        {
+          "id": "js-interview",
+          "url": "https://finance.sina.com.cn/wm/2025-05-25/doc-inexuunc0748318.shtml",
+          "title": "90后广东人创业卖小风扇，年销超10亿",
+          "publisher": "天下网商/新浪财经",
+          "kind": "media",
+          "published_at": "2025-05-25",
+          "accessed_at": "2026-12-07"
+        },
+        {
+          "id": "js-sznews-2024",
+          "url": "https://sznews.com/news/content/2025-07/06/content_31621237.htm",
+          "title": "深圳小风扇走红东南亚",
+          "publisher": "深圳商报/深圳新闻网",
+          "kind": "media",
+          "published_at": "2025-07-06",
+          "accessed_at": "2026-12-08"
+        },
+        {
+          "id": "js-employer-2026",
+          "url": "https://m.zhipin.com/companys/4af0fae3dbc77d5b1XR70tW_EQ~~.html",
+          "title": "几素企业招聘介绍与人数范围（不采集招聘联系人）",
+          "publisher": "BOSS直聘/企业自述",
+          "kind": "employer_statement",
+          "published_at": null,
+          "accessed_at": "2026-12-12"
+        }
+      ],
+      "contacts": [
+        {
+          "label": "官方销售、渠道及市场合作入口",
+          "url": "https://www.jisulife.com.cn/contact-us"
+        }
+      ],
+      "listing": {
+        "status": "unknown",
+        "as_of": "2026-12-20",
+        "evidence": "品牌官网确认经营范围和零售渠道，同主体的完整实控链与境内外上市状态仍待核实。此前主体材料保留原核验日期。",
+        "source_ids": [
+          "js-brand",
+          "js-contact",
+          "js-gov",
+          "js-employer-2026"
+        ]
+      },
+      "revenue": {
+        "amount_cny": null,
+        "lower_bound_cny": 1000000000,
+        "upper_bound_cny": null,
+        "period": "2024",
+        "metric": "revenue",
+        "scope": "unknown",
+        "confidence": "medium",
+        "source_ids": [
+          "js-sznews-2024"
+        ],
+        "evidence": "2025-07-06深圳商报报道明确：2024年品牌年营收突破10亿元。不是2025年完整财务营收，且无上限与法人范围，不填精确10亿元、不据此确认为1—20亿元层级。"
+      },
+      "fit": {
+        "reason": "广东本地、多平台与海外零售并行，招聘人数范围符合优先核验团队线索；适合先验证渠道/SKU贡献和库存分析。2025完整营收及当前控股关系仍缺，不能认定资格。",
+        "pain_hypotheses": [
+          "假设：不同国家、平台、退款和广告费用的口径需要统一，先核对SKU贡献利润。",
+          "假设：不同气候市场的季节错峰销售会增加备货与库存周转分析维度。"
+        ],
+        "validation_question": "现在是否能按SKU、国家和平台，同时看扣除退款、履约和广告后的贡献利润与库存周转？",
+        "opener": "看到几素既做国内电商也进入海外零售渠道，想了解各市场和SKU的利润、备货数据目前怎样一起分析。",
+        "signals": [
+          {
+            "dimension": "data_complexity",
+            "evidence": "官网列国内电商渠道，发展历程记载品牌入驻Costco等海外零售渠道，支持按市场和渠道核验数据口径。",
+            "source_ids": [
+              "js-brand",
+              "js-contact"
+            ]
+          },
+          {
+            "dimension": "region_fit",
+            "evidence": "官方联系地址位于深圳龙岗天安云谷，符合广东区域优先线索。",
+            "source_ids": [
+              "js-contact"
+            ]
+          },
+          {
+            "dimension": "team_fit",
+            "evidence": "已打开企业招聘介绍，平台标100—499人；仅作团队规模线索，仍需核对实际采购和使用团队。",
+            "source_ids": [
+              "js-employer-2026"
+            ]
+          }
+        ],
+        "cautions": []
+      },
+      "id": "co-09c0028fb8c9febe",
+      "first_seen": "2026-12-07",
+      "last_seen": "2026-12-20",
+      "last_verified": "2026-12-20",
+      "qualification": {
+        "status": "review",
+        "reasons": [
+          "上市状态或主体关系待核验",
+          "缺少可核对的营收上限",
+          "营收证据或统计主体待核验",
+          "缺少最近完整年度营收"
+        ]
+      },
+      "ranking": {
+        "revenue_tier": "unknown",
+        "revenue_label": "营收分层待核验",
+        "match_level": "high",
+        "match_label": "画像高匹配",
+        "match_score": 5,
+        "reasons": [
+          "官网列国内电商渠道，发展历程记载品牌入驻Costco等海外零售渠道，支持按市场和渠道核验数据口径。",
+          "官方联系地址位于深圳龙岗天安云谷，符合广东区域优先线索。",
+          "已打开企业招聘介绍，平台标100—499人；仅作团队规模线索，仍需核对实际采购和使用团队。"
+        ],
+        "cautions": [],
+        "highlight": true,
+        "highlight_label": "高匹配 · 优先核验"
+      }
+    },
+    {
       "name": "郑州意塑网络科技有限公司",
       "aliases": [],
       "brands": [],
@@ -261,184 +601,6 @@
         ],
         "highlight": false,
         "highlight_label": ""
-      }
-    },
-    {
-      "name": "深圳市几素科技有限公司",
-      "credit_code": null,
-      "aliases": [],
-      "brands": [
-        "几素",
-        "JisuLife"
-      ],
-      "sector": "跨境电商",
-      "city": "广东深圳",
-      "business": "便携风扇等小家电品牌，通过国内电商、海外电商及零售渠道销售。",
-      "scale": "12月12日重读官网：2025历程写全球入驻线下门店超2万家、累计出货超6000万台；同页汇总另写6000余入驻网点，未解释口径差异，不视为同日可比数据或自营门店。招聘平台标100—499人，非审计人数。",
-      "channels": [
-        "天猫",
-        "京东",
-        "抖音",
-        "有赞官方商城",
-        "Amazon",
-        "海外线下零售"
-      ],
-      "sources": [
-        {
-          "id": "js-brand",
-          "url": "https://www.jisulife.com.cn/brand-story",
-          "title": "几素品牌故事与发展历程",
-          "publisher": "几素官网",
-          "kind": "official",
-          "published_at": null,
-          "accessed_at": "2026-12-12"
-        },
-        {
-          "id": "js-contact",
-          "url": "https://www.jisulife.com.cn/contact-us",
-          "title": "几素官方联系资料与购买渠道",
-          "publisher": "几素官网",
-          "kind": "official",
-          "published_at": null,
-          "accessed_at": "2026-12-12"
-        },
-        {
-          "id": "js-privacy",
-          "url": "https://www.jisulife.com.cn/privacy-policy",
-          "title": "几素网站运营主体说明",
-          "publisher": "几素官网",
-          "kind": "official",
-          "published_at": null,
-          "accessed_at": "2026-12-07"
-        },
-        {
-          "id": "js-gov",
-          "url": "https://scjgj.sh.gov.cn/923/20261130/2c984a72a21a8de301a22bc3c08718eb.html",
-          "title": "2026年上海市加湿器产品质量监督抽查结果（JisuLife标称生产者）",
-          "publisher": "上海市市场监督管理局",
-          "kind": "government",
-          "published_at": "2026-11-30",
-          "accessed_at": "2026-12-07"
-        },
-        {
-          "id": "js-interview",
-          "url": "https://finance.sina.com.cn/wm/2025-05-25/doc-inexuunc0748318.shtml",
-          "title": "90后广东人创业卖小风扇，年销超10亿",
-          "publisher": "天下网商/新浪财经",
-          "kind": "media",
-          "published_at": "2025-05-25",
-          "accessed_at": "2026-12-07"
-        },
-        {
-          "id": "js-sznews-2024",
-          "url": "https://sznews.com/news/content/2025-07/06/content_31621237.htm",
-          "title": "深圳小风扇走红东南亚",
-          "publisher": "深圳商报/深圳新闻网",
-          "kind": "media",
-          "published_at": "2025-07-06",
-          "accessed_at": "2026-12-08"
-        },
-        {
-          "id": "js-employer-2026",
-          "url": "https://m.zhipin.com/companys/4af0fae3dbc77d5b1XR70tW_EQ~~.html",
-          "title": "几素企业招聘介绍与人数范围（不采集招聘联系人）",
-          "publisher": "BOSS直聘/企业自述",
-          "kind": "employer_statement",
-          "published_at": null,
-          "accessed_at": "2026-12-12"
-        }
-      ],
-      "contacts": [
-        {
-          "label": "官方销售、渠道及市场合作入口",
-          "url": "https://www.jisulife.com.cn/contact-us"
-        }
-      ],
-      "listing": {
-        "status": "unknown",
-        "as_of": "2026-12-12",
-        "evidence": "本轮重读品牌官网、深圳联系地址及招聘页，品牌主体关联延续原官方材料；未获得当前完整股权链及适用境内外市场上市核验证据。招聘页未融资和有限责任公司名称都不能证明未上市或无上市控股方，继续unknown。",
-        "source_ids": [
-          "js-brand",
-          "js-contact",
-          "js-gov",
-          "js-employer-2026"
-        ]
-      },
-      "revenue": {
-        "amount_cny": null,
-        "lower_bound_cny": 1000000000,
-        "upper_bound_cny": null,
-        "period": "2024",
-        "metric": "revenue",
-        "scope": "unknown",
-        "confidence": "medium",
-        "source_ids": [
-          "js-sznews-2024"
-        ],
-        "evidence": "2025-07-06深圳商报报道明确：2024年品牌年营收突破10亿元。不是2025年完整财务营收，且无上限与法人范围，不填精确10亿元、不据此确认为1—20亿元层级。"
-      },
-      "fit": {
-        "reason": "广东本地、多平台与海外零售并行，招聘人数范围符合优先核验团队线索；适合先验证渠道/SKU贡献和库存分析。2025完整营收及当前控股关系仍缺，不能认定资格。",
-        "pain_hypotheses": [
-          "假设：不同国家、平台、退款和广告费用的口径需要统一，先核对SKU贡献利润。",
-          "假设：不同气候市场的季节错峰销售会增加备货与库存周转分析维度。"
-        ],
-        "validation_question": "现在是否能按SKU、国家和平台，同时看扣除退款、履约和广告后的贡献利润与库存周转？",
-        "opener": "看到几素既做国内电商也进入海外零售渠道，想了解各市场和SKU的利润、备货数据目前怎样一起分析。",
-        "signals": [
-          {
-            "dimension": "data_complexity",
-            "evidence": "官网列出天猫、京东、抖音及有赞，品牌历程另列Amazon与线下渠道。",
-            "source_ids": [
-              "js-brand",
-              "js-contact"
-            ]
-          },
-          {
-            "dimension": "region_fit",
-            "evidence": "官方联系地址位于深圳龙岗天安云谷，符合广东区域优先线索。",
-            "source_ids": [
-              "js-contact"
-            ]
-          },
-          {
-            "dimension": "team_fit",
-            "evidence": "已打开企业招聘介绍，平台标100—499人；仅作团队规模线索，仍需核对实际采购和使用团队。",
-            "source_ids": [
-              "js-employer-2026"
-            ]
-          }
-        ],
-        "cautions": []
-      },
-      "id": "co-09c0028fb8c9febe",
-      "first_seen": "2026-12-07",
-      "last_seen": "2026-12-12",
-      "last_verified": "2026-12-12",
-      "qualification": {
-        "status": "review",
-        "reasons": [
-          "上市状态或主体关系待核验",
-          "缺少可核对的营收上限",
-          "营收证据或统计主体待核验",
-          "缺少最近完整年度营收"
-        ]
-      },
-      "ranking": {
-        "revenue_tier": "unknown",
-        "revenue_label": "营收分层待核验",
-        "match_level": "high",
-        "match_label": "画像高匹配",
-        "match_score": 5,
-        "reasons": [
-          "官网列出天猫、京东、抖音及有赞，品牌历程另列Amazon与线下渠道。",
-          "官方联系地址位于深圳龙岗天安云谷，符合广东区域优先线索。",
-          "已打开企业招聘介绍，平台标100—499人；仅作团队规模线索，仍需核对实际采购和使用团队。"
-        ],
-        "cautions": [],
-        "highlight": true,
-        "highlight_label": "高匹配 · 优先核验"
       }
     },
     {
@@ -988,6 +1150,120 @@
         "cautions": [
           "官网自述6000余就业岗位，集团组织远超优先团队范围；实际使用团队与决策链需确认。"
         ],
+        "highlight": false,
+        "highlight_label": ""
+      }
+    },
+    {
+      "name": "福州六意企业管理有限公司",
+      "aliases": [],
+      "brands": [
+        "六意"
+      ],
+      "sector": "连锁",
+      "city": "福建福州",
+      "business": "以便利店为主的区域零售连锁，公开报道介绍其鲜食品类经营。",
+      "scale": "协会2026便利店Top100公开转载列该主体旗下六意截至2025年末508家门店。直营及加盟拆分、当前门店数和采购团队人数待核。",
+      "channels": [
+        "线下便利店"
+      ],
+      "sources": [
+        {
+          "id": "ly-ccfa",
+          "url": "https://www.scribd.com/document/1031373094/2026%E5%B9%B4%E4%B8%AD%E5%9B%BD%E4%BE%BF%E5%88%A9%E5%BA%97Top100",
+          "title": "2026便利店Top100榜单转载，第58行六意508家",
+          "publisher": "中国连锁经营协会榜单/Scribd转载",
+          "kind": "media",
+          "published_at": "2026-04-20",
+          "accessed_at": "2026-12-20"
+        },
+        {
+          "id": "ly-fj",
+          "url": "https://www.fujian.gov.cn/zwgk/ztzl/sxzygwzxsgzx/flsxkmh/202506/t20250609_6922819.htm",
+          "title": "福建便利店报道与六意鲜食业务",
+          "publisher": "福建省人民政府门户网站",
+          "kind": "government",
+          "published_at": "2025-06-09",
+          "accessed_at": "2026-12-20"
+        },
+        {
+          "id": "ly-digi",
+          "url": "https://k.sina.cn/article_5888759307_15eff560b001015edx.html",
+          "title": "六意鲜历史数字化项目线索，正文访问受限",
+          "publisher": "新浪新闻转载",
+          "kind": "search_only",
+          "published_at": null,
+          "accessed_at": "2026-12-20"
+        }
+      ],
+      "contacts": [],
+      "listing": {
+        "status": "unknown",
+        "as_of": "2026-12-20",
+        "evidence": "协会榜单可识别六意品牌对应法人。检索后仍缺能判断最新控股主体及境内外上市状态的完整披露。",
+        "source_ids": [
+          "ly-ccfa",
+          "ly-fj"
+        ]
+      },
+      "revenue": {
+        "amount_cny": null,
+        "lower_bound_cny": null,
+        "upper_bound_cny": null,
+        "period": null,
+        "metric": "unknown",
+        "scope": "unknown",
+        "confidence": "low",
+        "evidence": "已读公开资料给出2025年末门店规模与品类线索，尚无可核对的2025年度同主体营业收入及上限。",
+        "source_ids": [
+          "ly-ccfa",
+          "ly-fj"
+        ]
+      },
+      "fit": {
+        "reason": "多门店与鲜食业务适合核验各店动销和报损分析。有历史数字化项目检索线索，现有工具与覆盖待确认。",
+        "pain_hypotheses": [
+          "假设：各店鲜食到货、售罄和报损记录可关联，用于复核订货量与损耗。",
+          "假设：按门店和品类对齐毛利及费用能帮助比较店效。"
+        ],
+        "validation_question": "总部能否按同一口径比较鲜食售罄率、报损和周转？现有系统的数据能覆盖哪些门店？",
+        "opener": "看到六意既有较多门店，也在经营鲜食，想了解总部怎样一起看各店售罄和报损。",
+        "signals": [
+          {
+            "dimension": "data_complexity",
+            "evidence": "协会榜单披露多个门店，福建省门户报道介绍鲜食化经营。",
+            "source_ids": [
+              "ly-ccfa",
+              "ly-fj"
+            ]
+          }
+        ],
+        "cautions": []
+      },
+      "id": "co-d253209a083cb5e2",
+      "first_seen": "2026-12-20",
+      "last_seen": "2026-12-20",
+      "last_verified": "2026-12-20",
+      "qualification": {
+        "status": "review",
+        "reasons": [
+          "上市状态或主体关系待核验",
+          "GMV、销售额不能替代营业收入",
+          "缺少可核对的营收上限",
+          "营收证据或统计主体待核验",
+          "缺少最近完整年度营收"
+        ]
+      },
+      "ranking": {
+        "revenue_tier": "unknown",
+        "revenue_label": "营收分层待核验",
+        "match_level": "medium",
+        "match_label": "画像较匹配",
+        "match_score": 3,
+        "reasons": [
+          "协会榜单披露多个门店，福建省门户报道介绍鲜食化经营。"
+        ],
+        "cautions": [],
         "highlight": false,
         "highlight_label": ""
       }
@@ -2328,35 +2604,34 @@
   ],
   "run": {
     "status": "partial",
-    "attempted_at": "2026-12-17T08:37:38+08:00",
-    "new_count": 1,
+    "attempted_at": "2026-12-20T13:49:50+08:00",
+    "new_count": 2,
     "updated_count": 1,
     "query_count": 18,
     "queries": [
-      "湖北 电商 品牌 \"2025年\" \"营收\" 亿元 公司",
-      "武汉 跨境电商 \"2025年\" \"销售额\" 亿元 企业",
-      "武汉 有家便利店 \"2025年\" 营收",
-      "长沙 千惠 连锁 超市 2025 营收 门店",
-      "\"有家便利店\" \"有限公司\" 官网 门店 股东 武汉",
-      "\"武汉可多\" \"2025\" 门店 营收",
-      "\"湖南珊珊\" 便利店 \"2025\" 门店 公司",
-      "武汉 \"2025年\" \"营业收入\" 超市 联营 企业",
-      "\"伟龙食品有限公司\" \"2025年\" 营业收入",
-      "\"馥郁满铺\" \"2025\" \"营收\" 2026",
-      "\"湖北省新华书店（集团）有限公司\" \"2025\" 营业收入 控股",
-      "\"珊珊便利有限公司\" 2026 官网 门店 股东",
-      "\"武汉今天梦想商贸有限公司\" 2026 官网 加盟 营收",
-      "\"馥郁满铺\" \"2025年全渠道6亿元\" 营收 GMV",
-      "\"2026年中国便利店Top100\" \"武汉今天梦想\" \"742\"",
-      "\"武汉今天梦想商贸有限公司\" \"营业收入\" \"2025\" 股东 控股",
-      "\"武汉今天梦想商贸有限公司\" 门店 数字化 2026 湖北",
-      "site:ccfa.org.cn \"2026年中国便利店Top100\""
+      "泉州 电商 品牌 \"2025年\" \"营收\" 亿元",
+      "东莞 跨境电商 企业 \"2025年\" \"营业收入\" 亿元",
+      "福建 \"六意\" 超市 \"2025年\" 门店 营收",
+      "广东 连锁 烘焙 \"2025年\" \"营业收入\" 招股书",
+      "尚睿科技 2025年年度报告 2025 营业收入 2026 北交所",
+      "尚睿科技 2026年12月 上市 北交所 进展 股东",
+      "\"福州六意企业管理有限公司\" 官网 营收 控股 上市",
+      "\"深圳市几素科技有限公司\" \"2025\" 年度 营收 最新",
+      "\"尚睿科技\" \"2026年12月\" \"停牌\" \"874727\"",
+      "\"尚睿科技\" \"2026\" \"实际控制人\" \"2026年半年度报告\"",
+      "\"Sunvalley\" \"尚睿科技\" IPO 香港 美国 Nasdaq 港交所 2026",
+      "\"尚睿科技\" 官网 跨境 品牌 联系",
+      "site:bse.cn \"尚睿科技\" \"2026年12月\"",
+      "\"874727\" \"2026-12-18\" \"停牌\" 尚睿科技",
+      "\"SainStore Technology Co., Ltd.\" listed HKEX Nasdaq NYSE",
+      "site:csrc.gov.cn 非上市公众公司监督管理办法 股票未在证券交易所上市 公开转让",
+      "\"尚睿科技\" \"东莞班天\" \"2026-12\" 控股股东",
+      "\"尚睿科技股份有限公司\" 港交所 纳斯达克 境外上市"
     ],
-    "source_count": 10,
-    "summary": "12月17日采集覆盖电商、跨境电商、零售、连锁，发现查询轮换湖北、湖南。新增武汉Today，复核馥郁满铺。Today的742家是2025年末品牌门店统计，营收和控股仍待核，已有数字化系统线索。馥郁满铺约6亿元存在指标口径差异，维持高匹配优先核验。检索覆盖限上述公开来源。",
+    "source_count": 16,
+    "summary": "12月20日公开检索覆盖电商、跨境电商、零售、连锁，区域轮换广东、福建。新增尚睿科技与福州六意，复核几素。尚睿2025审计营收17.07亿元，按证券交易所上市口径区分新三板挂牌，录入1亿—20亿元优先层并保留IPO提示。六意及几素的2025完整营收和最新控股证据仍缺。",
     "errors": [
-      "协会网页已读，门店明细通过可读的协会榜单公开转载核对。伟龙报纸PDF原文访问受限，本轮未据摘要刷新其核验日期。",
-      "新增主体与复核主体均缺完整2025财务营收及截至本轮的上市、实控证据，继续待核验。"
+      "六意历史数字化报道、几素上海抽查页面及尚睿10月停牌公告网页未成功打开，保留既有来源日期或仅作检索线索。尚睿采用12月4日已读取披露与半年报核对资格。"
     ]
   },
   "schedule": {
@@ -2367,7 +2642,7 @@
   },
   "ranking_policy": {
     "id": "2026-12-04-revenue-1-20-50",
-    "updated_at": "2026-12-17T08:37:38+08:00",
+    "updated_at": "2026-12-20T13:49:50+08:00",
     "preferred_revenue_cny": [
       100000000,
       2000000000
