@@ -1,9 +1,27 @@
 <!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>销售工作台 · 月之工作台</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f5ef;color:#212b27;font:15px/1.7 system-ui;overflow-wrap:anywhere;border-top:5px solid #193f36}main{max-width:1120px;margin:auto;padding:24px 4vw}header,nav,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}a,b,summary{color:#13614f}h1,h2,h3{font-family:Georgia,"Songti SC",serif;line-height:1.35;margin:.5em 0}h1{font-size:36px}p{margin:8px 0}small,label,footer{color:#586660;font-size:13px}nav{border-block:1px solid #b7bdb4;padding:9px 0;margin:18px 0;gap:4px}button,input,textarea,select{font:inherit;color:inherit;border-radius:6px;border:1px solid #cdd3cb;background:white;padding:8px 12px;max-width:100%}button,summary{cursor:pointer}button:hover,button.on{background:#174b40;color:white}nav button{border:0;background:none}input,textarea,select{width:100%;display:block}textarea{min-height:96px;resize:vertical}label{display:block;margin:6px 0}input[type=checkbox]{display:inline;width:auto;accent-color:#16614d}article{background:#fffefa;border:1px solid #deded4;padding:20px;margin:12px 0;border-radius:10px;min-width:0}.grid,.stats{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(3,minmax(0,1fr));background:#183e36;color:#fff;border-radius:10px;padding:20px}.stats strong{display:block;font:600 clamp(19px,3vw,32px)/1.5 Georgia,serif}.stats small{color:#d8e9de}progress{accent-color:#97d9ba;width:100%;height:8px}.tag{font-size:12px;padding:3px 8px;background:#f6ead9;color:#884c12;border-radius:4px}blockquote{border-left:3px solid #51816e;margin:14px 0;background:#edf4ee;padding:12px}footer{margin:32px 0}#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#183e36;color:white;padding:10px;border-radius:8px}#toast:empty{display:none}pre{white-space:pre-wrap;font:inherit}details{margin:12px 0}@media(max-width:680px){.grid{grid-template-columns:1fr;gap:0}.stats{padding:12px;gap:8px;font-size:12px}article{padding:14px}button{padding:8px}h1{font-size:29px}input,textarea,select{font-size:16px}}@media print{body *{visibility:hidden}#memo,#memo *{visibility:visible}#memo{position:absolute;inset:0;border:none}}
+#presentBox{width:min(1060px,94vw);max-height:90dvh;border:0;border-radius:12px;padding:22px;background:#f7f5ef;color:inherit}#presentBox::backdrop{background:#0b211fd9}.compose{display:grid;grid-template-columns: minmax(240px,34%) 1fr;gap:22px}#preview{width:100%;height:53vh;background:white;border:1px solid #cdd3cb}#choices textarea{min-height:70px}#choices [hidden]{display:none}#choices label{font-size:15px;font-weight:600}button:disabled{opacity:.5;cursor:default}@media(max-width:730px){.compose{grid-template-columns:1fr}#preview{height:36vh}}@media print{#presentBox{display:none}}
 </style>
-<main><header><a href="./">← 月之工作台</a><small id="date"></small></header><h1>销售工作台</h1>
+<main><header><a href="./">← 月之工作台</a><small id="date"></small></header><header><h1>销售工作台</h1><button class="on" id="setup">客户演示 ↗</button></header>
 <div id="score"></div><nav></nav><section id="view"></section><footer>客户笔记、目标和测算仅存于当前浏览器。请使用脱敏信息，清除站点数据前先备份。<button id="backup">导出本机记录</button> <a href="./#prospects">完整拓客名单 ↗</a></footer></main><div id="toast" role="status"></div>
+<dialog id="presentBox" aria-label="客户演示设置">
+<header><h2>客户演示</h2><button id="dismiss">取消</button></header>
+<p>只分享新窗口。下方预览就是对方能看到的内容。</p>
+<div class="compose"><div id="choices">
+<label>展示标题<input id="headline" maxlength="60" value="经营报表优化方案"></label>
+<label><input type="checkbox" id="withGoal"> 业务目标</label>
+<textarea id="objective" hidden placeholder="仅填写双方已确认的目标"></textarea>
+<label><input type="checkbox" id="withPlan" checked> 试点方案</label>
+<textarea id="planText">选择一张高频报表，用脱敏数据搭建九数云看板。对照原表核实关键指标，比较更新频率和制作时间。</textarea>
+<label><input type="checkbox" id="withTime"> 工时测算</label>
+<small id="paramSource"></small>
+<label><input type="checkbox" id="withCost" disabled> 同时展示费用与 ROI</label>
+<label><input type="checkbox" id="withAction"> 下一步安排</label>
+<textarea id="actionText" hidden placeholder="例如，下周共同核对订单和退款口径"></textarea>
+</div><iframe title="客户视角预览" id="preview" sandbox=""></iframe></div>
+<div class="row" style="justify-content:space-between;margin-top:14px"><small id="notice" role="status">可在独立窗口按 ⌘P 导出 PDF。</small><button class="on" id="openClient">打开演示窗口 ↗</button></div>
+</dialog>
 <script>
 const $=s=>document.querySelector(s), E=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'), money=v=>'¥'+Math.round(v).toLocaleString('zh-CN')
 const today=()=>new Date(Date.now()+28800000).toISOString().slice(0,10), key='moon-sales-v1', marksKey='wb-prospects-marks-v1'
@@ -83,4 +101,59 @@ case 'goals':if(+x.goal<=0||+x.count<=0||![+x.orders,+x.count].every(Number.isIn
 if(save())note('已保存到本机');show()}
 $('#backup').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.download='sales-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 cur=db.list[0];show(location.hash==='#signals'?1:0);load()
+
+// Build only from the approved display fields. Never clone the internal page.
+const box=$('#presentBox')
+let projection=null
+$('#setup').onclick=()=>{
+  if(window.mic)window.mic.stop()
+  const form=$('#roi')
+  projection=form?(form.checkValidity()?params(new FormData(form)):null):cur?.roi||null
+  $('#paramSource').textContent=form?(projection?'来自当前测算表，请先核对是否为示例。':'请先修正测算参数。'):projection?'来自已保存测算 · '+cur.name:'请先进入 ROI 测算填写参数。'
+  $('#headline').value='经营报表优化方案'
+  for(const id of ['objective','actionText','planText'])$('#'+id).value=$('#'+id).defaultValue
+  for(const el of box.querySelectorAll('[type=checkbox]'))el.checked=el.defaultChecked
+  $('#withTime').disabled=!projection
+  refreshProjection()
+  box.showModal()
+}
+$('#dismiss').onclick=()=>box.close()
+box.onclose=()=>{$('#preview').srcdoc='';projection=null}
+function refreshProjection(){
+  const yes=id=>$('#'+id).checked
+  const value=id=>E($('#'+id).value.trim())
+  const time=!!projection&&yes('withTime')
+  $('#withCost').disabled=!time
+  if(!time)$('#withCost').checked=false
+  let sections=''
+  function section(title,body){if(body)sections+='<section><h2>'+title+'</h2><p>'+body+'</p></section>'}
+  for(const [key,id,title] of [['withGoal','objective','业务目标'],['withPlan','planText','试点方案'],['withTime','','效率测算'],['withAction','actionText','下一步安排']]){
+    if(id){
+      $('#'+id).hidden=!yes(key)
+      if(yes(key))section(title,value(id))
+    }else if(time){
+      const [n,h,d,w,p]=projection
+      const hours=n*h*d*p/100
+      section(title,'<strong>'+hours.toLocaleString('zh-CN',{maximumFractionDigits:1})+' 小时 / 年</strong><br>按 '+n+' 人、每人每天 '+h+' 小时、每年 '+d+' 个工作日、节省 '+p+'% 估算。')
+      if(yes('withCost'))section('投入与回报',E(calc(projection))+'<br>小时成本 '+money(w)+' · 软件年费 '+money(projection[5])+' · 首年其他成本 '+money(projection[6])+'<br>工时价值为估算值，不等同于现金节省。')
+    }
+  }
+  $('#openClient').disabled=!sections
+  $('#notice').textContent=sections?'可在独立窗口按 ⌘P 导出 PDF。':'请至少选择并填写一项内容。'
+  $('#preview').srcdoc=`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>${value('headline')||'方案展示'}</title><style>
+  body{margin:0;background:#fbfaf6;color:#183831;font:clamp(16px,1.5vw,22px)/1.8 system-ui;overflow-wrap:anywhere;border-top:6px solid #185b49}main{max-width:980px;margin:5vh auto;padding:0 6vw}small{letter-spacing:3px;color:#497465}h1{font:700 clamp(28px,4vw,54px)/1.3 "Songti SC",serif;margin:16px 0 34px}section{border-top:1px solid #c1cec6;break-inside:avoid;padding:1em 0}h2{font-size:1em;color:#16624d;margin:0}p{white-space:pre-wrap;margin:.4em 0;color:#344942}strong{font-size:1.55em;color:#184b3e}@media print{body{background:white;font-size:12pt}main{margin:0;padding:0}}
+  </style><main><small>九数云　/　经营分析</small><h1>${value('headline')||'方案展示'}</h1>${sections}</main></html>`
+}
+box.oninput=refreshProjection
+$('#openClient').onclick=()=>{
+  refreshProjection()
+  if($('#openClient').disabled)return
+  const url=URL.createObjectURL(new Blob([$('#preview').srcdoc],{type:'text/html;charset=utf-8'}))
+  const win=window.open('about:blank','_blank','popup,width=1160,height=800')
+  if(!win){URL.revokeObjectURL(url);$('#notice').textContent='浏览器阻止了新窗口，请允许弹窗后再试。';return}
+  win.opener=null
+  win.location.replace(url)
+  const timer=setInterval(()=>{if(win.closed){clearInterval(timer);URL.revokeObjectURL(url)}},3000)
+  box.close()
+}
 </script></html>
