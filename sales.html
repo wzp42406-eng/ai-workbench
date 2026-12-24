@@ -1,0 +1,86 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>销售工作台 · 月之工作台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ef;color:#212b27;font:15px/1.7 system-ui;overflow-wrap:anywhere;border-top:5px solid #193f36}main{max-width:1120px;margin:auto;padding:24px 4vw}header,nav,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}a,b,summary{color:#13614f}h1,h2,h3{font-family:Georgia,"Songti SC",serif;line-height:1.35;margin:.5em 0}h1{font-size:36px}p{margin:8px 0}small,label,footer{color:#586660;font-size:13px}nav{border-block:1px solid #b7bdb4;padding:9px 0;margin:18px 0;gap:4px}button,input,textarea,select{font:inherit;color:inherit;border-radius:6px;border:1px solid #cdd3cb;background:white;padding:8px 12px;max-width:100%}button,summary{cursor:pointer}button:hover,button.on{background:#174b40;color:white}nav button{border:0;background:none}input,textarea,select{width:100%;display:block}textarea{min-height:96px;resize:vertical}label{display:block;margin:6px 0}input[type=checkbox]{display:inline;width:auto;accent-color:#16614d}article{background:#fffefa;border:1px solid #deded4;padding:20px;margin:12px 0;border-radius:10px;min-width:0}.grid,.stats{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(3,minmax(0,1fr));background:#183e36;color:#fff;border-radius:10px;padding:20px}.stats strong{display:block;font:600 clamp(19px,3vw,32px)/1.5 Georgia,serif}.stats small{color:#d8e9de}progress{accent-color:#97d9ba;width:100%;height:8px}.tag{font-size:12px;padding:3px 8px;background:#f6ead9;color:#884c12;border-radius:4px}blockquote{border-left:3px solid #51816e;margin:14px 0;background:#edf4ee;padding:12px}footer{margin:32px 0}#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#183e36;color:white;padding:10px;border-radius:8px}#toast:empty{display:none}pre{white-space:pre-wrap;font:inherit}details{margin:12px 0}@media(max-width:680px){.grid{grid-template-columns:1fr;gap:0}.stats{padding:12px;gap:8px;font-size:12px}article{padding:14px}button{padding:8px}h1{font-size:29px}input,textarea,select{font-size:16px}}@media print{body *{visibility:hidden}#memo,#memo *{visibility:visible}#memo{position:absolute;inset:0;border:none}}
+</style>
+<main><header><a href="./">← 月之工作台</a><small id="date"></small></header><h1>销售工作台</h1>
+<div id="score"></div><nav></nav><section id="view"></section><footer>客户笔记、目标和测算仅存于当前浏览器。请使用脱敏信息，清除站点数据前先备份。<button id="backup">导出本机记录</button> <a href="./#prospects">完整拓客名单 ↗</a></footer></main><div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s), E=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'), money=v=>'¥'+Math.round(v).toLocaleString('zh-CN')
+const today=()=>new Date(Date.now()+28800000).toISOString().slice(0,10), key='moon-sales-v1', marksKey='wb-prospects-marks-v1'
+let timer,broken=false
+function note(t){$('#toast').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('#toast').textContent='',3500)}
+function read(k,def){try{return JSON.parse(localStorage.getItem(k))||def}catch{broken=true;return def}}
+let db=read(key,{list:[],goal:100000,count:5,base:0,orders:0}), feed, err='', tab=0, cur, filter='全部', search=''
+function save(){try{if(broken)throw Error();localStorage.setItem(key,JSON.stringify(db));return true}catch{alert('存储不可用，请先导出本机记录。');return false}}
+const labels=['今日工作','拓客信号','商机审查','通话复盘','语音陪练','ROI 测算','汇报材料','转正预测']
+const checks=['明确问题','量化损失','近期要解决','预算明确','决策人参与','替代方案明确','客户有行动','决策日明确']
+const asks=['目前哪张表最费时间？','每周几个人花多久？','希望什么时候用起来？','这笔费用怎么审批？','方案还需要谁一起看？','现有系统还缺哪一步？','方便挑一张脱敏报表一起验证吗？','哪天能确认是否推进？']
+const stages=['初步接触','需求确认','演示验证','商务报价','已成交','放弃']
+const btn=(t,a,i='',on=false)=>`<button type="button" data-a="${a}" data-i="${i}" class="${on?'on':''}">${E(t)}</button>`
+const field=(k,l,v='',type='text',extra='')=>`<label>${l}<input name="${k}" type="${type}" value="${E(v)}" ${type==='number'?'required min="0" step="any"':''} ${extra}></label>`
+const area=(k,l,v='')=>`<label>${l}<textarea name="${k}">${E(v)}</textarea></label>`
+const pick=(k,l,arr,n)=>`<label>${l}<select name="${k}">${arr.map((v,i)=>`<option value="${i}" ${n==i?'selected':''}>${E(v)}</option>`).join('')}</select></label>`
+const active=()=>db.list.filter(c=>c.stage<4).sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999')||b.ok.length-a.ok.length)
+const gap=c=>asks.find((_,i)=>!c.ok.includes(i))||'确认双方下一步和负责人'
+function totals(){const won=db.list.filter(c=>c.stage===4);return [db.base+won.reduce((s,c)=>s+c.amount,0),db.orders+won.length]}
+function score(){const [m,n]=totals();$('#date').textContent=today()+' · 九数云';$('#score').innerHTML=`<div class="stats"><div>累计业绩<strong>${money(m)}</strong><small>目标 ${money(db.goal)}</small><progress value="${m}" max="${db.goal}"></progress></div><div>已成交<strong>${n} 单</strong><small>目标 ${db.count} 单</small><progress value="${n}" max="${db.count}"></progress></div><div>到期跟进<strong>${active().filter(c=>c.due&&c.due<=today()).length} 家</strong><small>${m>=db.goal||n>=db.count?'已满足一项目标':'金额或单数达标'}</small></div></div>`}
+function queue(){return `<h2>优先跟进</h2><small>按跟进日期排序，同日优先展示已确认事项较多的客户。</small>`+active().slice(0,5).map(c=>`<article><span class="tag">${E(c.due||'未定时间')} · ${stages[c.stage]}</span><h3>${E(c.name)}</h3>${E(c.next||gap(c))}<p>${btn('查看商机','open',db.list.indexOf(c))} ${btn('记通话','call',db.list.indexOf(c))}</p></article>`).join('')+(!active().length?'<p>还没有在跟商机，可以从下方选择企业或手动新增。</p>':'')+btn('＋ 新增商机','new')+`<h2>值得核实的经营变化</h2>`+signals(true)+btn('查看全部线索 →','tab',1)}
+function signals(short=false){
+if(!feed)return err?err+btn('重试','load'):'正在读取名单…'
+const marks=read(marksKey,{}),list=feed.companies.filter(c=>c.qualification.status!=='excluded'&&!['won','abandoned','paused'].includes(marks[c.id])).map(c=>{
+let sig=c.fit.signals||[],changes=sig.filter(s=>s.dimension==='operating_change'),s=changes.length?changes:sig.filter(x=>x.dimension==='analysis_need'||x.dimension==='data_complexity')
+return {c,s,change:changes.length>0}}).sort((a,b)=>b.change-a.change||b.c.first_seen.localeCompare(a.c.first_seen))
+let rows=list.filter(({c,change})=>short?change:(!search||[c.name,c.city,c.sector,...c.channels].join('').toLowerCase().includes(search.toLowerCase()))&&(filter==='全部'||filter==='变化'&&change||filter==='今日入库'&&c.first_seen===today()||filter===c.sector))
+return `<small>名单采集于 ${E(feed.date)} · ${feed.date===today()?'今日已采集':'尚无今日采集结果'} · ${rows.length} 家 · 入库日与事件日期分开记录</small>`+(short?rows.slice(0,3):rows).map(({c,s,change})=>`<article><small>${E(c.city)} · ${E(c.sector)} · ${E(c.first_seen)} 入库</small> <span class="tag">${c.qualification.status==='eligible'?'可拓客':'资格待核验'}</span><h3>${E(c.name)}</h3><b>${change?'发生了什么变化':'业务线索 · 暂无明确变化'}</b>${s.map(x=>`<p>${E(x.evidence)}</p>`+c.sources.filter(y=>x.source_ids.includes(y.id)&&/^https?:\/\//.test(y.url)).map(y=>`<small><a href="${E(y.url)}" target="_blank" rel="noreferrer">${E(y.publisher||y.title)} ↗</a> · 发布日 ${E(y.published_at||'未知')}</small> `).join('')).join('')||E(c.business)}<p><b>为什么值得联系</b>　${E(c.fit.reason)}</p><blockquote>${E(c.fit.opener||c.fit.validation_question)}</blockquote><p>待验证 · ${E(c.fit.validation_question)}</p>${btn(db.list.some(d=>d.id===c.id)?'打开商机':'加入商机','lead',feed.companies.indexOf(c))} ${btn('复制开场','copy',feed.companies.indexOf(c))}</article>`).join('')+(rows.length?'':'<p>暂无符合条件的线索。</p>')}
+function radar(){return `<div class="row"><h2>拓客信号</h2>${btn('重读名单','load')}</div><p>沿用自助拓客的公开资料与本机状态，隐藏已排除、已合作、暂缓和放弃。切入点需要向客户验证。</p><input id="query" placeholder="搜索企业、城市、渠道" value="${E(search)}"><p class="row">${['全部','变化','今日入库','电商','跨境电商','零售','连锁'].map((t,i)=>btn(t,'filter',i,filter===t)).join('')}</p><div id="cards">${signals()}</div>`}
+const blank=()=>({name:'',amount:0,stage:0,ok:[],logs:[],prob:0})
+function customer(){return `<div class="row"><div style="flex:1;min-width:170px">${pick('client','当前客户',db.list.map(c=>c.name+' · '+stages[c.stage]),db.list.indexOf(cur))}</div>${btn('＋ 新增','new')}</div>`}
+function audit(){let c=cur||blank();return `<h2>商机审查</h2>${cur?customer():''}<form id="deal"><article><div class="grid">${field('name','企业简称或代号',c.name,'text','required')+pick('stage','商机阶段',stages,c.stage)+field('amount','预计或已成交金额（元）',c.amount,'number')+field('prob','目标期内成交概率（%，自行估计）',c.prob,'number','max="100"')}</div>${area('pain','客户确认的问题与依据',c.pain)}<b>只勾选有客户证据的事项</b><div class="grid">${checks.map((x,i)=>`<label><input type="checkbox" name="ok" value="${i}" ${c.ok.includes(i)?'checked':''}> ${x}</label>`).join('')}</div><blockquote id="gap">${c.ok.length}/8 已确认 · ${gap(c)}</blockquote><div class="grid">${field('next','下一步行动',c.next)+field('due','跟进日',c.due,'date')}</div><button class="on">保存商机</button> ${cur?btn('通话复盘','tab',3):btn('返回','back')}</article></form>`}
+function calls(){return `<h2>通话复盘</h2>`+customer()+`<form id="call"><article>${area('text','粘贴脱敏纪要或客户原话')+area('fact','本次确认的需求（追加到客户档案）')+field('next','下一步',cur.next)+field('due','跟进日',cur.due,'date')}<button class="on">保存并复盘</button></article></form>`+cur.logs.map(l=>`<article><small>${E(l.date)}</small><pre>${E(l.text)}</pre><b>已确认</b>　${E(l.fact||'待核实')}<p>${E(l.due)} ${E(l.next)}</p><blockquote>规则提示 · ${E(l.tip)}</blockquote></article>`).join('')}
+const scenes=['我们已经有 ERP 了，为什么还要买一套？','两万多太贵了，Excel 也能做。','你先发资料吧，老板最近没时间。','各平台的退款和广告费，你们能算清楚吗？','现在大促太忙，年后再说吧。']
+let scene=Number(today().slice(-2))%scenes.length
+function coach(){return `<h2>每日语音陪练</h2><article>${pick('scene','客户异议',scenes,scene)}<blockquote>${E(scenes[scene])}</blockquote><p>用 30 秒回应。可以用 Mac 听写输入，或复制题目到 ChatGPT 语音模式进行多轮陪练。</p>${btn('复制语音陪练题','practice')}<p><small>浏览器语音识别可能将音频发给识别服务，仅用于模拟对话。</small></p>${btn("开始语音作答","mic")}<form id="train">${area('answer','我的回答')}<button class="on">检查回答</button></form><div id="feedback"></div></article>`}
+const roiFields=['参与人数','每人每天耗时（小时）','年工作日','每小时成本（元）','可节省时间（%）','软件年费（元）','首年其他成本（元）']
+function calc(r){let [n,h,d,w,p,f,x]=r,v=n*h*d*w*p/100,c=f+x;return '预计每年释放 '+(n*h*d*p/100).toFixed(1)+' 小时，折合 '+money(v)+'。首年投入 '+money(c)+'，净工时价值 '+money(v-c)+'，ROI '+(c?((v-c)*100/c).toFixed(1)+'%':'未定义')+'。'}
+function roi(){let r=cur?.roi||db.sample||[5,1,250,60,60,23888,0];return `<h2>ROI 测算</h2>`+(cur?customer():'')+`<form id="roi"><article><small>${cur?.roi?'已保存的客户假设':'示例参数，请按实际情况修改'} · 释放工时不等于现金节省</small><div class="grid">${r.map((v,i)=>field('r'+i,roiFields[i],v,'number',i===4?'max="100"':i===1?'max="24"':i===2?'max="366"':'')).join('')}</div><blockquote id="result">${calc(r)}</blockquote><button class="on">${cur?'保存到客户':'保存示例'}</button> ${cur?btn('生成汇报','tab',6):btn('新增客户','new')}</article></form>`}
+function memo(){let c=cur;return `<h2>内部汇报材料</h2>`+customer()+`<article id="memo"><small>${today()}　/　项目评估草案</small><h2>${E(c.name)} · 经营报表优化建议</h2><h3>现状与问题</h3><pre>${E(c.pain||'待业务部门确认当前流程和耗时')}</pre><h3>验证方案</h3>保留现有系统作为基准，选择一张高频报表，用脱敏数据试做九数云看板。对照原表逐项核实结果、更新频率和制作时间。<h3>首年投入与预期收益</h3>${c.roi?E(calc(c.roi))+'<p>'+c.roi.map((v,i)=>roiFields[i]+' '+v).join(' · ')+'</p>工时价值按假设测算，不等同现金收益。':'待确认人力投入、软件与接口费用。'}<h3>风险与决策</h3>需先验证接口覆盖、数据权限、指标口径及实施周期。建议先确认试点负责人和验收标准，再决定是否采购。<p>下一步　${E(c.due)} ${E(c.next||'安排业务与财务共同评估')}</p></article>${btn('复制汇报','memo')} ${btn('打印 / 保存 PDF','print')}`}
+function forecast(){let [m,n]=totals(),a=active(),p=a.filter(c=>c.prob>0);return `<h2>转正预测</h2><p>还差 ${money(Math.max(0,db.goal-m))} 或 ${Math.max(0,db.count-n)} 单 · 任一达标</p>`+['仅已成交','按主观概率加权','全部在跟都成交'].map((l,i)=>`<article><b>${l}</b><h3>${money(m+a.reduce((s,c)=>s+c.amount*[0,c.prob/100,1][i],0))}　/　${(n+a.reduce((s,c)=>s+[0,c.prob/100,1][i],0)).toFixed(i===1?2:0)} 单</h3></article>`).join('')+`<small>${p.length}/${a.length} 家填写了非零概率。加权单数为期望值，不能当作实际成交。</small><form id="goals"><article><b>目标与期初业绩</b><p>期初仅填写未录入商机的历史成交，避免重复计算。</p><div class="grid">${['goal','count','base','orders'].map((k,i)=>field(k,['金额目标','单数目标','期初金额','期初单数'][i],db[k],'number')).join('')}</div><button class="on">更新目标</button></article></form>`}
+function show(t=tab){if(window.mic)window.mic.stop();tab=t;score();$('nav').innerHTML=labels.map((l,i)=>btn(l,'tab',i,i===t)).join('');$('#view').innerHTML=(!cur&&[3,6].includes(t))?'<p>先选择或创建客户。</p>'+btn('新增商机','new')+btn('打开已有商机','back'):[queue,radar,audit,calls,coach,roi,memo,forecast][t]();scrollTo(0,0)}
+async function load(){try{let r=await fetch('./prospects.json',{cache:'no-store'});if(!r.ok)throw Error();let f=await r.json();if(!Array.isArray(f.companies))throw Error();feed=f;err=''}catch{err='读取失败，请检查网络。';note(err)}if(tab<2)show()}
+async function copy(t){try{await navigator.clipboard.writeText(t);note('已复制')}catch{prompt('请手动复制',t)}}
+document.onclick=e=>{let b=e.target.closest('[data-a]');if(!b)return;let i=+b.dataset.i,c=feed?.companies[i]
+switch(b.dataset.a){
+case 'tab':if(!cur)cur=db.list[0];show(i);break
+case 'filter':filter=b.textContent;show();break
+case 'load':load();break
+case 'new':cur=null;show(2);break
+case 'back':cur=db.list[0];show(cur?2:0);break
+case 'open':case 'call':cur=db.list[i];show(b.dataset.a==='call'?3:2);break
+case 'lead':cur=db.list.find(d=>d.id===c.id||d.name===c.name);if(!cur){cur={...blank(),name:c.name,id:c.id,next:c.fit.validation_question,due:today()};db.list.push(cur);save()}show(2);break
+case 'copy':copy(c.fit.opener||c.fit.validation_question);break
+case 'memo':copy($('#memo').innerText);break
+case 'print':window.print();break
+case 'mic':{
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return note('此浏览器请用系统听写')
+if(window.mic){window.mic.stop();break}
+let mic=new SR(),box=$('[name=answer]');mic.lang='zh-CN';mic.onresult=e=>box.value+=e.results[0][0].transcript;mic.onend=()=>{window.mic=null;b.textContent='开始语音作答'};mic.onerror=()=>note('未能识别，请检查麦克风权限或使用听写');mic.start();window.mic=mic;b.textContent='结束识别';break}
+case 'practice':copy('扮演电商运营负责人，我是九数云销售。先说「'+scenes[scene]+'」，每轮只说一句，根据我的回应真实追问，不主动配合。三轮后引用我的原话点评倾听、追问、价值和下一步，给一个改写并让我重试。');break}}
+document.onchange=e=>{let t=e.target;if(t.name==='client'){cur=db.list[+t.value];show()}if(t.name==='scene'){scene=+t.value;show()}}
+const params=f=>roiFields.map((_,i)=>+f.get('r'+i))
+document.oninput=e=>{let t=e.target;if(t.id==='query'){search=t.value;$('#cards').innerHTML=signals()}if(t.name==='ok'){let ok=new FormData(t.form).getAll('ok').map(Number);$('#gap').textContent=ok.length+'/8 已确认 · '+gap({ok})}if(t.form?.id==='roi')$('#result').textContent=t.form.checkValidity()?calc(params(new FormData(t.form))):'请检查数字范围'}
+document.onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),x=Object.fromEntries(f)
+switch(e.target.id){
+case 'deal':if(!x.name.trim()||db.list.some(c=>c!==cur&&c.name===x.name.trim()))return note('请输入不重复的客户名称')
+if(!cur){cur=blank();db.list.push(cur)}
+Object.assign(cur,x,{name:x.name.trim(),stage:+x.stage,prob:+x.prob,amount:+x.amount,ok:f.getAll('ok').map(Number)})
+if(cur.id){let marks=read(marksKey,{});marks[cur.id]=['following','following','following','following','won','abandoned'][cur.stage];try{localStorage.setItem(marksKey,JSON.stringify(marks))}catch{note('跟进标记无法同步')}}break
+case 'call':if(!x.text.trim())return note('请填写通话纪要')
+cur.logs.unshift({...x,date:today(),tip:(/贵|预算/.test(x.text)?'核实预算范围和当前做表成本。':/老板|审批/.test(x.text)?'问清谁审批、需要什么材料。':/ERP/i.test(x.text)?'核实现有系统仍需手工处理的部分。':'')+gap(cur)})
+if(x.fact.trim())cur.pain=[cur.pain,x.fact].filter(Boolean).join('\n');cur.next=x.next;cur.due=x.due;break
+case 'train':if(!x.answer.trim())return note('请先填写回答');$('#feedback').textContent='关键词自检 · '+[/理解|确实|明白|是的/,/怎么|哪些|什么|吗|？/,/一起|演示|分钟|明天|方便/].map((r,i)=>['回应顾虑','追问现状','约定下一步'][i]+(r.test(x.answer)?' ✓':' 待检查')).join(' / ');return
+case 'roi':if(cur)cur.roi=params(f);else db.sample=params(f);break
+case 'goals':if(+x.goal<=0||+x.count<=0||![+x.orders,+x.count].every(Number.isInteger))return note('目标需大于零，单数需为整数');for(let k in x)db[k]=+x[k];break}
+if(save())note('已保存到本机');show()}
+$('#backup').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.download='sales-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+cur=db.list[0];show(location.hash==='#signals'?1:0);load()
+</script></html>
