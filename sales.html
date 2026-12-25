@@ -2,7 +2,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f5ef;color:#212b27;font:15px/1.7 system-ui;overflow-wrap:anywhere;border-top:5px solid #193f36}main{max-width:1120px;margin:auto;padding:24px 4vw}header,nav,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}a,b,summary{color:#13614f}h1,h2,h3{font-family:Georgia,"Songti SC",serif;line-height:1.35;margin:.5em 0}h1{font-size:36px}p{margin:8px 0}small,label,footer{color:#586660;font-size:13px}nav{border-block:1px solid #b7bdb4;padding:9px 0;margin:18px 0;gap:4px}button,input,textarea,select{font:inherit;color:inherit;border-radius:6px;border:1px solid #cdd3cb;background:white;padding:8px 12px;max-width:100%}button,summary{cursor:pointer}button:hover,button.on{background:#174b40;color:white}nav button{border:0;background:none}input,textarea,select{width:100%;display:block}textarea{min-height:96px;resize:vertical}label{display:block;margin:6px 0}input[type=checkbox]{display:inline;width:auto;accent-color:#16614d}article{background:#fffefa;border:1px solid #deded4;padding:20px;margin:12px 0;border-radius:10px;min-width:0}.grid,.stats{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(3,minmax(0,1fr));background:#183e36;color:#fff;border-radius:10px;padding:20px}.stats strong{display:block;font:600 clamp(19px,3vw,32px)/1.5 Georgia,serif}.stats small{color:#d8e9de}progress{accent-color:#97d9ba;width:100%;height:8px}.tag{font-size:12px;padding:3px 8px;background:#f6ead9;color:#884c12;border-radius:4px}blockquote{border-left:3px solid #51816e;margin:14px 0;background:#edf4ee;padding:12px}footer{margin:32px 0}#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#183e36;color:white;padding:10px;border-radius:8px}#toast:empty{display:none}pre{white-space:pre-wrap;font:inherit}details{margin:12px 0}@media(max-width:680px){.grid{grid-template-columns:1fr;gap:0}.stats{padding:12px;gap:8px;font-size:12px}article{padding:14px}button{padding:8px}h1{font-size:29px}input,textarea,select{font-size:16px}}@media print{body *{visibility:hidden}#memo,#memo *{visibility:visible}#memo{position:absolute;inset:0;border:none}}
 #presentBox{width:min(1060px,94vw);max-height:90dvh;border:0;border-radius:12px;padding:22px;background:#f7f5ef;color:inherit}#presentBox::backdrop{background:#0b211fd9}.compose{display:grid;grid-template-columns: minmax(240px,34%) 1fr;gap:22px}#preview{width:100%;height:53vh;background:white;border:1px solid #cdd3cb}#choices textarea{min-height:70px}#choices [hidden]{display:none}#choices label{font-size:15px;font-weight:600}button:disabled{opacity:.5;cursor:default}@media(max-width:730px){.compose{grid-template-columns:1fr}#preview{height:36vh}}@media print{#presentBox{display:none}}
-</style>
+.step{display:grid;grid-template-columns:8em minmax(0,1fr);gap:8px;padding:.55em 0;border-bottom:1px solid #d8e1da;font-variant-numeric:tabular-nums;break-inside:avoid}.step b{color:#23614c}.basis{display:block;margin-top:.65em;letter-spacing:0;font-size:.83em}@media(max-width:620px){.step{grid-template-columns:1fr;gap:2px}}</style>
 <main><header><a href="./">← 月之工作台</a><small id="date"></small></header><header><h1>销售工作台</h1><button class="on" id="setup">客户演示 ↗</button></header>
 <div id="score"></div><nav></nav><section id="view"></section><footer>客户笔记、目标和测算仅存于当前浏览器。请使用脱敏信息，清除站点数据前先备份。<button id="backup">导出本机记录</button> <a href="./#prospects">完整拓客名单 ↗</a></footer></main><div id="toast" role="status"></div>
 <dialog id="presentBox" aria-label="客户演示设置">
@@ -14,7 +14,7 @@
 <textarea id="objective" hidden placeholder="仅填写双方已确认的目标"></textarea>
 <label><input type="checkbox" id="withPlan" checked> 试点方案</label>
 <textarea id="planText">选择一张高频报表，用脱敏数据搭建九数云看板。对照原表核实关键指标，比较更新频率和制作时间。</textarea>
-<label><input type="checkbox" id="withTime"> 工时测算</label>
+<label><input type="checkbox" id="withTime"> 工时测算与计算过程</label>
 <small id="paramSource"></small>
 <label><input type="checkbox" id="withCost" disabled> 同时展示费用与 ROI</label>
 <label><input type="checkbox" id="withAction"> 下一步安排</label>
@@ -59,9 +59,27 @@ const scenes=['我们已经有 ERP 了，为什么还要买一套？','两万多
 let scene=Number(today().slice(-2))%scenes.length
 function coach(){return `<h2>每日语音陪练</h2><article>${pick('scene','客户异议',scenes,scene)}<blockquote>${E(scenes[scene])}</blockquote><p>用 30 秒回应。可以用 Mac 听写输入，或复制题目到 ChatGPT 语音模式进行多轮陪练。</p>${btn('复制语音陪练题','practice')}<p><small>浏览器语音识别可能将音频发给识别服务，仅用于模拟对话。</small></p>${btn("开始语音作答","mic")}<form id="train">${area('answer','我的回答')}<button class="on">检查回答</button></form><div id="feedback"></div></article>`}
 const roiFields=['参与人数','每人每天耗时（小时）','年工作日','每小时成本（元）','可节省时间（%）','软件年费（元）','首年其他成本（元）']
-function calc(r){let [n,h,d,w,p,f,x]=r,v=n*h*d*w*p/100,c=f+x;return '预计每年释放 '+(n*h*d*p/100).toFixed(1)+' 小时，折合 '+money(v)+'。首年投入 '+money(c)+'，净工时价值 '+money(v-c)+'，ROI '+(c?((v-c)*100/c).toFixed(1)+'%':'未定义')+'。'}
+function breakdown(r,cost=false){
+  const [n,h,d,w,p,f,x]=r.map(Number)
+  const day=n*h,year=day*d,saved=year*p/100,left=year-saved
+  const fmt=v=>v.toLocaleString('zh-CN',{maximumFractionDigits:4})
+  const row=(label,eq)=>'<span class="step"><b>'+label+'</b><span>'+eq+'</span></span>'
+  if(!cost)return '<strong>预计每年节省 '+fmt(saved)+' 小时</strong>'+
+    row('每天合计',fmt(n)+' 人 × 每人 '+fmt(h)+' 小时 = '+fmt(day)+' 小时')+
+    row('原有年工时',fmt(day)+' 小时/天 × '+fmt(d)+' 个工作日 = '+fmt(year)+' 小时')+
+    row('预计节省',fmt(year)+' 小时 × '+fmt(p)+'% = '+fmt(saved)+' 小时')+
+    row('优化后年工时',fmt(year)+' − '+fmt(saved)+' = '+fmt(left)+' 小时')+
+    '<small class="basis">节省比例为测算假设，可用试点前后的实际耗时核实。</small>'
+  const value=saved*w,invest=f+x,net=value-invest
+  return row('释放工时价值',fmt(saved)+' 小时 × '+fmt(w)+' 元/小时 = '+fmt(value)+' 元')+
+    row('首年投入','软件费 '+fmt(f)+' 元 + 其他成本 '+fmt(x)+' 元 = '+fmt(invest)+' 元')+
+    row('首年净价值',fmt(value)+' − '+fmt(invest)+' = '+fmt(net)+' 元')+
+    row('首年 ROI',invest?fmt(net)+' ÷ '+fmt(invest)+' × 100% ≈ '+(100*net/invest).toFixed(1)+'%':'首年投入为零，无法计算回报率')+
+    '<small class="basis">按未舍入数值计算。释放工时的价值不等于实际节省的现金。</small>'
+}
+function calc(r){return breakdown(r)+'<br><b>投入与回报</b>'+breakdown(r,true)}
 function roi(){let r=cur?.roi||db.sample||[5,1,250,60,60,23888,0];return `<h2>ROI 测算</h2>`+(cur?customer():'')+`<form id="roi"><article><small>${cur?.roi?'已保存的客户假设':'示例参数，请按实际情况修改'} · 释放工时不等于现金节省</small><div class="grid">${r.map((v,i)=>field('r'+i,roiFields[i],v,'number',i===4?'max="100"':i===1?'max="24"':i===2?'max="366"':'')).join('')}</div><blockquote id="result">${calc(r)}</blockquote><button class="on">${cur?'保存到客户':'保存示例'}</button> ${cur?btn('生成汇报','tab',6):btn('新增客户','new')}</article></form>`}
-function memo(){let c=cur;return `<h2>内部汇报材料</h2>`+customer()+`<article id="memo"><small>${today()}　/　项目评估草案</small><h2>${E(c.name)} · 经营报表优化建议</h2><h3>现状与问题</h3><pre>${E(c.pain||'待业务部门确认当前流程和耗时')}</pre><h3>验证方案</h3>保留现有系统作为基准，选择一张高频报表，用脱敏数据试做九数云看板。对照原表逐项核实结果、更新频率和制作时间。<h3>首年投入与预期收益</h3>${c.roi?E(calc(c.roi))+'<p>'+c.roi.map((v,i)=>roiFields[i]+' '+v).join(' · ')+'</p>工时价值按假设测算，不等同现金收益。':'待确认人力投入、软件与接口费用。'}<h3>风险与决策</h3>需先验证接口覆盖、数据权限、指标口径及实施周期。建议先确认试点负责人和验收标准，再决定是否采购。<p>下一步　${E(c.due)} ${E(c.next||'安排业务与财务共同评估')}</p></article>${btn('复制汇报','memo')} ${btn('打印 / 保存 PDF','print')}`}
+function memo(){let c=cur;return `<h2>内部汇报材料</h2>`+customer()+`<article id="memo"><small>${today()}　/　项目评估草案</small><h2>${E(c.name)} · 经营报表优化建议</h2><h3>现状与问题</h3><pre>${E(c.pain||'待业务部门确认当前流程和耗时')}</pre><h3>验证方案</h3>保留现有系统作为基准，选择一张高频报表，用脱敏数据试做九数云看板。对照原表逐项核实结果、更新频率和制作时间。<h3>首年投入与预期收益</h3>${c.roi?calc(c.roi):'待确认人力投入、软件与接口费用。'}<h3>风险与决策</h3>需先验证接口覆盖、数据权限、指标口径及实施周期。建议先确认试点负责人和验收标准，再决定是否采购。<p>下一步　${E(c.due)} ${E(c.next||'安排业务与财务共同评估')}</p></article>${btn('复制汇报','memo')} ${btn('打印 / 保存 PDF','print')}`}
 function forecast(){let [m,n]=totals(),a=active(),p=a.filter(c=>c.prob>0);return `<h2>转正预测</h2><p>还差 ${money(Math.max(0,db.goal-m))} 或 ${Math.max(0,db.count-n)} 单 · 任一达标</p>`+['仅已成交','按主观概率加权','全部在跟都成交'].map((l,i)=>`<article><b>${l}</b><h3>${money(m+a.reduce((s,c)=>s+c.amount*[0,c.prob/100,1][i],0))}　/　${(n+a.reduce((s,c)=>s+[0,c.prob/100,1][i],0)).toFixed(i===1?2:0)} 单</h3></article>`).join('')+`<small>${p.length}/${a.length} 家填写了非零概率。加权单数为期望值，不能当作实际成交。</small><form id="goals"><article><b>目标与期初业绩</b><p>期初仅填写未录入商机的历史成交，避免重复计算。</p><div class="grid">${['goal','count','base','orders'].map((k,i)=>field(k,['金额目标','单数目标','期初金额','期初单数'][i],db[k],'number')).join('')}</div><button class="on">更新目标</button></article></form>`}
 function show(t=tab){if(window.mic)window.mic.stop();tab=t;score();$('nav').innerHTML=labels.map((l,i)=>btn(l,'tab',i,i===t)).join('');$('#view').innerHTML=(!cur&&[3,6].includes(t))?'<p>先选择或创建客户。</p>'+btn('新增商机','new')+btn('打开已有商机','back'):[queue,radar,audit,calls,coach,roi,memo,forecast][t]();scrollTo(0,0)}
 async function load(){try{let r=await fetch('./prospects.json',{cache:'no-store'});if(!r.ok)throw Error();let f=await r.json();if(!Array.isArray(f.companies))throw Error();feed=f;err=''}catch{err='读取失败，请检查网络。';note(err)}if(tab<2)show()}
@@ -85,7 +103,7 @@ let mic=new SR(),box=$('[name=answer]');mic.lang='zh-CN';mic.onresult=e=>box.val
 case 'practice':copy('扮演电商运营负责人，我是九数云销售。先说「'+scenes[scene]+'」，每轮只说一句，根据我的回应真实追问，不主动配合。三轮后引用我的原话点评倾听、追问、价值和下一步，给一个改写并让我重试。');break}}
 document.onchange=e=>{let t=e.target;if(t.name==='client'){cur=db.list[+t.value];show()}if(t.name==='scene'){scene=+t.value;show()}}
 const params=f=>roiFields.map((_,i)=>+f.get('r'+i))
-document.oninput=e=>{let t=e.target;if(t.id==='query'){search=t.value;$('#cards').innerHTML=signals()}if(t.name==='ok'){let ok=new FormData(t.form).getAll('ok').map(Number);$('#gap').textContent=ok.length+'/8 已确认 · '+gap({ok})}if(t.form?.id==='roi')$('#result').textContent=t.form.checkValidity()?calc(params(new FormData(t.form))):'请检查数字范围'}
+document.oninput=e=>{let t=e.target;if(t.id==='query'){search=t.value;$('#cards').innerHTML=signals()}if(t.name==='ok'){let ok=new FormData(t.form).getAll('ok').map(Number);$('#gap').textContent=ok.length+'/8 已确认 · '+gap({ok})}if(t.form?.id==='roi')$('#result').innerHTML=t.form.checkValidity()?calc(params(new FormData(t.form))):'请检查数字范围'}
 document.onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),x=Object.fromEntries(f)
 switch(e.target.id){
 case 'deal':if(!x.name.trim()||db.list.some(c=>c!==cur&&c.name===x.name.trim()))return note('请输入不重复的客户名称')
@@ -100,7 +118,7 @@ case 'roi':if(cur)cur.roi=params(f);else db.sample=params(f);break
 case 'goals':if(+x.goal<=0||+x.count<=0||![+x.orders,+x.count].every(Number.isInteger))return note('目标需大于零，单数需为整数');for(let k in x)db[k]=+x[k];break}
 if(save())note('已保存到本机');show()}
 $('#backup').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.download='sales-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
-cur=db.list[0];show(location.hash==='#signals'?1:0);load()
+cur=db.list[0];show(location.hash==='#roi'?5:location.hash==='#signals'?1:0);load()
 
 // Build only from the approved display fields. Never clone the internal page.
 const box=$('#presentBox')
@@ -132,17 +150,15 @@ function refreshProjection(){
       $('#'+id).hidden=!yes(key)
       if(yes(key))section(title,value(id))
     }else if(time){
-      const [n,h,d,w,p]=projection
-      const hours=n*h*d*p/100
-      section(title,'<strong>'+hours.toLocaleString('zh-CN',{maximumFractionDigits:1})+' 小时 / 年</strong><br>按 '+n+' 人、每人每天 '+h+' 小时、每年 '+d+' 个工作日、节省 '+p+'% 估算。')
-      if(yes('withCost'))section('投入与回报',E(calc(projection))+'<br>小时成本 '+money(w)+' · 软件年费 '+money(projection[5])+' · 首年其他成本 '+money(projection[6])+'<br>工时价值为估算值，不等同于现金节省。')
+      section(title,breakdown(projection))
+      if(yes('withCost'))section('投入与回报',breakdown(projection,true))
     }
   }
   $('#openClient').disabled=!sections
   $('#notice').textContent=sections?'可在独立窗口按 ⌘P 导出 PDF。':'请至少选择并填写一项内容。'
   $('#preview').srcdoc=`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>${value('headline')||'方案展示'}</title><style>
   body{margin:0;background:#fbfaf6;color:#183831;font:clamp(16px,1.5vw,22px)/1.8 system-ui;overflow-wrap:anywhere;border-top:6px solid #185b49}main{max-width:980px;margin:5vh auto;padding:0 6vw}small{letter-spacing:3px;color:#497465}h1{font:700 clamp(28px,4vw,54px)/1.3 "Songti SC",serif;margin:16px 0 34px}section{border-top:1px solid #c1cec6;break-inside:avoid;padding:1em 0}h2{font-size:1em;color:#16624d;margin:0}p{white-space:pre-wrap;margin:.4em 0;color:#344942}strong{font-size:1.55em;color:#184b3e}@media print{body{background:white;font-size:12pt}main{margin:0;padding:0}}
-  </style><main><small>九数云　/　经营分析</small><h1>${value('headline')||'方案展示'}</h1>${sections}</main></html>`
+  .step{display:grid;grid-template-columns:8em minmax(0,1fr);gap:8px;padding:.55em 0;border-bottom:1px solid #d8e1da;font-variant-numeric:tabular-nums;break-inside:avoid}.step b{color:#23614c}.basis{display:block;margin-top:.65em;letter-spacing:0;font-size:.83em}@media(max-width:620px){.step{grid-template-columns:1fr;gap:2px}}</style><main><small>九数云　/　经营分析</small><h1>${value('headline')||'方案展示'}</h1>${sections}</main></html>`
 }
 box.oninput=refreshProjection
 $('#openClient').onclick=()=>{
