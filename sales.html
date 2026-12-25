@@ -19,7 +19,7 @@
 <label><input type="checkbox" id="withCost" disabled> 同时展示费用与 ROI</label>
 <label><input type="checkbox" id="withAction"> 下一步安排</label>
 <textarea id="actionText" hidden placeholder="例如，下周共同核对订单和退款口径"></textarea>
-</div><iframe title="客户视角预览" id="preview" sandbox=""></iframe></div>
+</div><iframe title="客户视角预览" id="preview" sandbox="allow-scripts"></iframe></div>
 <div class="row" style="justify-content:space-between;margin-top:14px"><small id="notice" role="status">可在独立窗口按 ⌘P 导出 PDF。</small><button class="on" id="openClient">打开演示窗口 ↗</button></div>
 </dialog>
 <script>
@@ -78,7 +78,7 @@ function breakdown(r,cost=false){
     '<small class="basis">按未舍入数值计算。释放工时的价值不等于实际节省的现金。</small>'
 }
 function calc(r){return breakdown(r)+'<br><b>投入与回报</b>'+breakdown(r,true)}
-function roi(){let r=cur?.roi||db.sample||[5,1,250,60,60,23888,0];return `<h2>ROI 测算</h2>`+(cur?customer():'')+`<form id="roi"><article><small>${cur?.roi?'已保存的客户假设':'示例参数，请按实际情况修改'} · 释放工时不等于现金节省</small><div class="grid">${r.map((v,i)=>field('r'+i,roiFields[i],v,'number',i===4?'max="100"':i===1?'max="24"':i===2?'max="366"':'')).join('')}</div><blockquote id="result">${calc(r)}</blockquote><button class="on">${cur?'保存到客户':'保存示例'}</button> ${cur?btn('生成汇报','tab',6):btn('新增客户','new')}</article></form>`}
+function roi(){let r=cur?.roi||db.sample||[5,1,250,60,60,23888,0];return `<h2>ROI 测算</h2><button type="button" class="on" data-a="demo">演示计算过程 ↗</button> <a href="./efficiency.html" target="_blank" rel="noopener noreferrer">客户版（示例参数）↗</a>`+(cur?customer():'')+`<form id="roi"><article><small>${cur?.roi?'已保存的客户假设':'示例参数，请按实际情况修改'} · 释放工时不等于现金节省</small><div class="grid">${r.map((v,i)=>field('r'+i,roiFields[i],v,'number',i===4?'max="100"':i===1?'max="24"':i===2?'max="366"':'')).join('')}</div><blockquote id="result">${calc(r)}</blockquote><button class="on">${cur?'保存到客户':'保存示例'}</button> ${cur?btn('生成汇报','tab',6):btn('新增客户','new')}</article></form>`}
 function memo(){let c=cur;return `<h2>内部汇报材料</h2>`+customer()+`<article id="memo"><small>${today()}　/　项目评估草案</small><h2>${E(c.name)} · 经营报表优化建议</h2><h3>现状与问题</h3><pre>${E(c.pain||'待业务部门确认当前流程和耗时')}</pre><h3>验证方案</h3>保留现有系统作为基准，选择一张高频报表，用脱敏数据试做九数云看板。对照原表逐项核实结果、更新频率和制作时间。<h3>首年投入与预期收益</h3>${c.roi?calc(c.roi):'待确认人力投入、软件与接口费用。'}<h3>风险与决策</h3>需先验证接口覆盖、数据权限、指标口径及实施周期。建议先确认试点负责人和验收标准，再决定是否采购。<p>下一步　${E(c.due)} ${E(c.next||'安排业务与财务共同评估')}</p></article>${btn('复制汇报','memo')} ${btn('打印 / 保存 PDF','print')}`}
 function forecast(){let [m,n]=totals(),a=active(),p=a.filter(c=>c.prob>0);return `<h2>转正预测</h2><p>还差 ${money(Math.max(0,db.goal-m))} 或 ${Math.max(0,db.count-n)} 单 · 任一达标</p>`+['仅已成交','按主观概率加权','全部在跟都成交'].map((l,i)=>`<article><b>${l}</b><h3>${money(m+a.reduce((s,c)=>s+c.amount*[0,c.prob/100,1][i],0))}　/　${(n+a.reduce((s,c)=>s+[0,c.prob/100,1][i],0)).toFixed(i===1?2:0)} 单</h3></article>`).join('')+`<small>${p.length}/${a.length} 家填写了非零概率。加权单数为期望值，不能当作实际成交。</small><form id="goals"><article><b>目标与期初业绩</b><p>期初仅填写未录入商机的历史成交，避免重复计算。</p><div class="grid">${['goal','count','base','orders'].map((k,i)=>field(k,['金额目标','单数目标','期初金额','期初单数'][i],db[k],'number')).join('')}</div><button class="on">更新目标</button></article></form>`}
 function show(t=tab){if(window.mic)window.mic.stop();tab=t;score();$('nav').innerHTML=labels.map((l,i)=>btn(l,'tab',i,i===t)).join('');$('#view').innerHTML=(!cur&&[3,6].includes(t))?'<p>先选择或创建客户。</p>'+btn('新增商机','new')+btn('打开已有商机','back'):[queue,radar,audit,calls,coach,roi,memo,forecast][t]();scrollTo(0,0)}
@@ -86,6 +86,7 @@ async function load(){try{let r=await fetch('./prospects.json',{cache:'no-store'
 async function copy(t){try{await navigator.clipboard.writeText(t);note('已复制')}catch{prompt('请手动复制',t)}}
 document.onclick=e=>{let b=e.target.closest('[data-a]');if(!b)return;let i=+b.dataset.i,c=feed?.companies[i]
 switch(b.dataset.a){
+case 'demo':$('#setup').click();break
 case 'tab':if(!cur)cur=db.list[0];show(i);break
 case 'filter':filter=b.textContent;show();break
 case 'load':load();break
@@ -126,17 +127,39 @@ let projection=null
 $('#setup').onclick=()=>{
   if(window.mic)window.mic.stop()
   const form=$('#roi')
-  projection=form?(form.checkValidity()?params(new FormData(form)):null):cur?.roi||null
-  $('#paramSource').textContent=form?(projection?'来自当前测算表，请先核对是否为示例。':'请先修正测算参数。'):projection?'来自已保存测算 · '+cur.name:'请先进入 ROI 测算填写参数。'
+  projection=form?(form.checkValidity()?params(new FormData(form)):null):cur?.roi||[5,1,250,60,60,23888,0]
+  $('#paramSource').textContent=form?(projection?'来自当前测算表，请先核对是否为示例。':'请先修正测算参数。'):cur?.roi?'来自已保存测算 · '+cur.name:'使用示例参数，可在演示窗口直接修改。'
   $('#headline').value='经营报表优化方案'
   for(const id of ['objective','actionText','planText'])$('#'+id).value=$('#'+id).defaultValue
   for(const el of box.querySelectorAll('[type=checkbox]'))el.checked=el.defaultChecked
   $('#withTime').disabled=!projection
+  $('#withTime').checked=!!projection
+  if(form)$('#withPlan').checked=false
   refreshProjection()
   box.showModal()
 }
 $('#dismiss').onclick=()=>box.close()
 box.onclose=()=>{$('#preview').srcdoc='';projection=null}
+function liveEstimate(){
+  const fields=[...document.querySelectorAll('.inputs input')]
+  const timeOut=document.querySelector('#hoursOut'),costOut=document.querySelector('#costOut')
+  function update(){
+    const data=Array(7).fill(0)
+    const valid=fields.every(input=>{
+      data[+input.dataset.k]=input.valueAsNumber
+      return input.validity.valid
+    })
+    timeOut.innerHTML=valid?breakdown(data):'请填写完整的有效数字。人数为正整数，每日不超过 24 小时，年工作日不超过 366 天，节省比例为 0–100%。'
+    if(costOut)costOut.innerHTML=valid?breakdown(data,true):''
+  }
+  fields.forEach(input=>input.addEventListener('input',update))
+  document.querySelector('#resetInputs').onclick=()=>{fields.forEach(input=>input.value=input.defaultValue);update()}
+  update()
+}
+function demoFields(keys){
+  const titles=['参与人数（人）','每人每天（小时）','年工作日（天）','小时成本（元）','预计节省（%）','软件年费（元）','其他成本（元）']
+  return '<div class="inputs">'+keys.map(i=>'<label>'+titles[i]+'<input required type="number" data-k="'+i+'" value="'+Number(projection[i])+'" min="'+(i===0?1:0)+'" max="'+([1000000,24,366,1e12,100,1e12,1e12][i])+'" step="'+([0,2].includes(i)?1:'any')+'"></label>').join('')+'</div>'
+}
 function refreshProjection(){
   const yes=id=>$('#'+id).checked
   const value=id=>E($('#'+id).value.trim())
@@ -150,15 +173,17 @@ function refreshProjection(){
       $('#'+id).hidden=!yes(key)
       if(yes(key))section(title,value(id))
     }else if(time){
-      section(title,breakdown(projection))
-      if(yes('withCost'))section('投入与回报',breakdown(projection,true))
+      sections+='<section><button id="resetInputs">恢复初始值</button><h2>效率测算 · 计算过程</h2>'+demoFields([0,1,2,4])+'<div id="hoursOut" aria-live="polite">'+breakdown(projection)+'</div></section>'
+      if(yes('withCost'))sections+='<section><h2>投入与回报</h2>'+demoFields([3,5,6])+'<div id="costOut">'+breakdown(projection,true)+'</div></section>'
     }
   }
   $('#openClient').disabled=!sections
   $('#notice').textContent=sections?'可在独立窗口按 ⌘P 导出 PDF。':'请至少选择并填写一项内容。'
-  $('#preview').srcdoc=`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>${value('headline')||'方案展示'}</title><style>
+  const nonce=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('')
+  const code=time?'<script nonce="'+nonce+'">'+(yes('withCost')?breakdown.toString():breakdown.toString().split('  const value=saved')[0]+'}')+';('+liveEstimate.toString()+')()<\/script>':''
+  $('#preview').srcdoc=`<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-${nonce}'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>${value('headline')||'方案展示'}</title><style>
   body{margin:0;background:#fbfaf6;color:#183831;font:clamp(16px,1.5vw,22px)/1.8 system-ui;overflow-wrap:anywhere;border-top:6px solid #185b49}main{max-width:980px;margin:5vh auto;padding:0 6vw}small{letter-spacing:3px;color:#497465}h1{font:700 clamp(28px,4vw,54px)/1.3 "Songti SC",serif;margin:16px 0 34px}section{border-top:1px solid #c1cec6;break-inside:avoid;padding:1em 0}h2{font-size:1em;color:#16624d;margin:0}p{white-space:pre-wrap;margin:.4em 0;color:#344942}strong{font-size:1.55em;color:#184b3e}@media print{body{background:white;font-size:12pt}main{margin:0;padding:0}}
-  .step{display:grid;grid-template-columns:8em minmax(0,1fr);gap:8px;padding:.55em 0;border-bottom:1px solid #d8e1da;font-variant-numeric:tabular-nums;break-inside:avoid}.step b{color:#23614c}.basis{display:block;margin-top:.65em;letter-spacing:0;font-size:.83em}@media(max-width:620px){.step{grid-template-columns:1fr;gap:2px}}</style><main><small>九数云　/　经营分析</small><h1>${value('headline')||'方案展示'}</h1>${sections}</main></html>`
+  .step{display:grid;grid-template-columns:8em minmax(0,1fr);gap:8px;padding:.55em 0;border-bottom:1px solid #d8e1da;font-variant-numeric:tabular-nums;break-inside:avoid}.step b{color:#23614c}.basis{display:block;margin-top:.65em;letter-spacing:0;font-size:.83em}@media(max-width:620px){.step{grid-template-columns:1fr;gap:2px}}.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:12px 0}.inputs label{font-size:14px;color:#395849}.inputs input{display:block;width:100%;box-sizing:border-box;background:white;color:#184b3e;border:1px solid #b9cdc5;border-radius:6px;padding:9px 10px;font:600 19px system-ui}.inputs input:invalid{border-color:#bf6237}button{float:right;background:none;color:#185b49;border:0;cursor:pointer;font-size:14px}#hoursOut strong{display:block;background:#e6f1ea;padding:8px 15px;border-radius:6px;font-size:1.25em}section{break-inside:auto}h2{break-after:avoid}main{margin:3vh auto}h1{margin:10px 0 18px}@media print{button{display:none}.inputs{grid-template-columns:repeat(4,1fr)}.inputs input{border:0;padding:0;font-size:14px}}</style><main><small>九数云　/　经营分析</small><h1>${value('headline')||'方案展示'}</h1>${sections}</main>${code}</html>`
 }
 box.oninput=refreshProjection
 $('#openClient').onclick=()=>{
