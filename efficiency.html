@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-f043aa3224a5ac98610b28104a101b83'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>报表效率测算</title><style>
+  body{margin:0;background:#fbfaf6;color:#183831;font:clamp(16px,1.5vw,22px)/1.8 system-ui;overflow-wrap:anywhere;border-top:6px solid #185b49}main{max-width:980px;margin:5vh auto;padding:0 6vw}small{letter-spacing:3px;color:#497465}h1{font:700 clamp(28px,4vw,54px)/1.3 "Songti SC",serif;margin:16px 0 34px}section{border-top:1px solid #c1cec6;break-inside:avoid;padding:1em 0}h2{font-size:1em;color:#16624d;margin:0}p{white-space:pre-wrap;margin:.4em 0;color:#344942}strong{font-size:1.55em;color:#184b3e}@media print{body{background:white;font-size:12pt}main{margin:0;padding:0}}
+  .step{display:grid;grid-template-columns:8em minmax(0,1fr);gap:8px;padding:.55em 0;border-bottom:1px solid #d8e1da;font-variant-numeric:tabular-nums;break-inside:avoid}.step b{color:#23614c}.basis{display:block;margin-top:.65em;letter-spacing:0;font-size:.83em}@media(max-width:620px){.step{grid-template-columns:1fr;gap:2px}}.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:12px 0}.inputs label{font-size:14px;color:#395849}.inputs input{display:block;width:100%;box-sizing:border-box;background:white;color:#184b3e;border:1px solid #b9cdc5;border-radius:6px;padding:9px 10px;font:600 19px system-ui}.inputs input:invalid{border-color:#bf6237}button{float:right;background:none;color:#185b49;border:0;cursor:pointer;font-size:14px}#hoursOut strong{display:block;background:#e6f1ea;padding:8px 15px;border-radius:6px;font-size:1.25em}section{break-inside:auto}h2{break-after:avoid}main{margin:3vh auto}h1{margin:10px 0 18px}@media print{button{display:none}.inputs{grid-template-columns:repeat(4,1fr)}.inputs input{border:0;padding:0;font-size:14px}}</style><main><small>九数云　/　经营分析</small><h1>报表效率测算</h1><section><button id="resetInputs">恢复初始值</button><h2>效率测算 · 计算过程</h2><div class="inputs"><label>参与人数（人）<input required type="number" data-k="0" value="5" min="1" max="1000000" step="1"></label><label>每人每天（小时）<input required type="number" data-k="1" value="1" min="0" max="24" step="any"></label><label>年工作日（天）<input required type="number" data-k="2" value="250" min="0" max="366" step="1"></label><label>预计节省（%）<input required type="number" data-k="4" value="60" min="0" max="100" step="any"></label></div><div id="hoursOut" aria-live="polite"><strong>预计每年节省 750 小时</strong><span class="step"><b>每天合计</b><span>5 人 × 每人 1 小时 = 5 小时</span></span><span class="step"><b>原有年工时</b><span>5 小时/天 × 250 个工作日 = 1,250 小时</span></span><span class="step"><b>预计节省</b><span>1,250 小时 × 60% = 750 小时</span></span><span class="step"><b>优化后年工时</b><span>1,250 − 750 = 500 小时</span></span><small class="basis">节省比例为测算假设，可用试点前后的实际耗时核实。</small></div></section></main><script nonce="f043aa3224a5ac98610b28104a101b83">function breakdown(r,cost=false){
+  const [n,h,d,w,p,f,x]=r.map(Number)
+  const day=n*h,year=day*d,saved=year*p/100,left=year-saved
+  const fmt=v=>v.toLocaleString('zh-CN',{maximumFractionDigits:4})
+  const row=(label,eq)=>'<span class="step"><b>'+label+'</b><span>'+eq+'</span></span>'
+  if(!cost)return '<strong>预计每年节省 '+fmt(saved)+' 小时</strong>'+
+    row('每天合计',fmt(n)+' 人 × 每人 '+fmt(h)+' 小时 = '+fmt(day)+' 小时')+
+    row('原有年工时',fmt(day)+' 小时/天 × '+fmt(d)+' 个工作日 = '+fmt(year)+' 小时')+
+    row('预计节省',fmt(year)+' 小时 × '+fmt(p)+'% = '+fmt(saved)+' 小时')+
+    row('优化后年工时',fmt(year)+' − '+fmt(saved)+' = '+fmt(left)+' 小时')+
+    '<small class="basis">节省比例为测算假设，可用试点前后的实际耗时核实。</small>'
+};(function liveEstimate(){
+  const fields=[...document.querySelectorAll('.inputs input')]
+  const timeOut=document.querySelector('#hoursOut'),costOut=document.querySelector('#costOut')
+  function update(){
+    const data=Array(7).fill(0)
+    const valid=fields.every(input=>{
+      data[+input.dataset.k]=input.valueAsNumber
+      return input.validity.valid
+    })
+    timeOut.innerHTML=valid?breakdown(data):'请填写完整的有效数字。人数为正整数，每日不超过 24 小时，年工作日不超过 366 天，节省比例为 0–100%。'
+    if(costOut)costOut.innerHTML=valid?breakdown(data,true):''
+  }
+  fields.forEach(input=>input.addEventListener('input',update))
+  document.querySelector('#resetInputs').onclick=()=>{fields.forEach(input=>input.value=input.defaultValue);update()}
+  update()
+})()</script></html>
