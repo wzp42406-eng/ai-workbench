@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "date": "2026-12-25",
-  "generated_at": "2026-12-25T09:59:48+08:00",
+  "date": "2026-12-26",
+  "generated_at": "2026-12-26T08:31:54+08:00",
   "companies": [
     {
       "name": "尚睿科技股份有限公司",
@@ -167,126 +167,6 @@
       }
     },
     {
-      "name": "福建东西乐活科技股份有限公司",
-      "aliases": [],
-      "brands": [
-        "Lifewit",
-        "TONOR",
-        "WolfWise"
-      ],
-      "sector": "跨境电商",
-      "city": "福建福州",
-      "business": "自有家居等品牌产品研发设计和跨境线上销售。",
-      "scale": "2025年营业收入13.5357亿元，2026年上半年未经审计收入8.6378亿元。",
-      "channels": [
-        "Amazon",
-        "TikTok Shop",
-        "Temu"
-      ],
-      "sources": [
-        {
-          "id": "lh-dis",
-          "url": "https://pdf.dfcfw.com/pdf/H2_AN202608111827864475_1.pdf?1786475823000.pdf=#page=144",
-          "title": "挂牌问询回复及财务经营披露",
-          "publisher": "乐活科技/东方财富",
-          "kind": "disclosure",
-          "published_at": "2026-08-11",
-          "accessed_at": "2026-12-25"
-        },
-        {
-          "id": "lh-news",
-          "url": "https://www.cifnews.com/article/189680",
-          "title": "乐活科技品牌及挂牌报道",
-          "publisher": "雨果跨境",
-          "kind": "media",
-          "published_at": null,
-          "accessed_at": "2026-12-25"
-        }
-      ],
-      "contacts": [],
-      "listing": {
-        "status": "unknown",
-        "as_of": "2026-12-25",
-        "evidence": "披露显示自然人实际控制，2026年10月新三板挂牌报道。最新境内外上市及控股状态仍需核验。",
-        "source_ids": [
-          "lh-dis",
-          "lh-news"
-        ]
-      },
-      "revenue": {
-        "amount_cny": 1353570000,
-        "lower_bound_cny": null,
-        "upper_bound_cny": null,
-        "period": "2025",
-        "metric": "revenue",
-        "scope": "group",
-        "confidence": "high",
-        "evidence": "挂牌问询披露2025年度营业收入135357万元。",
-        "source_ids": [
-          "lh-dis"
-        ]
-      },
-      "fit": {
-        "reason": "多平台、多品牌跨境经营适合验证渠道利润和库存分析，已有自研数据平台需确认补充需求。",
-        "pain_hypotheses": [
-          "假设：跨平台退款、运费和汇率可能影响SKU贡献利润。"
-        ],
-        "validation_question": "各平台费用和海外库存是否已按SKU统一分析？",
-        "opener": "看到乐活经营多个海外平台，想了解目前如何比较各站点商品利润。",
-        "signals": [
-          {
-            "dimension": "data_complexity",
-            "evidence": "披露通过Amazon、TikTok Shop、Temu销售，覆盖北美和欧洲。",
-            "source_ids": [
-              "lh-dis"
-            ]
-          },
-          {
-            "dimension": "region_fit",
-            "evidence": "主体位于福州。",
-            "source_ids": [
-              "lh-dis"
-            ]
-          }
-        ],
-        "cautions": [
-          {
-            "kind": "system_fit",
-            "evidence": "披露已有自研乐活大数据平台，需确认现有覆盖。",
-            "source_ids": [
-              "lh-dis"
-            ]
-          }
-        ]
-      },
-      "id": "co-7fdfbddf53d4eef0",
-      "first_seen": "2026-12-25",
-      "last_seen": "2026-12-25",
-      "last_verified": "2026-12-25",
-      "qualification": {
-        "status": "review",
-        "reasons": [
-          "上市状态或主体关系待核验"
-        ]
-      },
-      "ranking": {
-        "revenue_tier": "preferred",
-        "revenue_label": "1亿—20亿元 · 优先",
-        "match_level": "low",
-        "match_label": "画像待补充",
-        "match_score": 2,
-        "reasons": [
-          "披露通过Amazon、TikTok Shop、Temu销售，覆盖北美和欧洲。",
-          "主体位于福州。"
-        ],
-        "cautions": [
-          "披露已有自研乐活大数据平台，需确认现有覆盖。"
-        ],
-        "highlight": false,
-        "highlight_label": ""
-      }
-    },
-    {
       "name": "浙江毛源昌眼镜股份有限公司",
       "aliases": [],
       "brands": [
@@ -422,6 +302,143 @@
         ],
         "cautions": [
           "曾启动港股IPO；撤回进度仅检索摘要，最新资本安排和控制关系仍需确认。"
+        ],
+        "highlight": false,
+        "highlight_label": ""
+      }
+    },
+    {
+      "name": "福建东西乐活科技股份有限公司",
+      "aliases": [],
+      "brands": [
+        "Lifewit",
+        "TONOR",
+        "WolfWise"
+      ],
+      "sector": "跨境电商",
+      "city": "福建福州",
+      "business": "自有家居等品牌产品研发设计和跨境线上销售。",
+      "scale": "2025年营业收入13.5357亿元，2026年上半年未经审计收入8.6378亿元。",
+      "channels": [
+        "Amazon",
+        "TikTok Shop",
+        "Temu"
+      ],
+      "sources": [
+        {
+          "id": "lh-dis",
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN202608111827864475_1.pdf?1786475823000.pdf=#page=144",
+          "title": "挂牌问询回复及财务经营披露",
+          "publisher": "乐活科技/东方财富",
+          "kind": "disclosure",
+          "published_at": "2026-08-11",
+          "accessed_at": "2026-12-25"
+        },
+        {
+          "id": "lh-news",
+          "url": "https://www.cifnews.com/article/189680",
+          "title": "乐活科技品牌及挂牌报道",
+          "publisher": "雨果跨境",
+          "kind": "media",
+          "published_at": null,
+          "accessed_at": "2026-12-25"
+        },
+        {
+          "id": "lh-gov",
+          "url": "https://swt.fujian.gov.cn/xxgk/tzgg/202611/t20261113_7248934.htm",
+          "title": "福建省重点培育跨境电商品牌拟认定名单",
+          "publisher": "福建省商务厅",
+          "kind": "government",
+          "published_at": "2026-11-13",
+          "accessed_at": "2026-12-26"
+        }
+      ],
+      "contacts": [],
+      "listing": {
+        "status": "unknown",
+        "as_of": "2026-12-25",
+        "evidence": "披露显示自然人实际控制，2026年10月新三板挂牌报道。最新境内外上市及控股状态仍需核验。",
+        "source_ids": [
+          "lh-dis",
+          "lh-news"
+        ]
+      },
+      "revenue": {
+        "amount_cny": 1353570000,
+        "lower_bound_cny": null,
+        "upper_bound_cny": null,
+        "period": "2025",
+        "metric": "revenue",
+        "scope": "group",
+        "confidence": "high",
+        "evidence": "挂牌问询披露2025年度营业收入135357万元。",
+        "source_ids": [
+          "lh-dis"
+        ]
+      },
+      "fit": {
+        "reason": "多平台、多品牌跨境经营适合验证渠道利润和库存分析，已有自研数据平台需确认补充需求。",
+        "pain_hypotheses": [
+          "假设：跨平台退款、运费和汇率可能影响SKU贡献利润。"
+        ],
+        "validation_question": "各平台费用和海外库存是否已按SKU统一分析？",
+        "opener": "看到乐活经营多个海外平台，想了解目前如何比较各站点商品利润。",
+        "signals": [
+          {
+            "dimension": "data_complexity",
+            "evidence": "披露通过Amazon、TikTok Shop、Temu销售，覆盖北美和欧洲。",
+            "source_ids": [
+              "lh-dis"
+            ]
+          },
+          {
+            "dimension": "region_fit",
+            "evidence": "主体位于福州。",
+            "source_ids": [
+              "lh-gov"
+            ]
+          }
+        ],
+        "cautions": [
+          {
+            "kind": "system_fit",
+            "evidence": "披露已有自研乐活大数据平台，需确认现有覆盖。",
+            "source_ids": [
+              "lh-dis"
+            ]
+          },
+          {
+            "kind": "source_gap",
+            "evidence": "报道指出报告期内Amazon收入占比超过95%，渠道集中度高。",
+            "source_ids": [
+              "lh-news"
+            ]
+          }
+        ]
+      },
+      "id": "co-7fdfbddf53d4eef0",
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
+      "last_verified": "2026-12-26",
+      "qualification": {
+        "status": "review",
+        "reasons": [
+          "上市状态或主体关系待核验"
+        ]
+      },
+      "ranking": {
+        "revenue_tier": "preferred",
+        "revenue_label": "1亿—20亿元 · 优先",
+        "match_level": "low",
+        "match_label": "画像待补充",
+        "match_score": 0,
+        "reasons": [
+          "披露通过Amazon、TikTok Shop、Temu销售，覆盖北美和欧洲。",
+          "主体位于福州。"
+        ],
+        "cautions": [
+          "披露已有自研乐活大数据平台，需确认现有覆盖。",
+          "报道指出报告期内Amazon收入占比超过95%，渠道集中度高。"
         ],
         "highlight": false,
         "highlight_label": ""
@@ -2907,24 +2924,21 @@
   ],
   "run": {
     "status": "partial",
-    "attempted_at": "2026-12-25T09:59:48+08:00",
-    "new_count": 1,
-    "updated_count": 0,
-    "query_count": 8,
+    "attempted_at": "2026-12-26T08:31:54+08:00",
+    "new_count": 0,
+    "updated_count": 1,
+    "query_count": 5,
     "queries": [
-      "广东 电商 企业 2025 营业收入 未上市 品牌 多平台 2026",
-      "福建 跨境电商 企业 2025 年报 营业收入 亚马逊 2026",
-      "江苏 连锁零售 企业 年度报告 2025 营业收入 门店",
-      "浙江 超市 连锁 企业 2025 年营收 年报 2026",
-      "福建 乐活科技 跨境电商 2025 年报 新三板 营业收入",
-      "2025 营业收入 连锁 零售 新三板 2026 年报",
-      "福建东西乐活科技 股东 实际控制人 挂牌 2026",
-      "2025 营业收入 电商 新三板 2026 年报 品牌"
+      "2025 电商 品牌 企业 营业收入 新三板 年报 广东",
+      "2025 跨境电商 新三板 营业收入 2026 年报 福建",
+      "2025 零售 超市 非上市 营业收入 年度 浙江",
+      "2025 连锁 企业 营业收入 公开转让说明书 零售",
+      "福建东西乐活科技 2026 12月 新 品牌 业务 公告"
     ],
-    "source_count": 2,
-    "summary": "覆盖电商、跨境电商、零售和连锁，新增乐活科技。2025年营收13.54亿元，上市资格待核。",
+    "source_count": 3,
+    "summary": "复核乐活科技，商务厅公示品牌主体对应，保留上市状态待核。",
     "errors": [
-      "零售和连锁发现结果含上市公司，未新增。"
+      "零售与连锁检索未取得可新增的合格证据。"
     ]
   },
   "schedule": {
@@ -2935,7 +2949,7 @@
   },
   "ranking_policy": {
     "id": "2026-12-04-revenue-1-20-50",
-    "updated_at": "2026-12-25T09:59:48+08:00",
+    "updated_at": "2026-12-26T08:31:54+08:00",
     "preferred_revenue_cny": [
       100000000,
       2000000000
