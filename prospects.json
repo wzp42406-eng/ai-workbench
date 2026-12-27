@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "date": "2026-12-26",
-  "generated_at": "2026-12-26T08:31:54+08:00",
+  "date": "2026-12-27",
+  "generated_at": "2026-12-27T09:48:02+08:00",
   "companies": [
     {
       "name": "尚睿科技股份有限公司",
@@ -161,6 +161,114 @@
         ],
         "cautions": [
           "12月4日股东会决议确认通过延长北交所发行上市决议期限和续授权。本轮复开该公告，更新公告核验日期，继续跟踪申报进度。"
+        ],
+        "highlight": false,
+        "highlight_label": ""
+      }
+    },
+    {
+      "name": "浙江挪客运动用品股份有限公司",
+      "aliases": [],
+      "brands": [
+        "Naturehike"
+      ],
+      "sector": "电商",
+      "city": "浙江宁波",
+      "business": "户外装备和旅行产品研发生产销售，兼有线上及境外业务。",
+      "scale": "2025年营业收入11.213249亿元，线上销售收入6.51亿元，占58.07%。",
+      "channels": [
+        "天猫",
+        "京东",
+        "亚马逊"
+      ],
+      "sources": [
+        {
+          "id": "nk-doc",
+          "url": "https://xinsanban.eastmoney.com/Article/NoticeContent?id=AN202608171828053190&pageIndex=1",
+          "title": "公开转让说明书更正稿",
+          "publisher": "挪客股份/东方财富",
+          "kind": "disclosure",
+          "published_at": "2026-08-17",
+          "accessed_at": "2026-12-27"
+        }
+      ],
+      "contacts": [],
+      "listing": {
+        "status": "unknown",
+        "as_of": "2026-12-27",
+        "evidence": "公开转让稿披露自然人控制，挂牌消息需进一步核实最新交易所及控股状态。",
+        "source_ids": [
+          "nk-doc"
+        ]
+      },
+      "revenue": {
+        "amount_cny": 1121324900,
+        "lower_bound_cny": null,
+        "upper_bound_cny": null,
+        "period": "2025",
+        "metric": "revenue",
+        "scope": "group",
+        "confidence": "high",
+        "evidence": "2025年营业收入112132.49万元。",
+        "source_ids": [
+          "nk-doc"
+        ]
+      },
+      "fit": {
+        "reason": "多平台及自营和第三方仓储适合验证渠道商品利润分析。",
+        "pain_hypotheses": [
+          "假设：不同平台与仓库的费用分摊可能需要手工汇总。"
+        ],
+        "validation_question": "各平台商品利润是否已合并仓储和履约费用？",
+        "opener": "看到挪客同时经营天猫、京东和亚马逊，想了解各渠道商品利润如何汇总。",
+        "signals": [
+          {
+            "dimension": "data_complexity",
+            "evidence": "2025年线上销售占58.07%，通过天猫、京东和亚马逊销售，库存分布于自营和第三方仓。",
+            "source_ids": [
+              "nk-doc"
+            ]
+          },
+          {
+            "dimension": "region_fit",
+            "evidence": "注册地位于宁波。",
+            "source_ids": [
+              "nk-doc"
+            ]
+          }
+        ],
+        "cautions": [
+          {
+            "kind": "source_gap",
+            "evidence": "35家子孙公司，采购组织及现有分析系统覆盖待核。",
+            "source_ids": [
+              "nk-doc"
+            ]
+          }
+        ]
+      },
+      "id": "co-d50850b09779f8ce",
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "last_verified": "2026-12-27",
+      "qualification": {
+        "status": "review",
+        "reasons": [
+          "上市状态或主体关系待核验"
+        ]
+      },
+      "ranking": {
+        "revenue_tier": "preferred",
+        "revenue_label": "1亿—20亿元 · 优先",
+        "match_level": "low",
+        "match_label": "画像待补充",
+        "match_score": 2,
+        "reasons": [
+          "2025年线上销售占58.07%，通过天猫、京东和亚马逊销售，库存分布于自营和第三方仓。",
+          "注册地位于宁波。"
+        ],
+        "cautions": [
+          "35家子孙公司，采购组织及现有分析系统覆盖待核。"
         ],
         "highlight": false,
         "highlight_label": ""
@@ -2924,21 +3032,21 @@
   ],
   "run": {
     "status": "partial",
-    "attempted_at": "2026-12-26T08:31:54+08:00",
-    "new_count": 0,
-    "updated_count": 1,
+    "attempted_at": "2026-12-27T09:48:02+08:00",
+    "new_count": 1,
+    "updated_count": 0,
     "query_count": 5,
     "queries": [
-      "2025 电商 品牌 企业 营业收入 新三板 年报 广东",
-      "2025 跨境电商 新三板 营业收入 2026 年报 福建",
-      "2025 零售 超市 非上市 营业收入 年度 浙江",
-      "2025 连锁 企业 营业收入 公开转让说明书 零售",
-      "福建东西乐活科技 2026 12月 新 品牌 业务 公告"
+      "2025 广东 电商 品牌 营业收入 新三板 年报",
+      "2025 跨境电商 营业收入 公开转让说明书 福建 浙江",
+      "2025 零售 超市 非上市 营业收入 年报",
+      "2025 连锁 门店 营业收入 新三板 年度报告",
+      "浙江挪客运动用品股份有限公司 2025 营业收入 挂牌 上市 实际控制人"
     ],
-    "source_count": 3,
-    "summary": "复核乐活科技，商务厅公示品牌主体对应，保留上市状态待核。",
+    "source_count": 1,
+    "summary": "新增挪客股份，2025年营收11.21亿元，上市状态待核。零售连锁检索未发现足够证据的新候选。",
     "errors": [
-      "零售与连锁检索未取得可新增的合格证据。"
+      "最新上市及控股状态待核。"
     ]
   },
   "schedule": {
@@ -2949,7 +3057,7 @@
   },
   "ranking_policy": {
     "id": "2026-12-04-revenue-1-20-50",
-    "updated_at": "2026-12-26T08:31:54+08:00",
+    "updated_at": "2026-12-27T09:48:02+08:00",
     "preferred_revenue_cny": [
       100000000,
       2000000000
