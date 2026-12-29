@@ -53,3 +53,28 @@ for(const mode of ['b','d']){
   }
 }
 console.log('ROI calculations, scenario bounds, projections and isolation passed.');
+
+// Customer-visible summary periods must reconcile with both TCO and hours.
+const periodRows=new Function(src.slice(src.indexOf('  function periodRows('),src.indexOf('  const norm='))+';return periodRows;')();
+const base=sample(),first=periodRows(estimate(base),1);
+assert.deepEqual([first.start,first.end,first.delta],[1176,472,704]);
+assert.deepEqual(first.roles.map(v=>[base.roles[v.k],v.net]),[['运营',480],['财务',144],['IT',80]]);
+assert.equal(periodRows(estimate(base),0).delta,64);
+assert.equal(periodRows(estimate(base),3).delta,2240);
+for (const m of ['b','d']){
+  base.base=m;
+  for(const scenario of [0,1,2]){
+    const v=estimate(base,scenario);
+    for(const p of [0,1,3]){
+      const o=periodRows(v,p), f=p||1/12;
+      assert(Math.abs(o.delta-(v.ongoing*f+(p?v.initial:0)))<1e-6);
+      const work=o.roles.reduce((r,t)=>r+t.net*base.rate[t.k],0);
+      const out=(v.year-v.oldYear)*f+(p?v.fixed-v.oldFixed:0);
+      assert(Math.abs(work-out-(!p?v.annual/12:p===3?v.net3:v.net))<1e-6);
+      assert(Math.abs(o.delta-periodRows(estimate(project(base,false,false),scenario),p).delta)<1e-6);
+    }
+  }
+}
+base.rows=base.rows.filter(t=>t.freq==='一次性');
+assert.equal(periodRows(estimate(base),0).roles.length,0);
+console.log('Overview: monthly, first year and three years match the report.');
