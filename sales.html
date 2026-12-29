@@ -78,14 +78,47 @@ function breakdown(r,cost=false){
     '<small class="basis">按未舍入数值计算。释放工时的价值不等于实际节省的现金。</small>'
 }
 function calc(r){return breakdown(r)+'<br><b>投入与回报</b>'+breakdown(r,true)}
-function roi(){let r=cur?.roi||db.sample||[5,1,250,60,60,23888,0];return `<h2>ROI 测算</h2><button type="button" class="on" data-a="demo">演示计算过程 ↗</button> <a href="./efficiency.html" target="_blank" rel="noopener noreferrer">客户版（示例参数）↗</a>`+(cur?customer():'')+`<form id="roi"><article><small>${cur?.roi?'已保存的客户假设':'示例参数，请按实际情况修改'} · 释放工时不等于现金节省</small><div class="grid">${r.map((v,i)=>field('r'+i,roiFields[i],v,'number',i===4?'max="100"':i===1?'max="24"':i===2?'max="366"':'')).join('')}</div><blockquote id="result">${calc(r)}</blockquote><button class="on">${cur?'保存到客户':'保存示例'}</button> ${cur?btn('生成汇报','tab',6):btn('新增客户','new')}</article></form>`}
-function memo(){let c=cur;return `<h2>内部汇报材料</h2>`+customer()+`<article id="memo"><small>${today()}　/　项目评估草案</small><h2>${E(c.name)} · 经营报表优化建议</h2><h3>现状与问题</h3><pre>${E(c.pain||'待业务部门确认当前流程和耗时')}</pre><h3>验证方案</h3>保留现有系统作为基准，选择一张高频报表，用脱敏数据试做九数云看板。对照原表逐项核实结果、更新频率和制作时间。<h3>首年投入与预期收益</h3>${c.roi?calc(c.roi):'待确认人力投入、软件与接口费用。'}<h3>风险与决策</h3>需先验证接口覆盖、数据权限、指标口径及实施周期。建议先确认试点负责人和验收标准，再决定是否采购。<p>下一步　${E(c.due)} ${E(c.next||'安排业务与财务共同评估')}</p></article>${btn('复制汇报','memo')} ${btn('打印 / 保存 PDF','print')}`}
+let roiMode='multi',roiSession=null
+function roi(){
+ const ctx=cur?customer():''
+ const header='<div class="row"><h2>ROI 测算</h2>'+btn('分岗位测算','mode',0,roiMode==='multi')+btn('快速测算','mode',1,roiMode==='quick')+'</div>'
+ if(roiMode==='quick')return header+quickROI()
+ return header+ctx+'<small>按客户分别保存，仅存本机。快速测算与分岗位测算独立，结果不叠加。'+(cur?'':'当前为本机示例，先新增商机即可分客户保存。')+'</small><p id="embedHint">正在加载多岗位测算…</p><iframe style="display:block;width:100%;height:650px;border:none;margin-top:12px" id="roiEditor" src="./roi.html?v=20261229-1#embed" title="多岗位投入与回报测算"></iframe>'+(!cur?btn('新增客户','new'):'')
+}
+function initROI(){
+ const frame=$('#roiEditor')
+ roiSession=null
+ if(!frame)return
+ const owner=cur||db,prop=cur?'roiPlan':'samplePlan'
+ frame.onload=()=>{
+   if(!frame.isConnected)return
+   if(!frame.contentWindow.startROI){$('#embedHint').innerHTML='加载未完成，可先使用快速测算，或<a href="./roi.html" target="_blank" rel="noopener">打开独立版</a>。';return}
+   const previous=owner[prop]
+   roiSession=frame.contentWindow.startROI(previous,(data,summary)=>{
+     if(!frame.isConnected||(cur||db)!==owner)return false
+     const old=owner[prop]
+     owner[prop]={...data,summary}
+     if(!save()){owner[prop]=old;return false}
+     note(cur?'分岗位测算已保存到当前客户':'分岗位示例已保存到本机')
+     return true
+   },h=>{if(frame.isConnected)frame.style.height=h+'px'})
+   $('#embedHint').hidden=true
+ }
+}
+function canLeaveROI(){return !roiSession?.dirty()||confirm('分岗位测算还没有保存，确定放弃本次修改？')}
+window.addEventListener('beforeunload',event=>{
+ if(roiSession?.dirty()){event.preventDefault();event.returnValue=''}
+})
+function quickROI(){let r=cur?.roi||db.sample||[5,1,250,60,60,23888,0];return `<button type="button" class="on" data-a="demo">演示计算过程 ↗</button> <a href="./efficiency.html" target="_blank" rel="noopener noreferrer">客户版（示例参数）↗</a>`+(cur?customer():'')+`<form id="roi"><article><small>${cur?.roi?'已保存的客户假设':'示例参数，请按实际情况修改'} · 释放工时不等于现金节省</small><div class="grid">${r.map((v,i)=>field('r'+i,roiFields[i],v,'number',i===4?'max="100"':i===1?'max="24"':i===2?'max="366"':'')).join('')}</div><blockquote id="result">${calc(r)}</blockquote><button class="on">${cur?'保存到客户':'保存示例'}</button> ${cur?btn('生成汇报','tab',6):btn('新增客户','new')}</article></form>`}
+function memo(){let c=cur;return `<h2>内部汇报材料</h2>`+customer()+`<article id="memo"><small>${today()}　/　项目评估草案</small><h2>${E(c.name)} · 经营报表优化建议</h2><h3>现状与问题</h3><pre>${E(c.pain||'待业务部门确认当前流程和耗时')}</pre><h3>验证方案</h3>保留现有系统作为基准，选择一张高频报表，用脱敏数据试做九数云看板。对照原表逐项核实结果、更新频率和制作时间。<h3>首年投入与预期收益</h3>${c.roiPlan?.summary?'<small>采用已保存的分岗位测算，未叠加快速测算。</small><pre>'+E(c.roiPlan.summary)+'</pre>':c.roi?calc(c.roi):'待确认人力投入、软件与接口费用。'}<h3>风险与决策</h3>需先验证接口覆盖、数据权限、指标口径及实施周期。建议先确认试点负责人和验收标准，再决定是否采购。<p>下一步　${E(c.due)} ${E(c.next||'安排业务与财务共同评估')}</p></article>${btn('复制汇报','memo')} ${btn('打印 / 保存 PDF','print')}`}
 function forecast(){let [m,n]=totals(),a=active(),p=a.filter(c=>c.prob>0);return `<h2>转正预测</h2><p>还差 ${money(Math.max(0,db.goal-m))} 或 ${Math.max(0,db.count-n)} 单 · 任一达标</p>`+['仅已成交','按主观概率加权','全部在跟都成交'].map((l,i)=>`<article><b>${l}</b><h3>${money(m+a.reduce((s,c)=>s+c.amount*[0,c.prob/100,1][i],0))}　/　${(n+a.reduce((s,c)=>s+[0,c.prob/100,1][i],0)).toFixed(i===1?2:0)} 单</h3></article>`).join('')+`<small>${p.length}/${a.length} 家填写了非零概率。加权单数为期望值，不能当作实际成交。</small><form id="goals"><article><b>目标与期初业绩</b><p>期初仅填写未录入商机的历史成交，避免重复计算。</p><div class="grid">${['goal','count','base','orders'].map((k,i)=>field(k,['金额目标','单数目标','期初金额','期初单数'][i],db[k],'number')).join('')}</div><button class="on">更新目标</button></article></form>`}
-function show(t=tab){if(window.mic)window.mic.stop();tab=t;score();$('nav').innerHTML=labels.map((l,i)=>btn(l,'tab',i,i===t)).join('');$('#view').innerHTML=(!cur&&[3,6].includes(t))?'<p>先选择或创建客户。</p>'+btn('新增商机','new')+btn('打开已有商机','back'):[queue,radar,audit,calls,coach,roi,memo,forecast][t]();scrollTo(0,0)}
+function show(t=tab){if(window.mic)window.mic.stop();tab=t;score();$('nav').innerHTML=labels.map((l,i)=>btn(l,'tab',i,i===t)).join('');$('#view').innerHTML=(!cur&&[3,6].includes(t))?'<p>先选择或创建客户。</p>'+btn('新增商机','new')+btn('打开已有商机','back'):[queue,radar,audit,calls,coach,roi,memo,forecast][t]();initROI();scrollTo(0,0)}
 async function load(){try{let r=await fetch('./prospects.json',{cache:'no-store'});if(!r.ok)throw Error();let f=await r.json();if(!Array.isArray(f.companies))throw Error();feed=f;err=''}catch{err='读取失败，请检查网络。';note(err)}if(tab<2)show()}
 async function copy(t){try{await navigator.clipboard.writeText(t);note('已复制')}catch{prompt('请手动复制',t)}}
 document.onclick=e=>{let b=e.target.closest('[data-a]');if(!b)return;let i=+b.dataset.i,c=feed?.companies[i]
+if(['mode','tab','new','back','open','call','lead'].includes(b.dataset.a)&&!canLeaveROI())return
 switch(b.dataset.a){
+case 'mode':roiMode=i?'quick':'multi';show(5);break
 case 'demo':$('#setup').click();break
 case 'tab':if(!cur)cur=db.list[0];show(i);break
 case 'filter':filter=b.textContent;show();break
@@ -102,7 +135,7 @@ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return 
 if(window.mic){window.mic.stop();break}
 let mic=new SR(),box=$('[name=answer]');mic.lang='zh-CN';mic.onresult=e=>box.value+=e.results[0][0].transcript;mic.onend=()=>{window.mic=null;b.textContent='开始语音作答'};mic.onerror=()=>note('未能识别，请检查麦克风权限或使用听写');mic.start();window.mic=mic;b.textContent='结束识别';break}
 case 'practice':copy('扮演电商运营负责人，我是九数云销售。先说「'+scenes[scene]+'」，每轮只说一句，根据我的回应真实追问，不主动配合。三轮后引用我的原话点评倾听、追问、价值和下一步，给一个改写并让我重试。');break}}
-document.onchange=e=>{let t=e.target;if(t.name==='client'){cur=db.list[+t.value];show()}if(t.name==='scene'){scene=+t.value;show()}}
+document.onchange=e=>{let t=e.target;if(t.name==='client'){if(!canLeaveROI()){t.value=db.list.indexOf(cur);return}cur=db.list[+t.value];show()}if(t.name==='scene'){scene=+t.value;show()}}
 const params=f=>roiFields.map((_,i)=>+f.get('r'+i))
 document.oninput=e=>{let t=e.target;if(t.id==='query'){search=t.value;$('#cards').innerHTML=signals()}if(t.name==='ok'){let ok=new FormData(t.form).getAll('ok').map(Number);$('#gap').textContent=ok.length+'/8 已确认 · '+gap({ok})}if(t.form?.id==='roi')$('#result').innerHTML=t.form.checkValidity()?calc(params(new FormData(t.form))):'请检查数字范围'}
 document.onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),x=Object.fromEntries(f)
@@ -126,9 +159,14 @@ const box=$('#presentBox')
 let projection=null
 $('#setup').onclick=()=>{
   if(window.mic)window.mic.stop()
+  if(tab===5&&roiMode==='multi'){
+    if(roiSession)roiSession.present()
+    else note('正在加载分岗位测算')
+    return
+  }
   const form=$('#roi')
-  projection=form?(form.checkValidity()?params(new FormData(form)):null):cur?.roi||[5,1,250,60,60,23888,0]
-  $('#paramSource').textContent=form?(projection?'来自当前测算表，请先核对是否为示例。':'请先修正测算参数。'):cur?.roi?'来自已保存测算 · '+cur.name:'使用示例参数，可在演示窗口直接修改。'
+  projection=cur?.roiPlan&&!form?null:form?(form.checkValidity()?params(new FormData(form)):null):cur?.roi||[5,1,250,60,60,23888,0]
+  $('#paramSource').textContent=cur?.roiPlan&&!form?'该商机有分岗位测算，请进入 ROI 测算页打开客户演示。':form?(projection?'来自当前测算表，请先核对是否为示例。':'请先修正测算参数。'):cur?.roi?'来自已保存测算 · '+cur.name:'使用示例参数，可在演示窗口直接修改。'
   $('#headline').value='经营报表优化方案'
   for(const id of ['objective','actionText','planText'])$('#'+id).value=$('#'+id).defaultValue
   for(const el of box.querySelectorAll('[type=checkbox]'))el.checked=el.defaultChecked

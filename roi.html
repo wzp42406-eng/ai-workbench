@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>九数云 · 多岗位投入与回报测算</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172f2a;--sub:#536d64;--g:#14654f;--f:#f1f6f2;--line:#dce4dd;--paper:#fffefa;--loss:#a0521a}
+body{background:#f7f5ef;color:var(--ink);font:15px/1.58 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;margin:0;overflow-wrap:anywhere}
+main{max-width:1120px;padding:24px clamp(12px,4vw,48px) 40px;margin:auto}
+.embed main{padding:0 1px 5px}
+h1,h2,h3,p{margin:0}h1{font:700 clamp(23px,3vw,32px)/1.4 "Songti SC",serif}h2{font-size:18px}h3{font-size:15px}p{margin:6px 0}
+a,b{color:var(--g)}small,.hint,label{color:var(--sub);font-size:13px}small{display:block}
+button,select,input{font:inherit;color:inherit;min-width:0;border:1px solid #cbd9cf;border-radius:7px;background:#fff;padding:7px 12px;max-width:100%}
+button,summary,select{cursor:pointer}button{font-weight:500;line-height:1.55;font-size:14px}button:hover{background:#edf5ee;border-color:#94b4a5}
+button.primary,button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+button.link{border:0;padding:5px 7px;background:transparent;color:var(--g);font-size:13px}
+button.link:hover{text-decoration:underline}
+button:disabled{opacity:.55;cursor:default}
+input:not([type=checkbox]),select{display:block;margin:4px 0 0;width:100%;font-size:15px;padding:7px 9px;color:var(--ink)}
+input[type=checkbox]{width:17px;height:17px;accent-color:var(--g);vertical-align:middle;margin:0 5px 0 0;cursor:pointer}
+input:invalid{border-color:var(--loss);background:#fff5ee}
+label{display:block;min-width:0}label.check{display:flex;align-items:center;color:var(--ink);gap:3px;min-height:32px}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #c58a39;outline-offset:2px}
+header,.flex,.spread,.seg,.legend,.chips{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+header,.spread{justify-content:space-between}
+header{margin-bottom:16px}
+.kicker{font-size:12px;letter-spacing:1.5px;color:var(--g);font-weight:600;margin:0 0 4px}
+.tight{gap:4px}
+.seg{gap:3px;background:#e8eee8;border-radius:9px;padding:3px;width:fit-content}
+.seg button{background:transparent;border:0;color:var(--sub);font-size:13px;padding:6px 12px}
+.seg button[aria-pressed=true]{background:white;color:var(--g);box-shadow:0 1px 4px #0e392018;font-weight:600}
+nav{display:flex;gap:22px;border-bottom:1px solid #ced8cf;margin:8px 0 16px}
+nav button,nav button[aria-pressed=true]{border:0;border-bottom:3px solid transparent;background:none;border-radius:0;color:var(--sub);padding:9px 2px}
+nav button[aria-pressed=true]{color:var(--g);border-bottom-color:var(--g);font-weight:600}
+nav button:hover{background:transparent;color:var(--g)}
+.filters{margin:0 0 13px}.filters small{margin-right:2px}
+.hero{background:#153f35;color:#fff;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:18px;padding:22px 24px;border-radius:13px;margin:12px 0 14px;break-inside:avoid}
+.hero>div{min-width:0}.hero>div+div{padding-left:20px;border-left:1px solid #ffffff30}
+.hero strong{display:block;font:600 clamp(21px,3vw,32px)/1.45 system-ui;letter-spacing:-.7px;margin:3px 0}
+.hero>div:first-child strong{color:#a6efcd}
+.hero span{color:#ebf9ef;font-size:14px}.hero small{color:#c3dacf;font-size:12px}
+.panel{padding:18px 20px;margin-top:12px;background:var(--paper);border:1px solid #dfe4da;border-radius:12px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px;margin:12px 0}
+.fields.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.fields.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tip{background:#e8f2eb;padding:10px 14px;color:#245446;font-size:13px;border-radius:7px;margin:12px 0}
+.tag{color:#80501c;background:#f8ecd8;padding:3px 8px;font-size:12px;border-radius:5px;display:inline-block}
+.chips{margin:12px 0;gap:8px}.chips button{font-size:13px;padding:6px 11px}
+.legend{color:var(--sub);font-size:12px;gap:14px}.legend i{width:13px;height:8px;margin-right:6px;display:inline-block;border-radius:2px}
+.before{background:#b4c6bf}.after{background:#168367}
+.taskrow{display:grid;grid-template-columns:1.45fr 1.3fr minmax(110px,auto) minmax(90px,auto) 46px;gap:15px;align-items:center}
+.task{border-top:1px solid var(--line);break-inside:avoid}
+.taskrow{padding:13px 0}
+.taskrow.head{padding:13px 0 6px;font-size:12px;color:var(--sub)}
+.taskrow .ident{display:flex;align-items:center;gap:5px;min-width:0}
+.ident strong{font-size:14px;display:block;font-weight:600}
+.ident small{font-size:12px;margin-top:2px}
+.ident input{flex-shrink:0}.ident label{color:var(--ink)}
+.muted{color:var(--sub)}.off .ident,.off .val{opacity:.65}
+.pair{display:grid;gap:4px}.pair i{height:8px;border-radius:0 4px 4px 0;display:block;transition:width .18s}
+.right{text-align:right}
+.val{font-size:14px}
+.loss,.loss b{color:var(--loss)}
+.details{padding:14px 16px;background:var(--f);border-radius:8px;margin:0 0 14px}
+.details .fields:first-child{margin-top:0}
+.formula{border-top:1px solid #d7e3da;padding-top:10px;color:#345a50;font-size:13px}
+.eq{display:grid;grid-template-columns:minmax(5em,auto) 1fr;gap:10px;margin:2px 0;break-inside:avoid}
+details>summary{color:var(--g);font-weight:600;padding:6px 0}
+.line{padding:10px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.line:last-child{border:0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0;table-layout:fixed}
+th,td{text-align:right;padding:9px 5px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{font-size:12px;color:var(--sub);font-weight:500}th:first-child,td:first-child{text-align:left;width:31%}
+tr{break-inside:avoid}tr.total{font-weight:600;background:var(--f)}
+hr{border:none;border-top:1px solid var(--line);margin:14px 0}
+#err{margin:10px 0;color:#a1480f;font-size:14px}#err:empty{display:none}
+#saveState{font-size:12px;color:var(--g)}.foot{font-size:12px;color:var(--sub);margin-top:14px}
+#share{border:0;border-radius:14px;width:min(520px,94%);padding:22px;color:var(--ink);max-height:90vh}
+#share::backdrop{background:#152e29a6}
+#share .check{padding:6px 0;font-size:14px}
+.summarytext{font-size:14px;margin:10px 0 0}
+#report .hero{margin-top:16px}
+[hidden],.printonly{display:none!important}
+@media(max-width:800px){
+ .hero{gap:12px;padding:17px}.hero>div+div{padding-left:12px}.panel{padding:15px}
+ .taskrow{gap:9px;grid-template-columns:1.5fr 1fr minmax(86px,auto) minmax(74px,auto) 44px}
+ .fields.four{grid-template-columns:1fr 1fr}
+ .val{font-size:13px}
+}
+@media(max-width:615px){
+ body{font-size:14px}main{padding:15px 11px}.panel{padding:13px}.seg button{padding:6px 9px}nav{justify-content:space-between;gap:4px}nav button{font-size:13px}
+ .taskrow.head{display:none}.taskrow{grid-template-columns:1fr auto auto;gap:8px}.ident{grid-column:1/3}.taskrow .link{grid-column:3;grid-row:1}
+ .pair{grid-column:1/4;grid-row:3}.taskrow .val{text-align:left}.delta{grid-column:2/4}
+ .details{padding:12px}.hero{grid-template-columns:1fr 1fr}.hero>div:first-child{grid-column:1/3}.hero>div:nth-child(2){padding:0;border-left:none}
+ .hero small{font-size:11px}.hero>div:first-child strong{font-size:27px}
+ .fields,.fields.three{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .fields .full{grid-column:1/3}input:not([type=checkbox]),select{font-size:16px}
+ .eq{display:block;margin:6px 0}.eq b{margin-right:5px}
+ th,td{font-size:12px;padding:8px 2px}th:first-child,td:first-child{width:28%}
+ .legend{margin-bottom:7px}h2{font-size:17px}
+}
+@media(pointer:coarse){button,.check,select,input:not([type=checkbox]){min-height:44px}}
+@media print{
+ @page{size:A4;margin:13mm}
+ body{background:white;color:#142e26;font-size:10pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ main{max-width:none;padding:0!important}header,nav,.noprint,#share,#work,#err,#printFlag{display:none!important}
+ #report,.printonly{display:block!important}
+ .panel{border:0;padding:0;margin:12px 0}.hero{padding:12px 14px;margin:8px 0;display:grid;grid-template-columns:1.2fr 1fr 1fr}
+ .hero strong{font-size:18px}.hero small,.hero span,small{font-size:9pt}
+ table,td,th{font-size:9pt}td,th{padding:5px 4px}h1{font-size:20pt}h2{font-size:12pt;break-after:avoid}
+ .tip{font-size:10pt;padding:8px 10px}.summarytext{font-size:10pt}
+ .foot{font-size:9pt}#report .appendix{break-before:page}
+ body.invalid #report{display:none!important}body.invalid #err{display:block!important}
+}
+</style>
+</head>
+<body><main id="root"></main>
+<script>
+'use strict';
+function sample(){
+  // b = current, d = self-built, a = using the proposed tool. All three are per person per occurrence.
+  const row=(role,title,freq,unit,n,b,d,a,times=1,on=true)=>({role,title,freq,unit,n,b,d,a,times,on});
+  return {
+    version:1,base:'b',scenario:1,low:70,high:115,days:240,weeks:48,hpd:8,
+    industry:'国内电商',platform:'',system:'',method:'手工合表',income:0,verified:false,
+    roles:['IT','财务','运营','管理层','仓储','采购','人事','销售'],
+    rate:[120,80,60,150,55,60,65,65], active:[true,true,true,false,false,false,false,false],
+    fees:{license:23888,connect:4688,setup:0,other:0,bOnce:0,bYear:0,dOnce:0,dYear:0},
+    rows:[
+      row(0,'初次建设 · 接口、建模与验收','一次性','天',1,0,35,8),
+      row(0,'接口维护与异常处理','每月','小时',1,10,8,4),
+      row(0,'新增报表与需求变更','每月','小时',1,8,4,2),
+      row(1,'多店对账与差异复核','每月','小时',2,10,4,4),
+      row(1,'月度利润核算','每月','小时',1,12,5,5,1,false),
+      row(2,'经营日报 · 取数与合表','每天','分钟',4,45,15,15),
+      row(2,'广告投放复盘','每周','小时',2,2,1,1,1,false),
+      row(3,'经营会议材料准备','每周','小时',1,3,1,1),
+      row(4,'滞销品与补货排查','每周','小时',2,3,1,1),
+      row(5,'供应商采购对账','每月','小时',1,6,2,2),
+      row(6,'考勤与人效汇总','每月','小时',1,8,3,3),
+      row(7,'销售业绩与提成核对','每月','小时',2,5,2,2)
+    ],
+    opportunities:['广告无效支出','异常物流费','平台多扣费用','库存实际损失'].map(name=>({name,amount:0,percent:0})),
+    service:[['经营数据更新','', ''],['月结完成时间','',''],['临时取数等待','','']]
+  };
+}
+function project(s,cost,ops){
+  // Construct an explicit allowlist. Only active work and one baseline leave the editor.
+  let ids=s.roles.map((_,i)=>i).filter(i=>s.active[i]&&s.rows.some(t=>t.on&&t.role===i));
+  let data={base:s.base,scenario:s.scenario,low:s.low,high:s.high,days:s.days,weeks:s.weeks,hpd:s.hpd,
+    verified:s.verified,roles:ids.map(i=>s.roles[i]),active:ids.map(()=>true),
+    service:s.active[3]?s.service.map(([n,x,y])=>[n,x,y]):[],
+    rows:s.rows.filter(t=>ids.includes(t.role)&&t.on).map(t=>({
+      role:ids.indexOf(t.role),title:t.title,freq:t.freq,unit:t.unit,n:t.n,times:t.times,[s.base]:t[s.base],a:t.a,on:true
+    }))};
+  if(cost){
+    data.rate=ids.map(i=>s.rate[i]);data.fees={};
+    for(let k of ['license','connect','setup','other',s.base+'Once',s.base+'Year'])data.fees[k]=s.fees[k];
+    if(ops){data.income=s.income;data.opportunities=s.opportunities.map(({name,amount,percent})=>({name,amount,percent}))}
+  }
+  return data;
+}
+function estimate(s,scenario=s.scenario){
+  const k=[s.low,100,s.high][scenario]/100;
+  const rows=s.rows.map((r,i)=>{
+    const freq={'一次性':1,'每天':s.days,'每周':s.weeks,'每月':12,'每年':1,'按次':1}[r.freq];
+    const unit={'分钟':1/60,'小时':1,'天':s.hpd}[r.unit];
+    const times=r.freq==='一次性'?1:r.times;
+    const multi=r.n*times*freq*unit, b=r[s.base]*multi, nominal=r.a*multi;
+    const once=r.freq==='一次性';
+    // Scenarios change only positive recurring differences, never sunk costs or additional work.
+    const a=once||nominal>=b||k===1?nominal:Math.max(0,b-(b-nominal)*k);
+    const rate=s.rate?.[r.role]||0;
+    return {i,r,b,a,nominal,once,times,freq,rate,delta:b-a,on:s.active[r.role]&&r.on};
+  });
+  const selected=rows.filter(t=>t.on);
+  const sum=(field,once=false,priced=false)=>selected.reduce((v,t)=>v+(t.once===once?t[field]*(priced?t.rate:1):0),0);
+  const ongoing=sum('delta'),initial=sum('delta',true);
+  const res={rows,selected,ongoing,initial,total:ongoing+initial};
+  if(!s.fees)return res;
+  const f=s.fees, fixed=f.setup, year=f.license+f.connect+f.other, oldFixed=f[s.base+'Once'],oldYear=f[s.base+'Year'];
+  const b0=sum('b',true,true),a0=sum('a',true,true),br=sum('b',false,true),ar=sum('a',false,true);
+  const pre=b0+oldFixed,post=a0+fixed,baseYear=br+oldYear,newYear=ar+year;
+  const cap=post-pre,annual=baseYear-newYear,net=annual-cap;
+  const investment=post+year;
+  const roi=investment>0?net/investment*100:null;
+  const needed=investment-pre-oldYear;
+  const gross=br-ar;
+  const cash=oldYear+oldFixed-fixed-year;
+  return {...res,b0,a0,br,ar,fixed,year,oldFixed,oldYear,pre,post,baseYear,newYear,cap,annual,net,investment,roi,needed,gross,cash,
+    old1:pre+baseYear,new1:post+newYear,old3:pre+3*baseYear,new3:post+3*newYear,net3:3*annual-cap};
+}
+function mount(s,options={}){
+  const guest=!!options.guest,cost=!!s.fees;
+  const $=q=>document.querySelector(q), all=q=>Array.from(document.querySelectorAll(q));
+  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+  const fmt=(n,d=2)=>Number(n.toFixed(d)).toLocaleString('zh-CN',{maximumFractionDigits:d});
+  const yuan=n=>(n<-.004?'−':'')+'¥'+fmt(Math.abs(n));
+  const sign=n=>Math.abs(n)<.005?'持平':(n>0?'少 ':'多 ')+fmt(Math.abs(n));
+  const baseline=()=>s.base==='b'?'维持现状':'同等自研';
+  const baseWord=()=>s.base==='b'?'现状':'自研';
+  const scene=()=>['保守','基准','乐观'][s.scenario];
+  const coef=()=>[s.low,100,s.high][s.scenario];
+  const state=()=>s.verified?'已核对参数':'示例 / 待核实';
+  const get=path=>path.split('.').reduce((a,k)=>a[k],s);
+  const set=(path,value)=>{let p=path.split('.'),key=p.pop();p.reduce((a,k)=>a[k],s)[key]=value};
+  const btn=(title,id,style='',attrs='')=>'<button type="button" class="'+style+'" data-act="'+id+'" '+attrs+'>'+esc(title)+'</button>';
+  const seg=(key,items,val)=>'<div class="seg">'+items.map(([v,title])=>btn(title,key+':'+v,'','aria-pressed="'+(v===val)+'"')).join('')+'</div>';
+  const input=(key,title,max=1e9,step='any',min=0)=>'<label>'+esc(title)+'<input type="number" required data-key="'+key+'" min="'+min+'" step="'+step+'" max="'+max+'" value="'+get(key)+'"></label>';
+  const txt=(key,title,placeholder='')=>'<label class="full">'+esc(title)+'<input maxlength="50" data-key="'+key+'" value="'+esc(get(key))+'" placeholder="'+esc(placeholder)+'"></label>';
+  const check=(key,title)=>'<label class="check"><input type="checkbox" data-key="'+key+'" '+(get(key)?'checked':'')+'>'+esc(title)+'</label>';
+  const select=(key,title,items,index=false)=>'<label>'+title+'<select data-key="'+key+'">'+items.map((v,i)=>'<option value="'+esc(index?i:v)+'" '+(get(key)===(index?i:v)?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label>';
+  const panel=(title,body)=>'<section class="panel"><h2>'+esc(title)+'</h2>'+body+'</section>';
+  const metric=(title,val,note)=>'<div><span>'+title+'</span><strong>'+val+'</strong><small>'+note+'</small></div>';
+  const hero=(...items)=>'<div class="hero">'+items.join('')+'</div>';
+  const eq=(name,v)=>'<div class="eq"><b>'+name+'</b><span>'+v+'</span></div>';
+  const table=(headers,rows)=>'<table><thead><tr>'+headers.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr class="'+(r[4]||'')+'">'+r.slice(0,4).map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+  let page='tasks',opened=new Set(),dirty=false,printDetail=false;
+  const pages=()=>[...(!guest?[['profile','企业现状']]:[]),['tasks','岗位测算'],...(cost&&!guest?[['cost','投入与回报']]:[]),['report',cost?'决策报告':'工时报告']];
+  function filters(){
+    return '<div class="spread filters">'+(guest?'<b>'+baseline()+' 与九数云</b>':'<div class="flex tight"><small>对比基准</small>'+seg('base',[['b','维持现状'],['d','同等自研']],s.base)+'</div>')+
+    '<div class="flex tight"><small>提效预期</small>'+seg('scenario',[[0,'保守'],[1,'基准'],[2,'乐观']],s.scenario)+'</div></div>';
+  }
+  function roles(){
+    return '<div class="chips">'+s.roles.map((n,i)=>btn((s.active[i]?'✓ ':'＋ ')+n,'role:'+i,'','aria-pressed="'+s.active[i]+'"')).join('')+btn('添加岗位','newrole','link')+'</div>';
+  }
+  function profile(){
+    return panel('企业现状','<small>仅用于本机测算。填写业务口径，避免输入真实客户名称等敏感信息。</small><div class="fields three">'+
+      select('industry','行业',['国内电商','跨境电商','连锁零售','制造','贸易','服务业','其他'])+txt('platform','渠道或平台','例如，天猫、抖音')+txt('system','当前系统','例如，聚水潭、Excel')+
+      select('method','当前报表方式',['手工合表','ERP 内置报表','自研系统','外包开发','混合方式'])+input('income','年营收（万元，可留 0）',1e9)+select('base','对比方案',['b','d']).replace('>b</option>','>维持现状</option>').replace('>d</option>','>同等自研</option>')+'</div>')+
+      panel('参与岗位','<small>只勾选有实际工作量的岗位，按岗位带出任务模板。修改岗位名称不会改变原有工时。</small>'+roles()+
+      '<div class="fields three">'+s.roles.map((n,i)=>s.active[i]?txt('roles.'+i,'岗位 '+(i+1)):'').join('')+'</div>'+
+      btn('核对岗位工时 →','page:tasks','primary'))+
+      panel('日历与提效假设','<div class="fields three">'+input('days','年工作日',366,1,1)+input('weeks','每年工作周数',53,1,1)+input('hpd','每人天折算小时',24,'any',0.1)+'</div><div class="fields">'+input('low','保守 · 节省量兑现比例（%）',100)+input('high','乐观 · 节省量兑现比例（%）',200,'any',100)+'</div><small>基准为填写的前后耗时差额。仅调整可减少的日常工时，最多减至零。初建投入与新增工作不随情景打折。</small>')+
+      panel('管理时效 · 不折算金额','<small>勾选管理层后，已填写的时效目标会进入报告。等待时间与实际人力工时分别展示。</small>'+
+      s.service.map(([n],i)=>'<div class="fields">'+txt('service.'+i+'.1',n+' · 当前','如 T+3')+txt('service.'+i+'.2',n+' · 目标','如 T+1')+'</div>').join(''));
+  }
+  function detail(i){
+    const t=s.rows[i],k='rows.'+i+'.',once=t.freq==='一次性';
+    const freqLabels={'按次':'年发生次数','每年':'年发生次数','每天':'每天次数','每周':'每周次数','每月':'每月次数'};
+    return '<div class="details" id="detail'+i+'" '+(opened.has(i)?'':'hidden')+'>'+
+    (!guest?'<div class="fields four">'+txt(k+'title','任务名称')+select(k+'role','岗位',s.roles,true)+select(k+'freq','工作频率',['一次性','每天','每周','每月','每年','按次'])+select(k+'unit','每人每次单位',['分钟','小时','天'])+'</div>':'')+
+    '<div class="fields four">'+input(k+'n','参与人数',100000,1,1)+(once?'':input(k+'times',freqLabels[t.freq],100000,1,1))+
+    input(k+s.base,baseWord()+'（'+t.unit+'/人次）',1000000)+input(k+'a','九数云（'+t.unit+'/人次）',1000000)+'</div>'+
+    '<div class="formula" data-formula="'+i+'"></div>'+
+    (!guest?'<div class="spread" style="margin-top:8px">'+check(k+'on','计入汇总')+btn('删除任务','delete:'+i,'link')+'</div>':'')+'</div>';
+  }
+  function tasks(){
+    let ids=s.rows.map((_,i)=>i).filter(i=>s.active[s.rows[i].role]).sort((a,b)=>s.rows[a].role-s.rows[b].role);
+    const lines=ids.map(i=>{let t=s.rows[i],k='rows.'+i;return '<section class="task" id="t'+i+'"><div class="taskrow"><div class="ident">'+
+      (guest?'':'<input type="checkbox" aria-label="计入'+esc(t.title)+'" data-key="'+k+'.on" '+(t.on?'checked':'')+'>')+
+      '<div><strong data-title="'+i+'"></strong><small data-sub="'+i+'"></small></div></div>'+
+      '<div class="pair" aria-hidden="true"><i class="before"></i><i class="after"></i></div><div class="val right"></div><b class="delta right"></b>'+
+      btn(opened.has(i)?'收起':'明细','detail:'+i,'link','aria-expanded="'+opened.has(i)+'" aria-controls="detail'+i+'"')+'</div>'+detail(i)+'</section>'}).join('');
+    return '<div id="kpi" aria-live="polite"></div><section class="panel"><div class="spread"><h2>各项工作投入 <small style="display:inline">／ 人时</small></h2><div class="legend"><span><i class="before"></i>'+baseline()+'</span><span><i class="after"></i>九数云</span></div></div>'+
+      (guest?'':roles())+
+      '<div class="taskrow head"><span>岗位与任务</span><span>工时对比</span><span class="right">基准 → 采用后</span><span class="right">净变化</span><span></span></div>'+
+      (lines||'<p class="hint">请选择参与岗位，再添加任务。</p>')+
+      (!guest?'<div class="spread line"><div class="flex"><select style="width:auto;margin:0" id="which" aria-label="新任务岗位">'+s.roles.map((n,i)=>s.active[i]?'<option value="'+i+'">'+esc(n)+'</option>':'').join('')+'</select>'+btn('＋ 新增工作任务','add')+'</div>'+btn('添加岗位','newrole','link')+'</div>':'')+
+      '<small id="scope"></small></section>'+
+      '<div class="tip">'+(s.base==='d'?'同等功能下，自研也能完成的工作只计入两种方案的差额。':'按同一业务量比较，初次建设只计一次，历史投入不重复计入。')+' '+(guest?'':'按团队总耗时填写时，人数设为 1。各任务请勿重复。')+'</div>';
+  }
+  function timeFormula(t){
+    const {r,b,a,nominal,times,freq}=t;
+    let timesText={'每天':freq+' 天 × '+times+' 次/天','每周':freq+' 周 × '+times+' 次/周','每月':'12 个月 × '+times+' 次/月','按次':times+' 次','每年':times+' 次','一次性':'1 次'}[r.freq];
+    let formula=(v,h)=>fmt(r.n)+' 人 × '+timesText+' × '+fmt(v)+' '+r.unit+(r.unit==='分钟'?' ÷ 60':r.unit==='天'?' × '+fmt(s.hpd)+' 小时/天':'')+' = '+fmt(h)+' 人时';
+    return eq(baseWord(),formula(r[s.base],b))+eq('九数云',formula(r.a,nominal))+
+      (Math.abs(nominal-a)>.00001?eq(scene()+'情景','节省量按 '+coef()+'% 计算，调整后为 '+fmt(a)+' 人时'):'')+
+      eq('工时变化',fmt(b)+' − '+fmt(a)+' = '+fmt(b-a)+' 人时'+(t.on?'':'（未计入）'));
+  }
+  function totals(x){
+    return hero(metric(x.total>=0?'预计净释放':'预计净增加',fmt(Math.abs(x.total))+' 人时','建设期 + 完整运行 12 个月'),
+      metric('日常工作 · 月均',sign(x.ongoing/12)+' 人时','按全年重复工作折算'),
+      metric('一次性建设',sign(x.initial)+' 人时','含开发、实施与对接'));
+  }
+  function costPage(){
+    return '<div id="kpi" aria-live="polite"></div>'+
+      panel('人力成本 · 元 / 人时','<small>按各岗位实际综合成本填写。固定薪资对应的是可用工时价值。</small><div class="fields four">'+
+        s.roles.map((n,i)=>s.active[i]?input('rate.'+i,n,1e6):'').join('')+'</div>')+
+      panel('费用假设 · 元','<small>同口径含税或未税。只计两种方案的差异费用，已发生的沉没成本不重复计入。</small><div class="fields four">'+
+        input('fees.license','软件年费')+input('fees.connect','接口年费')+input('fees.other','其他年费')+input('fees.setup','实施、培训等一次费用')+'</div><div class="fields">'+
+        input('fees.'+s.base+'Once',baseWord()+'新增一次性外部支出')+input('fees.'+s.base+'Year',baseWord()+'可替代年支出（如服务器）')+'</div>')+
+      '<div id="fin"></div>'+
+      '<details class="panel"><summary>经营改善空间 · 独立测算，不并入 ROI</summary><small>仅计可验证、可归因且互不重复的实际损失。库存按损失额填写，不按库存货值填写。</small><div class="fields">'+input('income','年营收（万元，可留 0）',1e9)+'</div>'+
+      s.opportunities.map((o,i)=>'<div class="line"><strong>'+esc(o.name)+'</strong><div class="fields">'+input('opportunities.'+i+'.amount','年度金额基数（元）',1e12)+input('opportunities.'+i+'.percent','可改善比例（%）',100)+'</div><small id="op'+i+'"></small></div>').join('')+'<div id="profit"></div></details>';
+  }
+  function benefitHero(x){
+    return hero(metric('首年净价值',yuan(x.net),'含人力折算与外部费用'),
+      s.base==='b'?metric('首年经济 ROI',x.roi==null?'无投入':fmt(x.roi,1)+'%','方案投入 '+yuan(x.investment)):
+      metric('后续每年净价值',yuan(x.annual),'同等功能、工作量不变'),
+      metric('三年累计净价值',yuan(x.net3),'含一次建设，未折现'));
+  }
+  function costTable(x){
+    const line=(n,u,v,total='')=>[n,fmt(u),fmt(v),fmt(u-v),total];
+    return table(['全成本（元）',baseWord(),'九数云','基准减方案'],[
+      line('一次建设人工',x.b0,x.a0),line('一次外部费用',x.oldFixed,x.fixed),
+      line('每年日常人工',x.br,x.ar),line('每年外部支出',x.oldYear,x.year),
+      line('首年合计',x.old1,x.new1,'total'),line('三年合计',x.old3,x.new3,'total')
+    ])+'<small>首年外部支出差额（基准减方案） '+yuan(x.cash)+'。其余差额为人力折算，不等于现金节省。</small>';
+  }
+  function payback(x){
+    if(x.cap<=0&&x.annual>=0)return x.cap===0&&x.annual===0?'两者持平':'无额外前期投入';
+    if(x.cap<0&&x.annual<0)return '初期占优，约 '+fmt(x.cap/x.annual*12,1)+' 个月后优势消失';
+    if(x.annual<=0)return '当前假设下无法回收';
+    return '约 '+fmt(12*x.cap/x.annual,1)+' 个月';
+  }
+  function boundary(x){
+    let target=x.needed<=0?'无额外提效要求':x.br>0?fmt(x.needed/x.br*100,1)+'% 的原日常人工成本':'无日常人工可抵扣';
+    const margin=s.income>0&&x.needed>0?'<p>若完全靠经营改善覆盖该差额，按年营收 '+fmt(s.income)+' 万元，净利率需提升约 '+fmt(x.needed/(s.income*10000)*100,5)+' 个百分点。</p>':'';
+    const daily=x.needed>0&&x.br>0&&x.needed<=x.br?'<p>按各岗位原工时等比例缩短，全年日常任务合计每天需节省 <b>'+fmt(x.needed/x.br*x.selected.reduce((a,t)=>a+(t.once?0:t.b),0)*60/s.days,1)+' 分钟</b>（团队合计，按 '+s.days+' 个工作日折算）。</p>':'';
+    return '<p>首年需释放的人工价值 <b>'+yuan(Math.max(0,x.needed))+'</b>，'+target+'。'+(x.needed>x.br?'仅靠日常人工提效无法覆盖。':'')+'</p>'+
+      daily+'<p>增量投入静态回收期 <b>'+payback(x)+'</b></p>'+margin;
+  }
+  function math(x){
+    return eq('日常提效',fmt(x.br)+' − '+fmt(x.ar)+' = '+yuan(x.gross)+' / 年')+
+      eq('前期增投',fmt(x.post)+' − '+fmt(x.pre)+' = '+yuan(x.cap))+
+      eq('年净贡献',fmt(x.baseYear)+' − '+fmt(x.newYear)+' = '+yuan(x.annual))+
+      eq('首年净价值',fmt(x.annual)+' − ('+fmt(x.cap)+') = '+yuan(x.net))+
+      eq('三年净价值',fmt(x.annual)+' × 3 − ('+fmt(x.cap)+') = '+yuan(x.net3))+
+      (s.base==='b'?eq('经济 ROI',x.investment?fmt(x.net)+' ÷ '+fmt(x.investment)+' × 100% = '+fmt(x.roi,1)+'%':'方案投入为 0，不计算比例'):'')+
+      eq('盈亏平衡','前期增投 + 方案年费 − 可替代年支出，最低按 0 计')+
+      '<small>方案投入含方案初建人工、一次费用和年费。回收期按前期增投 ÷ 月均净贡献估算，年费按月摊销，未计建设等待期与折现。计算使用原始精度。</small>';
+  }
+  function scenarioTable(){
+    return table(['提效情景','首年净价值（元）','后续每年（元）','三年净值（元）'],[0,1,2].map((j)=>{
+      const x=estimate(s,j);
+      return [['保守','基准','乐观'][j]+' · '+[s.low,100,s.high][j]+'%',fmt(x.net),fmt(x.annual),fmt(x.net3),s.scenario===j?'total':''];
+    }))+'<small>比例只作用于可节省的日常工时，初建与新增投入保持不变。</small>';
+  }
+  function opportunities(){
+    return s.opportunities.filter(o=>o.amount&&o.percent).map(o=>eq(esc(o.name),fmt(o.amount)+' × '+fmt(o.percent)+'% = '+yuan(o.amount*o.percent/100))).join('');
+  }
+  function groupRows(x){
+    return s.roles.map((name,i)=>{
+      const items=x.selected.filter(t=>t.r.role===i);
+      if(!items.length)return null;
+      const sum=k=>items.reduce((v,t)=>v+t[k],0);
+      return [esc(name),fmt(sum('b')),fmt(sum('a')),fmt(sum('delta'))];
+    }).filter(Boolean);
+  }
+  function report(x){
+    const m=guest||s.active[3];
+    const service=m?s.service.filter(([n,a,b])=>a||b).map(([n,a,b])=>eq(esc(n),esc(a||'待确认')+' → '+esc(b||'待确认'))).join(''):'';
+    const rowData=groupRows(x);
+    return '<div class="spread"><div><div class="kicker">九数云　 /　业务评估</div><h1>'+(cost?'经营分析投入决策报告':'报表效率测算报告')+'</h1></div><span class="tag">'+state()+'</span></div>'+
+      '<p class="hint">'+baseline()+' 对比九数云　·　'+scene()+'情景 '+coef()+'%　·　一次建设 + 完整运行 12 个月</p>'+
+      (!guest||s.profile?'<small>'+(s.profile||[s.industry,s.platform,s.system,s.method]).filter(Boolean).map(esc).join('　/　')+'</small>':'')+
+      (cost?benefitHero(x):totals(x))+
+      panel('岗位工时变化 · 人时',table(['岗位',baseWord(),'九数云','净释放'],rowData)+
+       '<small>共 '+x.selected.length+' 项工作。每月日常工作'+sign(x.ongoing/12)+' 人时，一次性投入'+sign(x.initial)+' 人时，合计'+sign(x.total)+' 人时。</small>'+service)+
+      (cost?panel('两种方案的总成本',costTable(x)+boundary(x))+panel('不同提效预期下的净价值',scenarioTable()):'')+
+      (s.opportunities&&opportunities()?panel('经营改善假设 · 未计入主测算',opportunities()):'')+
+      '<div class="tip">建议先选一张高频报表，用同一批脱敏数据核对结果，记录上线前后实际耗时，再确认接口范围、实施工作量和最终报价。</div>'+
+      '<div class="noprint spread"><div class="flex"><label class="check"><input type="checkbox" id="append" '+(printDetail?'checked':'')+'>附逐项计算过程</label></div>'+btn('打印 / 保存 PDF','print','primary')+'</div>'+
+      '<section class="appendix" '+(printDetail?'':'hidden')+'><h2>附录　/　计算过程</h2>'+x.selected.map(t=>'<div class="line"><b>'+esc(s.roles[t.r.role])+' · '+esc(t.r.title)+'</b>'+timeFormula(t)+(cost?eq('折算价值',fmt(t.delta)+' 人时 × '+fmt(t.rate)+' 元 = '+yuan(t.delta*t.rate)):'')+'</div>').join('')+
+      (cost?'<h2>投入明细</h2>'+eq('方案年费','软件 '+fmt(s.fees.license)+' + 接口 '+fmt(s.fees.connect)+' + 其他 '+fmt(s.fees.other)+' = '+yuan(x.year))+math(x):'')+'</section>';
+  }
+  function render(){
+    $('#root').innerHTML='<header><div><div class="kicker">九数云　/　经营分析</div><h1>多岗位投入与效率测算</h1></div><div class="flex">'+
+      (guest?btn('打印 / PDF','print'):((options.save?btn('保存测算','save'):'')+btn('客户演示 ↗','share','primary')))+'</div></header>'+
+      '<div class="spread noprint"><div class="flex"><span class="tag" id="state">'+state()+'</span>'+(guest?'':check('verified','已与客户核对测算假设'))+'</div>'+
+      (guest?'':'<div class="flex"><small id="saveState" role="status"></small>'+btn('恢复示例','reset','link')+'</div>')+'</div>'+
+      '<nav>'+pages().map(([p,label])=>btn(label,'page:'+p,'','aria-pressed="'+(page===p)+'"')).join('')+'</nav><div id="err" role="alert"></div>'+
+      '<div id="work">'+(page==='profile'?profile():filters()+(page==='tasks'?tasks():page==='cost'?costPage():''))+'</div>'+
+      '<div id="report" '+(page==='report'?'':'hidden')+'></div>'+
+      '<div class="foot">时间单位为人时。实际结果受接口、数据质量及业务流程影响，示例参数不构成报价或提效承诺。'+(guest?' 演示窗口中的调整仅在本次窗口内生效。':'')+'</div>'+
+      (guest?'':'<dialog id="share"><div class="spread"><h2>选择客户可见内容</h2>'+btn('取消','close','link')+'</div><p>仅分享新窗口。未勾选的任务、其他客户资料和个人业绩不会带入。</p><div class="tip" id="scopePreview"></div><label class="check"><input type="checkbox" id="shareCost"> 同时展示费用、岗位人工成本与回报</label><label class="check"><input type="checkbox" id="shareOps" disabled> 包含营收及经营改善测算</label><p class="hint">默认只展示工时。请核对任务名称、时效目标及假设，避免含有敏感信息。演示中的调整不会覆盖原测算。</p><hr><div class="spread">'+btn('下载离线演示','download')+btn('打开客户窗口 ↗','launch','primary')+'</div><small id="shareHint" role="status"></small></dialog>');
+    update();
+  }
+  function memo(){
+    const x=estimate(s);
+    return [state()+' · '+baseline()+'对比九数云 · '+scene()+'情景',
+      '一次性建设'+sign(x.initial)+' 人时，日常工作每年'+sign(x.ongoing)+' 人时。',
+      '首年全成本 '+yuan(x.old1)+' → '+yuan(x.new1)+'，首年净价值 '+yuan(x.net)+'，三年净价值 '+yuan(x.net3)+'。',
+      '增量投入静态回收期　'+payback(x)+'。工时折算不等于现金节省。'].join('\n');
+  }
+  function status(){
+    $('#state').textContent=state();
+    if($('#saveState'))$('#saveState').textContent=options.save?(dirty?'有未保存的修改':options.saved?'已保存到本机':'示例参数，尚未保存'):'本页不保存记录';
+  }
+  function update(){
+    status();
+    const bad=$('input:invalid');
+    document.body.classList.toggle('invalid',!!bad);
+    $('#err').textContent=bad?'请先补齐高亮参数，并检查人数、次数及时间范围。':'';
+    if(bad){
+      for(const q of ['#kpi','#report','#fin','#profit','[data-formula]','.val','.delta','[id^=op]'])all(q).forEach(n=>n.textContent='');
+      all('.pair i').forEach(n=>n.style.width='0%');
+      return;
+    }
+    const x=estimate(s);
+    if(!x.selected.length){
+      $('#err').textContent='尚未计入任务。请在岗位测算中选择至少一项工作。';
+      document.body.classList.add('invalid');
+    }
+    if(page==='tasks'){
+      $('#kpi').innerHTML=totals(x);
+      const peak=x.selected.reduce((a,t)=>Math.max(a,t.a,t.b),1);
+      for(const t of x.rows){
+        let row=$('#t'+t.i);if(!row)continue;
+        let a=t.r;
+        row.classList.toggle('off',!t.on);
+        row.querySelector('strong').textContent=(s.roles[a.role]||'未命名岗位')+' · '+(a.title||'未命名工作');
+        row.querySelector('small').textContent=a.n+' 人　/　'+(t.once?'一次性':a.freq==='按次'?'全年 '+a.times+' 次':a.freq+' '+a.times+' 次');
+        row.querySelector('.before').style.width=(t.on?t.b/peak*100:0)+'%';
+        row.querySelector('.after').style.width=(t.on?t.a/peak*100:0)+'%';
+        row.querySelector('.val').textContent=t.on?fmt(t.b)+' → '+fmt(t.a):'—';
+        const d=row.querySelector('.delta');d.textContent=t.on?sign(t.delta):'未计入';d.classList.toggle('loss',t.delta<0&&t.on);
+        row.querySelector('.formula').innerHTML=timeFormula(t);
+      }
+      $('#scope').textContent='计入 '+x.selected.length+' 项工作　·　每年 '+s.days+' 个工作日 / '+s.weeks+' 周　·　每人天 '+s.hpd+' 小时　·　正向日常提效按 '+coef()+'% 计算';
+    }
+    if(page==='cost'){
+      $('#kpi').innerHTML=benefitHero(x);
+      $('#fin').innerHTML=panel('全成本对比',costTable(x)+boundary(x)+'<details><summary>计算口径与过程</summary>'+math(x)+'</details>')+panel('敏感性分析',scenarioTable());
+      s.opportunities.forEach((o,i)=>$('#op'+i).textContent=fmt(o.amount)+' × '+fmt(o.percent)+'% = '+yuan(o.amount*o.percent/100));
+      $('#profit').innerHTML='<small>以上各项未汇总至主报告净价值。先核对损失口径和改善归因。</small>';
+    }
+    $('#report').innerHTML=report(x);
+  }
+  function valid(){
+    let el=$('input:invalid');
+    if(el){const d=el.closest('details');if(d)d.open=true;el.reportValidity();return false}
+    return true;
+  }
+  function change(){
+    dirty=true;s.verified=false;
+    const c=$('[data-key="verified"]');if(c)c.checked=false;
+  }
+  function publish(download=false,printing=false){
+    const showCost=printing?cost:$('#shareCost').checked;
+    const showOps=printing?true:showCost&&$('#shareOps').checked;
+    const payload=project(s,showCost,showOps);
+    if(printing)payload.profile=[s.industry,s.platform,s.system,s.method].filter(Boolean);
+    const code='const estimate='+estimate.toString()+';('+mount.toString()+')('+JSON.stringify(payload).replace(/</g,'\\u003c')+','+JSON.stringify({guest:true,printing,printDetail})+')';
+    const html='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'"><title>九数云 · '+(showCost?'投入决策报告':'报表效率测算')+'</title><style>'+document.querySelector('style').textContent+'</style></head><body><main id="root"></main><script>'+code+'<\/script></body></html>';
+    const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
+    if(download){
+      const a=document.createElement('a');a.href=url;a.download=showCost?'九数云-多岗位投入决策.html':'九数云-岗位效率测算.html';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);return;
+    }
+    const w=window.open('about:blank','_blank','popup,width=1160,height=850');
+    if(!w){URL.revokeObjectURL(url);(printing?$('#err'):$('#shareHint')).textContent='弹窗被拦截，请允许新窗口后重试。';return}
+    w.opener=null;w.location.replace(url);
+    setTimeout(()=>URL.revokeObjectURL(url),120000);
+    if(!printing)$('#share').close();
+  }
+  function focusTask(i){
+    const el=$('#t'+i);if(el){el.scrollIntoView({block:'nearest'});el.querySelector('input[type=text],input:not([type])')?.focus({preventScroll:true})}
+  }
+  function newTask(role){
+    let idx=s.rows.push({role,title:'新增任务',freq:'每月',unit:'小时',times:1,n:1,b:0,d:0,a:0,on:true})-1;
+    opened.add(idx);page='tasks';change();render();focusTask(idx);
+  }
+  $('#root').oninput=e=>{
+    const el=e.target,k=el.dataset.key;
+    if(el.id==='shareCost'){$('#shareOps').disabled=!el.checked;if(!el.checked)$('#shareOps').checked=false;return}
+    if(el.id==='append'){printDetail=el.checked;$('.appendix').hidden=!printDetail;return}
+    if(!k)return;
+    if(k!=='verified')change();else dirty=true;
+    if(el.tagName==='SELECT'&&$('input:invalid')){el.value=get(k);valid();return}
+    if(el.validity.valid)set(k,el.type==='checkbox'?el.checked:el.type==='number'||k.endsWith('.role')?+el.value:el.value);
+    if(k.endsWith('.on'))all('[data-key="'+k+'"]').forEach(cb=>cb.checked=el.checked);
+    if(el.tagName==='SELECT'&&/\.(freq|role|unit)$/.test(k)){
+
+      let i=+k.split('.')[1];s.active[s.rows[i].role]=true;render();return;
+    }
+    update();
+  };
+  $('#root').onchange=e=>{
+    const el=e.target,k=el.dataset.key||'';
+    if(k.startsWith('roles.')||k.endsWith('.title')){
+      const val=el.value.trim()|| (k.startsWith('roles.')?'未命名岗位':'未命名任务');
+      el.value=val;set(k,val);
+      if(k.startsWith('roles.')){
+        const name=$('[data-act="role:'+k.split('.')[1]+'"]');if(name)name.textContent='✓ '+val;
+      }
+      update();
+    }
+  };
+  $('#root').onclick=e=>{
+    const b=e.target.closest('button[data-act]');if(!b)return;
+    const [act,v]=b.dataset.act.split(':'),i=+v;
+    if(act==='close'){$('#share').close();return}
+    if(act==='reset'){
+      if(confirm('仅将本次编辑恢复为示例。保存后才会覆盖已保存的测算，是否继续？')){s=sample();page='tasks';opened.clear();change();render()}return;
+    }
+    if(!valid())return;
+    if(act==='page'&&v==='report'&&!estimate(s).selected.length){$('#err').textContent='请至少计入一项工作。';return}
+    if(['share','print','save','launch','download'].includes(act)&&!estimate(s).selected.length){$('#err').textContent='请至少计入一项工作。';return}
+    switch(act){
+      case 'page':page=v;break;
+      case 'role':s.active[i]=!s.active[i];change();break;
+      case 'base':if(s.base===v)return;s.base=v;change();break;
+      case 'scenario':s.scenario=i;dirty=true;break;
+      case 'detail':{
+        if(opened.has(i))opened.delete(i);else opened.add(i);
+        b.textContent=opened.has(i)?'收起':'明细';b.setAttribute('aria-expanded',opened.has(i));$('#detail'+i).hidden=!opened.has(i);return
+      }
+      case 'newrole':{
+        const n=prompt('输入岗位名称，例如商品分析师');if(!n?.trim())return;
+        const name=n.trim().slice(0,40);
+        let role=s.roles.indexOf(name);
+        if(role<0){role=s.roles.push(name)-1;s.rate.push(0)}
+        s.active[role]=true;newTask(role);return;
+      }
+      case 'add':if(!$('#which').value){$('#err').textContent='请先选择岗位。';return}newTask(+$('#which').value);return;
+      case 'delete':if(!confirm('从本次测算中删除该任务？'))return;s.rows.splice(i,1);opened.clear();change();break;
+      case 'save':if(options.save?.(JSON.parse(JSON.stringify(s)),memo())){dirty=false;options.saved=true;status()}return;
+      case 'share':
+        $('#shareCost').checked=$('#shareOps').checked=false;$('#shareOps').disabled=true;$('#shareHint').textContent='';
+        $('#scopePreview').textContent=baseline()+' · '+scene()+'情景 · '+estimate(s).selected.length+' 项任务 · '+state();
+        $('#share').showModal();
+        $('#share').scrollIntoView({block:'center'});return;
+      case 'launch':publish();return;
+      case 'download':publish(true);return;
+      case 'print':if(options.embed)publish(false,true);else window.print();return;
+      default:return;
+    }
+    render();
+    if(act==='page')document.querySelector('nav').scrollIntoView({block:'nearest'});
+  };
+  if(options.printing){page='report';printDetail=options.printDetail}
+  render();
+  if(options.printing)window.addEventListener('load',()=>setTimeout(()=>window.print(),200),{once:true});
+  return {present:()=>$('#root [data-act="share"]')?.click(),dirty:()=>dirty};
+}
+if(window.parent===window||location.hash!=='#embed')mount(sample());
+else {
+  document.body.className='embed';
+  window.startROI=(data,save,resize)=>{
+    const app=mount(data?JSON.parse(JSON.stringify(data)):sample(),{save,saved:!!data,embed:true});
+    const fit=()=>resize(Math.ceil(document.querySelector('main').getBoundingClientRect().height)+6);
+    new ResizeObserver(fit).observe(document.querySelector('main'));fit();
+    return app;
+  };
+}
+</script></body></html>
