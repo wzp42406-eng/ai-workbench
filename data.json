@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-30T21:11:12+08:00",
+ "updated_at": "2026-12-31T01:08:45+08:00",
  "note": "Codex 额度与账户累计 token 来自本机 app-server 只读 API；CLI 时长与当前周期 token 来自会话记录。会话 token 不含 cache_read_tokens，缓存读取另列。Claude、ChatGPT、Kimi 桌面对话无 token 记录",
  "quota": {
   "claude": {
@@ -323,7 +323,7 @@
     "tokens": null
    },
    "chatgpt_desktop": {
-    "minutes": 62.2,
+    "minutes": 0.0,
     "tokens": null
    },
    "kimi_desktop": {
@@ -337,8 +337,8 @@
    },
    "codex_desktop_code": {
     "minutes": 0.0,
-    "tokens": 275388,
-    "cache_read_tokens": 4507186
+    "tokens": 0,
+    "cache_read_tokens": 0
    },
    "web_total": {
     "minutes": 0.0,
@@ -350,15 +350,15 @@
     "cache_read_tokens": 0
    },
    "desktop_total": {
-    "minutes": 62.2,
-    "tokens": 275388,
-    "cache_read_tokens": 4507186
+    "minutes": 0.0,
+    "tokens": 0,
+    "cache_read_tokens": 0
    },
    "total": {
-    "minutes": 62.2,
-    "tokens": 275388
+    "minutes": 0.0,
+    "tokens": 0
    },
-   "from": "2026-12-30"
+   "from": "2026-12-31"
   },
   "week": {
    "claude": {
