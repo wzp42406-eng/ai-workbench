@@ -1,756 +1,8 @@
 {
   "schema_version": 1,
-  "date": "2026-12-30",
-  "generated_at": "2026-12-30T09:22:31+08:00",
+  "date": "2027-01-01",
+  "generated_at": "2027-01-01T16:13:05+08:00",
   "companies": [
-    {
-      "name": "尚睿科技股份有限公司",
-      "credit_code": "9144190056825226X6",
-      "aliases": [
-        "东莞市尚睿电子商务有限公司"
-      ],
-      "brands": [
-        "SainStore",
-        "ORORO"
-      ],
-      "sector": "跨境电商",
-      "city": "广东东莞",
-      "business": "自主消费品牌研发、销售及少量电商代运营，覆盖功能服饰、家居生活、数码与创客硬件。",
-      "scale": "2025年度经审计合并营收约17.07亿元。12月20日查看官网，官网展示服务覆盖32个品牌、2000余件商品，统计截止日未披露。当前采购团队规模待核。",
-      "channels": [
-        "Amazon",
-        "自有品牌官网",
-        "跨境商品销售与代运营"
-      ],
-      "sources": [
-        {
-          "id": "sr-annual",
-          "url": "https://pdf.dfcfw.com/pdf/H2_AN202604091821096187_1.pdf?1775761255000.pdf=#page=80",
-          "title": "2025年年度报告及审计意见",
-          "publisher": "尚睿科技/东方财富披露转载",
-          "kind": "disclosure",
-          "published_at": "2026-04-09",
-          "accessed_at": "2026-12-20"
-        },
-        {
-          "id": "sr-half",
-          "url": "https://pdf.dfcfw.com/pdf/H2_AN202608201828209341_1.pdf?1787248049000.pdf=#page=5",
-          "title": "2026半年报的挂牌场所与实控关系",
-          "publisher": "尚睿科技/东方财富披露转载",
-          "kind": "disclosure",
-          "published_at": "2026-08-20",
-          "accessed_at": "2026-12-20"
-        },
-        {
-          "id": "sr-dec",
-          "url": "https://file.finance.sina.com.cn/211.154.219.97%3A9494/MRGG/SBGG/2026/2026-12/2026-12-04/9ED340F19C-11C6A29D18FE08F71CDCAD9A3B48929F.PDF#page=5",
-          "title": "12月公告的北交所发行上市决议延期",
-          "publisher": "尚睿科技/新浪披露转载",
-          "kind": "disclosure",
-          "published_at": "2026-12-04",
-          "accessed_at": "2026-12-22"
-        },
-        {
-          "id": "sr-reg",
-          "url": "https://www.cnverify.com/company/Sainstore-Technology-Co-Ltd",
-          "title": "企业登记类型公开汇编",
-          "publisher": "CNVerify",
-          "kind": "media",
-          "published_at": null,
-          "accessed_at": "2026-12-20"
-        },
-        {
-          "id": "sr-rule",
-          "url": "https://www.csrc.gov.cn/csrc/c101953/c7547341/7547341/files/%E9%99%84%E4%BB%B61%EF%BC%9A%E3%80%8A%E5%85%B3%E4%BA%8E%E4%BF%AE%E6%94%B9%E9%83%A8%E5%88%86%E8%AF%81%E5%88%B8%E6%9C%9F%E8%B4%A7%E8%A7%84%E7%AB%A0%E7%9A%84%E5%86%B3%E5%AE%9A%E3%80%8B.pdf#page=110",
-          "title": "非上市公众公司监管定义，2025年修正",
-          "publisher": "中国证监会",
-          "kind": "government",
-          "published_at": "2025-02-19",
-          "accessed_at": "2026-12-20"
-        },
-        {
-          "id": "sr-site",
-          "url": "https://www.sainstore.com.cn/",
-          "title": "官网经营品牌、品类及商品规模",
-          "publisher": "尚睿科技",
-          "kind": "official",
-          "published_at": null,
-          "accessed_at": "2026-12-20"
-        }
-      ],
-      "contacts": [],
-      "listing": {
-        "status": "unlisted",
-        "as_of": "2026-12-20",
-        "evidence": "按证券交易所上市口径核对。2026半年报列股票交易场所为全国股转系统创新层（874727），控股股东为东莞班天、实控人为自然人。12月4日披露仍在延长北交所申报决议有效期，登记公开汇编列非上市。本轮也按披露的中英文名称检索适用港美市场，以发行人列明的交易场所、近期申报和实控披露相互印证。后续发行上市或控制权变化需复核。",
-        "source_ids": [
-          "sr-half",
-          "sr-dec",
-          "sr-reg",
-          "sr-rule"
-        ]
-      },
-      "revenue": {
-        "amount_cny": 1707296586.88,
-        "lower_bound_cny": null,
-        "upper_bound_cny": null,
-        "period": "2025",
-        "metric": "revenue",
-        "scope": "group",
-        "confidence": "high",
-        "evidence": "2025年年报主要会计数据列本期营业收入人民币1,707,296,586.88元，审计意见覆盖2025年合并及母公司财务报表。采用合并营业收入进入1亿—20亿元优先层。",
-        "source_ids": [
-          "sr-annual"
-        ]
-      },
-      "fit": {
-        "reason": "自主品牌、多渠道商品与跨境仓配构成渠道和库存分析场景。东莞本地可核验，IPO进度和现有经营分析工具需在跟进前确认。",
-        "pain_hypotheses": [
-          "假设：Amazon和品牌官网的退款、平台费与履约成本可按SKU对齐以比较贡献利润。",
-          "假设：平台仓和自营仓的数据可联合分析备货及周转。",
-          "假设：各品牌多币种收入、退款和履约成本可按结算币种与折算时间展示。12月4日股东会披露审议2027年度外汇衍生品相关事项，日常经营分析口径仍待确认。"
-        ],
-        "validation_question": "品牌官网和Amazon结算能否与仓配成本按SKU合并比较？当前报表覆盖哪些跨币种利润与库存口径？",
-        "opener": "看到尚睿同时运营自有品牌和海外电商渠道，想了解各站点SKU的贡献利润与仓库周转现在怎样一起看。",
-        "signals": [
-          {
-            "dimension": "data_complexity",
-            "evidence": "年报与官网显示多品类、自主品牌及跨境销售，官网展示的服务商品超过2000件。",
-            "source_ids": [
-              "sr-annual",
-              "sr-site"
-            ]
-          },
-          {
-            "dimension": "region_fit",
-            "evidence": "半年报登记办公地为广东东莞。",
-            "source_ids": [
-              "sr-half"
-            ]
-          }
-        ],
-        "cautions": [
-          {
-            "kind": "ipo",
-            "evidence": "12月4日股东会决议确认通过延长北交所发行上市决议期限和续授权。本轮复开该公告，更新公告核验日期，继续跟踪申报进度。",
-            "source_ids": [
-              "sr-dec"
-            ]
-          }
-        ]
-      },
-      "id": "co-1940754fd9d5513f",
-      "first_seen": "2026-12-20",
-      "last_seen": "2026-12-22",
-      "last_verified": "2026-12-22",
-      "qualification": {
-        "status": "eligible",
-        "reasons": [
-          "未上市，最近完整年度营收不超过50亿元"
-        ]
-      },
-      "ranking": {
-        "revenue_tier": "preferred",
-        "revenue_label": "1亿—20亿元 · 优先",
-        "match_level": "low",
-        "match_label": "画像待补充",
-        "match_score": 2,
-        "reasons": [
-          "年报与官网显示多品类、自主品牌及跨境销售，官网展示的服务商品超过2000件。",
-          "半年报登记办公地为广东东莞。"
-        ],
-        "cautions": [
-          "12月4日股东会决议确认通过延长北交所发行上市决议期限和续授权。本轮复开该公告，更新公告核验日期，继续跟踪申报进度。"
-        ],
-        "highlight": false,
-        "highlight_label": ""
-      }
-    },
-    {
-      "name": "浙江挪客运动用品股份有限公司",
-      "aliases": [],
-      "brands": [
-        "Naturehike"
-      ],
-      "sector": "电商",
-      "city": "浙江宁波",
-      "business": "户外装备和旅行产品研发生产销售，兼有线上及境外业务。",
-      "scale": "2025年营业收入11.213249亿元，线上销售收入6.51亿元，占58.07%。",
-      "channels": [
-        "天猫",
-        "京东",
-        "亚马逊"
-      ],
-      "sources": [
-        {
-          "id": "nk-doc",
-          "url": "https://xinsanban.eastmoney.com/Article/NoticeContent?id=AN202608171828053190&pageIndex=1",
-          "title": "公开转让说明书更正稿",
-          "publisher": "挪客股份/东方财富",
-          "kind": "disclosure",
-          "published_at": "2026-08-17",
-          "accessed_at": "2026-12-27"
-        },
-        {
-          "id": "nk-dec",
-          "url": "https://file.finance.sina.com.cn/211.154.219.97%3A9494/MRGG/SBGG/2026/2026-12/2026-12-10/9ED340F19C-134296A3904F879364D37A7F9D301426.PDF#page=1",
-          "title": "第二届监事会第五次会议决议",
-          "publisher": "挪客股份/新浪披露转载",
-          "kind": "disclosure",
-          "published_at": "2026-12-10",
-          "accessed_at": "2026-12-30"
-        }
-      ],
-      "contacts": [],
-      "listing": {
-        "status": "unknown",
-        "as_of": "2026-12-27",
-        "evidence": "公开转让稿披露自然人控制，挂牌消息需进一步核实最新交易所及控股状态。",
-        "source_ids": [
-          "nk-doc"
-        ]
-      },
-      "revenue": {
-        "amount_cny": 1121324900,
-        "lower_bound_cny": null,
-        "upper_bound_cny": null,
-        "period": "2025",
-        "metric": "revenue",
-        "scope": "group",
-        "confidence": "high",
-        "evidence": "2025年营业收入112132.49万元。",
-        "source_ids": [
-          "nk-doc"
-        ]
-      },
-      "fit": {
-        "reason": "多平台与多仓经营，加上拟调整子公司结构，适合核验渠道利润和主体间经营数据汇总需求。",
-        "pain_hypotheses": [
-          "假设：不同平台与仓库的费用分摊可能需要手工汇总。"
-        ],
-        "validation_question": "各平台商品利润是否已合并仓储和履约费用？",
-        "opener": "看到挪客同时经营天猫、京东和亚马逊，想了解各渠道商品利润如何汇总。",
-        "signals": [
-          {
-            "dimension": "data_complexity",
-            "evidence": "2025年线上销售占58.07%，通过天猫、京东和亚马逊销售，库存分布于自营和第三方仓。",
-            "source_ids": [
-              "nk-doc"
-            ]
-          },
-          {
-            "dimension": "region_fit",
-            "evidence": "注册地位于宁波。",
-            "source_ids": [
-              "nk-doc"
-            ]
-          },
-          {
-            "dimension": "operating_change",
-            "evidence": "12月10日监事会审议拟注销孙公司及分公司、收购控股子公司少数股权，部分事项尚需股东会审议。",
-            "source_ids": [
-              "nk-dec"
-            ]
-          }
-        ],
-        "cautions": [
-          {
-            "kind": "source_gap",
-            "evidence": "35家子孙公司，采购组织及现有分析系统覆盖待核。",
-            "source_ids": [
-              "nk-doc"
-            ]
-          }
-        ]
-      },
-      "id": "co-d50850b09779f8ce",
-      "first_seen": "2026-12-27",
-      "last_seen": "2026-12-30",
-      "last_verified": "2026-12-30",
-      "qualification": {
-        "status": "review",
-        "reasons": [
-          "上市状态或主体关系待核验"
-        ]
-      },
-      "ranking": {
-        "revenue_tier": "preferred",
-        "revenue_label": "1亿—20亿元 · 优先",
-        "match_level": "medium",
-        "match_label": "画像较匹配",
-        "match_score": 3,
-        "reasons": [
-          "2025年线上销售占58.07%，通过天猫、京东和亚马逊销售，库存分布于自营和第三方仓。",
-          "注册地位于宁波。",
-          "12月10日监事会审议拟注销孙公司及分公司、收购控股子公司少数股权，部分事项尚需股东会审议。"
-        ],
-        "cautions": [
-          "35家子孙公司，采购组织及现有分析系统覆盖待核。"
-        ],
-        "highlight": false,
-        "highlight_label": ""
-      }
-    },
-    {
-      "name": "浙江毛源昌眼镜股份有限公司",
-      "aliases": [],
-      "brands": [
-        "毛源昌眼镜",
-        "兰科达眼镜"
-      ],
-      "sector": "零售",
-      "city": "浙江杭州",
-      "business": "眼镜零售连锁，含直营、加盟门店及少量线上销售；集团同时经营自有与第三方品牌商品。",
-      "scale": "2026-05媒体援引申请材料：78家自营店、194家加盟店，多数位于浙江与甘肃；为披露时点而非当前门店数，目标公司与毛源昌控股不可混同。",
-      "channels": [
-        "自营门店",
-        "加盟门店",
-        "天猫",
-        "微信小程序"
-      ],
-      "sources": [
-        {
-          "id": "myc-account",
-          "url": "https://www1.hkexnews.hk/app/sehk/2026/108407/a131720/sehk26040203345_c.pdf",
-          "title": "毛源昌申请版本附录一：会计师报告",
-          "publisher": "港交所披露易/申报会计师",
-          "kind": "disclosure",
-          "published_at": "2026-04-02",
-          "accessed_at": "2026-12-08"
-        },
-        {
-          "id": "myc-media",
-          "url": "https://finance.sina.com.cn/jjxw/2026-05-07/doc-inhxaxnx2631277.shtml",
-          "title": "164岁毛源昌拟赴港上市：品牌、股权及经营结构",
-          "publisher": "每日经济新闻/新浪财经",
-          "kind": "media",
-          "published_at": "2026-05-07",
-          "accessed_at": "2026-12-08"
-        },
-        {
-          "id": "myc-withdraw-summary",
-          "url": "https://cj.sina.com.cn/articles/view/1046290384/3e5d1fd000101nnw2",
-          "title": "毛源昌眼镜撤回上市申请（仅检索摘要，未读原文）",
-          "publisher": "东烽财经/新浪财经",
-          "kind": "search_only",
-          "published_at": "2026-12-07",
-          "accessed_at": "2026-12-08"
-        },
-        {
-          "id": "myc-cnpp",
-          "url": "https://www.cnpp.cn/pinpai/4205906.html",
-          "title": "毛源昌品牌与历史工商类型（页面注明可能陈旧）",
-          "publisher": "CNPP品牌资料库",
-          "kind": "media",
-          "published_at": null,
-          "accessed_at": "2026-12-11"
-        },
-        {
-          "id": "myc-ipo-tracker",
-          "url": "https://vc.pedaily.cn/stockmarket/n2-c322-p2",
-          "title": "投资界IPO审核列表（仅搜索摘要）",
-          "publisher": "投资界",
-          "kind": "search_only",
-          "published_at": null,
-          "accessed_at": "2026-12-11"
-        }
-      ],
-      "contacts": [],
-      "listing": {
-        "status": "unknown",
-        "as_of": "2026-12-11",
-        "evidence": "本轮打开CNPP：其他股份有限公司（非上市），但页面核准日期为2024-11-07且明确提示可能陈旧；投资界摘要列2026-11-11港股申请撤回，未能打开原文，港交所当前申请页返回404。历史类型与撤回摘要不足以确认当前境内外上市及控股链，不升级资格。",
-        "source_ids": [
-          "myc-cnpp",
-          "myc-ipo-tracker",
-          "myc-media"
-        ]
-      },
-      "revenue": {
-        "amount_cny": 265358000,
-        "lower_bound_cny": null,
-        "upper_bound_cny": null,
-        "period": "2025",
-        "metric": "revenue",
-        "scope": "group",
-        "confidence": "high",
-        "evidence": "已打开港交所申请版本附录一第I-4页：集团综合损益表列2025收入265,358千元人民币，即265,358,000元（2.65358亿元）。会计师报告覆盖公司及附属公司2025完整年度；属申请草稿历史财务资料，后续更正需复核，不是门店流水。",
-        "source_ids": [
-          "myc-account"
-        ]
-      },
-      "fit": {
-        "reason": "已核收入落在1—20亿元优先区间，多门店、多品牌可验证店效与加盟管理分析；上市进展和当前系统仍需核实。",
-        "pain_hypotheses": [
-          "假设：可统一直营店贡献利润、租金人工与门店客流/客单价分析。",
-          "假设：加盟批发、管理费和自营零售需分开核算，避免门店流水与集团收入混用。"
-        ],
-        "validation_question": "目前直营、加盟和线上业务能否按统一口径看店效、商品毛利及扣除租金人工后的贡献？",
-        "opener": "看到集团同时经营直营与加盟门店，想了解现在各门店经营表现和加盟业务收入如何放在一起分析。",
-        "signals": [
-          {
-            "dimension": "data_complexity",
-            "evidence": "自营、加盟与少量线上渠道并行，且同时经营多个自有/第三方品牌。",
-            "source_ids": [
-              "myc-media"
-            ]
-          }
-        ],
-        "cautions": [
-          {
-            "kind": "ipo",
-            "evidence": "曾启动港股IPO；撤回进度仅检索摘要，最新资本安排和控制关系仍需确认。",
-            "source_ids": [
-              "myc-media"
-            ]
-          }
-        ]
-      },
-      "id": "co-a9909e8f30dd2bb5",
-      "first_seen": "2026-12-08",
-      "last_seen": "2026-12-11",
-      "last_verified": "2026-12-11",
-      "qualification": {
-        "status": "review",
-        "reasons": [
-          "上市状态或主体关系待核验"
-        ]
-      },
-      "ranking": {
-        "revenue_tier": "preferred",
-        "revenue_label": "1亿—20亿元 · 优先",
-        "match_level": "low",
-        "match_label": "画像待补充",
-        "match_score": 1,
-        "reasons": [
-          "自营、加盟与少量线上渠道并行，且同时经营多个自有/第三方品牌。"
-        ],
-        "cautions": [
-          "曾启动港股IPO；撤回进度仅检索摘要，最新资本安排和控制关系仍需确认。"
-        ],
-        "highlight": false,
-        "highlight_label": ""
-      }
-    },
-    {
-      "name": "福建东西乐活科技股份有限公司",
-      "aliases": [],
-      "brands": [
-        "Lifewit",
-        "TONOR",
-        "WolfWise"
-      ],
-      "sector": "跨境电商",
-      "city": "福建福州",
-      "business": "自有家居等品牌产品研发设计和跨境线上销售。",
-      "scale": "2025年营业收入13.5357亿元，2026年上半年未经审计收入8.6378亿元。",
-      "channels": [
-        "Amazon",
-        "TikTok Shop",
-        "Temu"
-      ],
-      "sources": [
-        {
-          "id": "lh-dis",
-          "url": "https://pdf.dfcfw.com/pdf/H2_AN202608111827864475_1.pdf?1786475823000.pdf=#page=144",
-          "title": "挂牌问询回复及财务经营披露",
-          "publisher": "乐活科技/东方财富",
-          "kind": "disclosure",
-          "published_at": "2026-08-11",
-          "accessed_at": "2026-12-25"
-        },
-        {
-          "id": "lh-news",
-          "url": "https://www.cifnews.com/article/189680",
-          "title": "乐活科技品牌及挂牌报道",
-          "publisher": "雨果跨境",
-          "kind": "media",
-          "published_at": null,
-          "accessed_at": "2026-12-25"
-        },
-        {
-          "id": "lh-gov",
-          "url": "https://swt.fujian.gov.cn/xxgk/tzgg/202611/t20261113_7248934.htm",
-          "title": "福建省重点培育跨境电商品牌拟认定名单",
-          "publisher": "福建省商务厅",
-          "kind": "government",
-          "published_at": "2026-11-13",
-          "accessed_at": "2026-12-26"
-        }
-      ],
-      "contacts": [],
-      "listing": {
-        "status": "unknown",
-        "as_of": "2026-12-25",
-        "evidence": "披露显示自然人实际控制，2026年10月新三板挂牌报道。最新境内外上市及控股状态仍需核验。",
-        "source_ids": [
-          "lh-dis",
-          "lh-news"
-        ]
-      },
-      "revenue": {
-        "amount_cny": 1353570000,
-        "lower_bound_cny": null,
-        "upper_bound_cny": null,
-        "period": "2025",
-        "metric": "revenue",
-        "scope": "group",
-        "confidence": "high",
-        "evidence": "挂牌问询披露2025年度营业收入135357万元。",
-        "source_ids": [
-          "lh-dis"
-        ]
-      },
-      "fit": {
-        "reason": "多平台、多品牌跨境经营适合验证渠道利润和库存分析，已有自研数据平台需确认补充需求。",
-        "pain_hypotheses": [
-          "假设：跨平台退款、运费和汇率可能影响SKU贡献利润。"
-        ],
-        "validation_question": "各平台费用和海外库存是否已按SKU统一分析？",
-        "opener": "看到乐活经营多个海外平台，想了解目前如何比较各站点商品利润。",
-        "signals": [
-          {
-            "dimension": "data_complexity",
-            "evidence": "披露通过Amazon、TikTok Shop、Temu销售，覆盖北美和欧洲。",
-            "source_ids": [
-              "lh-dis"
-            ]
-          },
-          {
-            "dimension": "region_fit",
-            "evidence": "主体位于福州。",
-            "source_ids": [
-              "lh-gov"
-            ]
-          }
-        ],
-        "cautions": [
-          {
-            "kind": "system_fit",
-            "evidence": "披露已有自研乐活大数据平台，需确认现有覆盖。",
-            "source_ids": [
-              "lh-dis"
-            ]
-          },
-          {
-            "kind": "source_gap",
-            "evidence": "报道指出报告期内Amazon收入占比超过95%，渠道集中度高。",
-            "source_ids": [
-              "lh-news"
-            ]
-          }
-        ]
-      },
-      "id": "co-7fdfbddf53d4eef0",
-      "first_seen": "2026-12-25",
-      "last_seen": "2026-12-26",
-      "last_verified": "2026-12-26",
-      "qualification": {
-        "status": "review",
-        "reasons": [
-          "上市状态或主体关系待核验"
-        ]
-      },
-      "ranking": {
-        "revenue_tier": "preferred",
-        "revenue_label": "1亿—20亿元 · 优先",
-        "match_level": "low",
-        "match_label": "画像待补充",
-        "match_score": 0,
-        "reasons": [
-          "披露通过Amazon、TikTok Shop、Temu销售，覆盖北美和欧洲。",
-          "主体位于福州。"
-        ],
-        "cautions": [
-          "披露已有自研乐活大数据平台，需确认现有覆盖。",
-          "报道指出报告期内Amazon收入占比超过95%，渠道集中度高。"
-        ],
-        "highlight": false,
-        "highlight_label": ""
-      }
-    },
-    {
-      "name": "上海凯诘电子商务股份有限公司",
-      "aliases": [],
-      "brands": [
-        "凯诘电商"
-      ],
-      "sector": "电商",
-      "city": "上海",
-      "business": "为品牌提供电商零售、供应链履单、渠道管理和数字零售运营服务。2025年主要收入来自货品销售，其次是运营等服务。",
-      "scale": "2025年末856名员工，其中运营642名、信息技术39名。2026年5月申请稿披露数字零售渠道覆盖十多个平台，累计服务逾200个品牌。",
-      "channels": [
-        "天猫",
-        "京东",
-        "抖音",
-        "拼多多",
-        "美团",
-        "淘宝闪购"
-      ],
-      "sources": [
-        {
-          "id": "kj-fin",
-          "url": "https://www1.hkexnews.hk/app/sehk/2026/108584/a133409/sehk26052802298.pdf#page=3",
-          "title": "港交所申请版本附录一会计师报告，2025年合并损益表",
-          "publisher": "凯诘电商／港交所",
-          "kind": "disclosure",
-          "published_at": "2026-05-28",
-          "accessed_at": "2026-12-22"
-        },
-        {
-          "id": "kj-business",
-          "url": "https://www1.hkexnews.hk/app/sehk/2026/108584/a133410/sehk26052802255_c.pdf",
-          "title": "港交所申请版本业务章节，渠道、经营分析和员工分布",
-          "publisher": "凯诘电商／港交所",
-          "kind": "disclosure",
-          "published_at": "2026-05-28",
-          "accessed_at": "2026-12-22"
-        },
-        {
-          "id": "kj-holders",
-          "url": "https://www1.hkexnews.hk/app/sehk/2026/108584/a133410/sehk26052802257_c.pdf#page=4",
-          "title": "港交所申请版本控股股东关系",
-          "publisher": "凯诘电商／港交所",
-          "kind": "disclosure",
-          "published_at": "2026-05-28",
-          "accessed_at": "2026-12-22"
-        },
-        {
-          "id": "kj-ipo",
-          "url": "https://www1.hkexnews.hk/app/sehk/2026/108584/documents/sehk26052802381.pdf#page=3",
-          "title": "2026年5月港交所申请相关公告",
-          "publisher": "凯诘电商／港交所",
-          "kind": "disclosure",
-          "published_at": "2026-05-28",
-          "accessed_at": "2026-12-22"
-        },
-        {
-          "id": "kj-ipo-status",
-          "url": "https://mcontent.etnet.com.hk/content/etnetApp/upcomingipo.php",
-          "title": "经济通新股申请资料中的凯诘电商记录",
-          "publisher": "经济通",
-          "kind": "media",
-          "published_at": null,
-          "accessed_at": "2026-12-22"
-        },
-        {
-          "id": "kj-digital",
-          "url": "https://www.kaijie.com/strategy-digital-centre",
-          "title": "凯诘电商策略与数字中心及官网联系入口",
-          "publisher": "凯诘电商",
-          "kind": "official",
-          "published_at": null,
-          "accessed_at": "2026-12-22"
-        }
-      ],
-      "contacts": [
-        {
-          "label": "官网联系表单，软件合作职能待核",
-          "url": "https://www.kaijie.com/strategy-digital-centre"
-        }
-      ],
-      "listing": {
-        "status": "unknown",
-        "as_of": "2026-12-22",
-        "evidence": "2026年5月港交所申请稿披露自然人及其持股实体为控股股东，申请公告当时未获批准。经济通对应旧申请仍显示处理中，但记录日期为5月28日，无法确认该申请12月状态、现时控制和适用市场上市情况。",
-        "source_ids": [
-          "kj-holders",
-          "kj-ipo",
-          "kj-ipo-status"
-        ]
-      },
-      "revenue": {
-        "amount_cny": 1757210000,
-        "lower_bound_cny": null,
-        "upper_bound_cny": null,
-        "period": "2025",
-        "metric": "revenue",
-        "scope": "group",
-        "confidence": "high",
-        "evidence": "港交所2026年5月申请稿所附会计师报告列2025年12月31日止年度合并收入1,757,210千元人民币。财务数字来自该版本披露，申请稿待更新。",
-        "source_ids": [
-          "kj-fin"
-        ]
-      },
-      "fit": {
-        "reason": "有品牌、平台、仓储及经营分析的数据场景。企业已自研BI并对外提供数据服务，需先确认是否存在未覆盖的分析场景或合作需求。",
-        "pain_hypotheses": [
-          "假设：部分团队可能需要把自营与代运营的货品、退货及履约费用汇在同一分析口径中。"
-        ],
-        "validation_question": "品牌和平台的退款、费用与SKU贡献利润目前是否都已纳入自研BI，有没有业务团队仍需补做的报表？",
-        "opener": "看到凯诘同时运营十多个数字零售平台并建设了自有BI，想了解品牌层与SKU层的费用和库存分析是否还有需要补充的场景。",
-        "signals": [
-          {
-            "dimension": "data_complexity",
-            "evidence": "申请稿披露覆盖天猫、京东、抖音、拼多多等十多个平台，兼有即时零售与履单服务。",
-            "source_ids": [
-              "kj-business"
-            ]
-          },
-          {
-            "dimension": "analysis_need",
-            "evidence": "申请稿说明为品牌制定策略需要跨渠道比较表现，官网披露归集电商、即时零售、直播、社媒和消费体验数据以供专题分析。",
-            "source_ids": [
-              "kj-business",
-              "kj-digital"
-            ]
-          }
-        ],
-        "cautions": [
-          {
-            "kind": "system_fit",
-            "evidence": "港交所申请稿披露自研数智凯诘BI和RPA，官网已有BI、数据归集与全域API服务，确认现有覆盖和合作关系后再考虑销售。",
-            "source_ids": [
-              "kj-business",
-              "kj-digital"
-            ]
-          },
-          {
-            "kind": "large_team",
-            "evidence": "2025年末856名员工，超过主要适配团队规模，采购组织和职责未查证。",
-            "source_ids": [
-              "kj-business"
-            ]
-          },
-          {
-            "kind": "ipo",
-            "evidence": "2026年5月曾递交港股上市申请，当前申请状态与采购时点待核。",
-            "source_ids": [
-              "kj-ipo",
-              "kj-ipo-status"
-            ]
-          }
-        ]
-      },
-      "id": "co-854b739dc91d7986",
-      "first_seen": "2026-12-22",
-      "last_seen": "2026-12-22",
-      "last_verified": "2026-12-22",
-      "qualification": {
-        "status": "review",
-        "reasons": [
-          "上市状态或主体关系待核验"
-        ]
-      },
-      "ranking": {
-        "revenue_tier": "preferred",
-        "revenue_label": "1亿—20亿元 · 优先",
-        "match_level": "low",
-        "match_label": "画像待补充",
-        "match_score": 0,
-        "reasons": [
-          "申请稿披露覆盖天猫、京东、抖音、拼多多等十多个平台，兼有即时零售与履单服务。",
-          "申请稿说明为品牌制定策略需要跨渠道比较表现，官网披露归集电商、即时零售、直播、社媒和消费体验数据以供专题分析。"
-        ],
-        "cautions": [
-          "港交所申请稿披露自研数智凯诘BI和RPA，官网已有BI、数据归集与全域API服务，确认现有覆盖和合作关系后再考虑销售。",
-          "2025年末856名员工，超过主要适配团队规模，采购组织和职责未查证。",
-          "2026年5月曾递交港股上市申请，当前申请状态与采购时点待核。"
-        ],
-        "highlight": false,
-        "highlight_label": ""
-      }
-    },
     {
       "name": "深圳市几素科技有限公司",
       "credit_code": null,
@@ -1313,7 +565,8 @@
           "GMV、销售额不能替代营业收入",
           "缺少可核对的营收上限",
           "营收证据或统计主体待核验",
-          "营收证据存在冲突"
+          "营收证据存在冲突",
+          "缺少最近完整年度营收"
         ]
       },
       "ranking": {
@@ -1442,7 +695,8 @@
           "上市状态或主体关系待核验",
           "GMV、销售额不能替代营业收入",
           "缺少可核对的营收上限",
-          "营收证据或统计主体待核验"
+          "营收证据或统计主体待核验",
+          "缺少最近完整年度营收"
         ]
       },
       "ranking": {
@@ -1594,6 +848,148 @@
         ],
         "cautions": [
           "官网自述6000余就业岗位，集团组织远超优先团队范围；实际使用团队与决策链需确认。"
+        ],
+        "highlight": false,
+        "highlight_label": ""
+      }
+    },
+    {
+      "name": "浙江挪客运动用品股份有限公司",
+      "aliases": [],
+      "brands": [
+        "Naturehike"
+      ],
+      "sector": "电商",
+      "city": "浙江宁波",
+      "business": "户外装备和旅行产品研发生产销售，兼有线上及境外业务。",
+      "scale": "2025年营业收入11.213249亿元，线上销售收入6.51亿元，占58.07%。",
+      "channels": [
+        "天猫",
+        "京东",
+        "亚马逊"
+      ],
+      "sources": [
+        {
+          "id": "nk-doc",
+          "url": "https://xinsanban.eastmoney.com/Article/NoticeContent?id=AN202608171828053190&pageIndex=1",
+          "title": "公开转让说明书更正稿",
+          "publisher": "挪客股份/东方财富",
+          "kind": "disclosure",
+          "published_at": "2026-08-17",
+          "accessed_at": "2027-01-01"
+        },
+        {
+          "id": "nk-dec",
+          "url": "https://file.finance.sina.com.cn/211.154.219.97%3A9494/MRGG/SBGG/2026/2026-12/2026-12-10/9ED340F19C-134296A3904F879364D37A7F9D301426.PDF#page=1",
+          "title": "第二届监事会第五次会议决议",
+          "publisher": "挪客股份/新浪披露转载",
+          "kind": "disclosure",
+          "published_at": "2026-12-10",
+          "accessed_at": "2026-12-30"
+        },
+        {
+          "id": "nk-board-dec10",
+          "url": "https://file.finance.sina.com.cn/211.154.219.97%3A9494/MRGG/SBGG/2026/2026-12/2026-12-10/9ED340F19C-CA99AA1B08E9DB673D1DBD34015268BB.PDF#page=6",
+          "title": "收购控股子公司少数股权公告",
+          "publisher": "挪客股份/新浪披露转载",
+          "kind": "disclosure",
+          "published_at": "2026-12-10",
+          "accessed_at": "2027-01-01"
+        }
+      ],
+      "contacts": [],
+      "listing": {
+        "status": "unknown",
+        "as_of": "2026-12-27",
+        "evidence": "公开转让稿披露自然人控制，挂牌消息需进一步核实最新交易所及控股状态。",
+        "source_ids": [
+          "nk-doc"
+        ]
+      },
+      "revenue": {
+        "amount_cny": 1121324900,
+        "lower_bound_cny": null,
+        "upper_bound_cny": null,
+        "period": "2025",
+        "metric": "revenue",
+        "scope": "group",
+        "confidence": "high",
+        "evidence": "2025年营业收入112132.49万元。",
+        "source_ids": [
+          "nk-doc"
+        ]
+      },
+      "fit": {
+        "reason": "多平台与多仓经营，加上拟调整子公司结构，适合核验渠道利润和主体间经营数据汇总需求。",
+        "pain_hypotheses": [
+          "假设：不同平台与仓库的费用分摊可能需要手工汇总。"
+        ],
+        "validation_question": "各平台商品利润是否已合并仓储和履约费用？",
+        "opener": "看到挪客同时经营天猫、京东和亚马逊，想了解各渠道商品利润如何汇总。",
+        "signals": [
+          {
+            "dimension": "data_complexity",
+            "evidence": "2025年线上销售占58.07%，通过天猫、京东和亚马逊销售，库存分布于自营和第三方仓。",
+            "source_ids": [
+              "nk-doc"
+            ]
+          },
+          {
+            "dimension": "region_fit",
+            "evidence": "注册地位于宁波。",
+            "source_ids": [
+              "nk-doc"
+            ]
+          },
+          {
+            "dimension": "operating_change",
+            "evidence": "12月10日监事会审议拟注销孙公司及分公司、收购控股子公司少数股权，部分事项尚需股东会审议。",
+            "source_ids": [
+              "nk-dec"
+            ]
+          },
+          {
+            "dimension": "operating_change",
+            "evidence": "2026年12月10日公告拟收购控股子公司33%股权，以强化资源整合。",
+            "source_ids": [
+              "nk-board-dec10"
+            ]
+          }
+        ],
+        "cautions": [
+          {
+            "kind": "source_gap",
+            "evidence": "35家子孙公司，采购组织及现有分析系统覆盖待核。",
+            "source_ids": [
+              "nk-doc"
+            ]
+          }
+        ]
+      },
+      "id": "co-d50850b09779f8ce",
+      "first_seen": "2026-12-27",
+      "last_seen": "2027-01-01",
+      "last_verified": "2027-01-01",
+      "qualification": {
+        "status": "review",
+        "reasons": [
+          "上市状态或主体关系待核验",
+          "缺少最近完整年度营收"
+        ]
+      },
+      "ranking": {
+        "revenue_tier": "unknown",
+        "revenue_label": "营收分层待核验",
+        "match_level": "medium",
+        "match_label": "画像较匹配",
+        "match_score": 3,
+        "reasons": [
+          "2025年线上销售占58.07%，通过天猫、京东和亚马逊销售，库存分布于自营和第三方仓。",
+          "注册地位于宁波。",
+          "12月10日监事会审议拟注销孙公司及分公司、收购控股子公司少数股权，部分事项尚需股东会审议。"
+        ],
+        "cautions": [
+          "35家子孙公司，采购组织及现有分析系统覆盖待核。"
         ],
         "highlight": false,
         "highlight_label": ""
@@ -1816,7 +1212,8 @@
           "上市状态或主体关系待核验",
           "GMV、销售额不能替代营业收入",
           "缺少可核对的营收上限",
-          "营收证据或统计主体待核验"
+          "营收证据或统计主体待核验",
+          "缺少最近完整年度营收"
         ]
       },
       "ranking": {
@@ -1947,6 +1344,169 @@
           "披露文件确认其有遍布城乡的购物广场、生活超市网点，涉及多门店零售。"
         ],
         "cautions": [],
+        "highlight": false,
+        "highlight_label": ""
+      }
+    },
+    {
+      "name": "尚睿科技股份有限公司",
+      "credit_code": "9144190056825226X6",
+      "aliases": [
+        "东莞市尚睿电子商务有限公司"
+      ],
+      "brands": [
+        "SainStore",
+        "ORORO"
+      ],
+      "sector": "跨境电商",
+      "city": "广东东莞",
+      "business": "自主消费品牌研发、销售及少量电商代运营，覆盖功能服饰、家居生活、数码与创客硬件。",
+      "scale": "2025年度经审计合并营收约17.07亿元。12月20日查看官网，官网展示服务覆盖32个品牌、2000余件商品，统计截止日未披露。当前采购团队规模待核。",
+      "channels": [
+        "Amazon",
+        "自有品牌官网",
+        "跨境商品销售与代运营"
+      ],
+      "sources": [
+        {
+          "id": "sr-annual",
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN202604091821096187_1.pdf?1775761255000.pdf=#page=80",
+          "title": "2025年年度报告及审计意见",
+          "publisher": "尚睿科技/东方财富披露转载",
+          "kind": "disclosure",
+          "published_at": "2026-04-09",
+          "accessed_at": "2026-12-20"
+        },
+        {
+          "id": "sr-half",
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN202608201828209341_1.pdf?1787248049000.pdf=#page=5",
+          "title": "2026半年报的挂牌场所与实控关系",
+          "publisher": "尚睿科技/东方财富披露转载",
+          "kind": "disclosure",
+          "published_at": "2026-08-20",
+          "accessed_at": "2026-12-20"
+        },
+        {
+          "id": "sr-dec",
+          "url": "https://file.finance.sina.com.cn/211.154.219.97%3A9494/MRGG/SBGG/2026/2026-12/2026-12-04/9ED340F19C-11C6A29D18FE08F71CDCAD9A3B48929F.PDF#page=5",
+          "title": "12月公告的北交所发行上市决议延期",
+          "publisher": "尚睿科技/新浪披露转载",
+          "kind": "disclosure",
+          "published_at": "2026-12-04",
+          "accessed_at": "2026-12-22"
+        },
+        {
+          "id": "sr-reg",
+          "url": "https://www.cnverify.com/company/Sainstore-Technology-Co-Ltd",
+          "title": "企业登记类型公开汇编",
+          "publisher": "CNVerify",
+          "kind": "media",
+          "published_at": null,
+          "accessed_at": "2026-12-20"
+        },
+        {
+          "id": "sr-rule",
+          "url": "https://www.csrc.gov.cn/csrc/c101953/c7547341/7547341/files/%E9%99%84%E4%BB%B61%EF%BC%9A%E3%80%8A%E5%85%B3%E4%BA%8E%E4%BF%AE%E6%94%B9%E9%83%A8%E5%88%86%E8%AF%81%E5%88%B8%E6%9C%9F%E8%B4%A7%E8%A7%84%E7%AB%A0%E7%9A%84%E5%86%B3%E5%AE%9A%E3%80%8B.pdf#page=110",
+          "title": "非上市公众公司监管定义，2025年修正",
+          "publisher": "中国证监会",
+          "kind": "government",
+          "published_at": "2025-02-19",
+          "accessed_at": "2026-12-20"
+        },
+        {
+          "id": "sr-site",
+          "url": "https://www.sainstore.com.cn/",
+          "title": "官网经营品牌、品类及商品规模",
+          "publisher": "尚睿科技",
+          "kind": "official",
+          "published_at": null,
+          "accessed_at": "2026-12-20"
+        }
+      ],
+      "contacts": [],
+      "listing": {
+        "status": "unlisted",
+        "as_of": "2026-12-20",
+        "evidence": "按证券交易所上市口径核对。2026半年报列股票交易场所为全国股转系统创新层（874727），控股股东为东莞班天、实控人为自然人。12月4日披露仍在延长北交所申报决议有效期，登记公开汇编列非上市。本轮也按披露的中英文名称检索适用港美市场，以发行人列明的交易场所、近期申报和实控披露相互印证。后续发行上市或控制权变化需复核。",
+        "source_ids": [
+          "sr-half",
+          "sr-dec",
+          "sr-reg",
+          "sr-rule"
+        ]
+      },
+      "revenue": {
+        "amount_cny": 1707296586.88,
+        "lower_bound_cny": null,
+        "upper_bound_cny": null,
+        "period": "2025",
+        "metric": "revenue",
+        "scope": "group",
+        "confidence": "high",
+        "evidence": "2025年年报主要会计数据列本期营业收入人民币1,707,296,586.88元，审计意见覆盖2025年合并及母公司财务报表。采用合并营业收入进入1亿—20亿元优先层。",
+        "source_ids": [
+          "sr-annual"
+        ]
+      },
+      "fit": {
+        "reason": "自主品牌、多渠道商品与跨境仓配构成渠道和库存分析场景。东莞本地可核验，IPO进度和现有经营分析工具需在跟进前确认。",
+        "pain_hypotheses": [
+          "假设：Amazon和品牌官网的退款、平台费与履约成本可按SKU对齐以比较贡献利润。",
+          "假设：平台仓和自营仓的数据可联合分析备货及周转。",
+          "假设：各品牌多币种收入、退款和履约成本可按结算币种与折算时间展示。12月4日股东会披露审议2027年度外汇衍生品相关事项，日常经营分析口径仍待确认。"
+        ],
+        "validation_question": "品牌官网和Amazon结算能否与仓配成本按SKU合并比较？当前报表覆盖哪些跨币种利润与库存口径？",
+        "opener": "看到尚睿同时运营自有品牌和海外电商渠道，想了解各站点SKU的贡献利润与仓库周转现在怎样一起看。",
+        "signals": [
+          {
+            "dimension": "data_complexity",
+            "evidence": "年报与官网显示多品类、自主品牌及跨境销售，官网展示的服务商品超过2000件。",
+            "source_ids": [
+              "sr-annual",
+              "sr-site"
+            ]
+          },
+          {
+            "dimension": "region_fit",
+            "evidence": "半年报登记办公地为广东东莞。",
+            "source_ids": [
+              "sr-half"
+            ]
+          }
+        ],
+        "cautions": [
+          {
+            "kind": "ipo",
+            "evidence": "12月4日股东会决议确认通过延长北交所发行上市决议期限和续授权。本轮复开该公告，更新公告核验日期，继续跟踪申报进度。",
+            "source_ids": [
+              "sr-dec"
+            ]
+          }
+        ]
+      },
+      "id": "co-1940754fd9d5513f",
+      "first_seen": "2026-12-20",
+      "last_seen": "2026-12-22",
+      "last_verified": "2026-12-22",
+      "qualification": {
+        "status": "review",
+        "reasons": [
+          "缺少最近完整年度营收"
+        ]
+      },
+      "ranking": {
+        "revenue_tier": "unknown",
+        "revenue_label": "营收分层待核验",
+        "match_level": "low",
+        "match_label": "画像待补充",
+        "match_score": 2,
+        "reasons": [
+          "年报与官网显示多品类、自主品牌及跨境销售，官网展示的服务商品超过2000件。",
+          "半年报登记办公地为广东东莞。"
+        ],
+        "cautions": [
+          "12月4日股东会决议确认通过延长北交所发行上市决议期限和续授权。本轮复开该公告，更新公告核验日期，继续跟踪申报进度。"
+        ],
         "highlight": false,
         "highlight_label": ""
       }
@@ -2358,6 +1918,469 @@
       }
     },
     {
+      "name": "浙江毛源昌眼镜股份有限公司",
+      "aliases": [],
+      "brands": [
+        "毛源昌眼镜",
+        "兰科达眼镜"
+      ],
+      "sector": "零售",
+      "city": "浙江杭州",
+      "business": "眼镜零售连锁，含直营、加盟门店及少量线上销售；集团同时经营自有与第三方品牌商品。",
+      "scale": "2026-05媒体援引申请材料：78家自营店、194家加盟店，多数位于浙江与甘肃；为披露时点而非当前门店数，目标公司与毛源昌控股不可混同。",
+      "channels": [
+        "自营门店",
+        "加盟门店",
+        "天猫",
+        "微信小程序"
+      ],
+      "sources": [
+        {
+          "id": "myc-account",
+          "url": "https://www1.hkexnews.hk/app/sehk/2026/108407/a131720/sehk26040203345_c.pdf",
+          "title": "毛源昌申请版本附录一：会计师报告",
+          "publisher": "港交所披露易/申报会计师",
+          "kind": "disclosure",
+          "published_at": "2026-04-02",
+          "accessed_at": "2026-12-08"
+        },
+        {
+          "id": "myc-media",
+          "url": "https://finance.sina.com.cn/jjxw/2026-05-07/doc-inhxaxnx2631277.shtml",
+          "title": "164岁毛源昌拟赴港上市：品牌、股权及经营结构",
+          "publisher": "每日经济新闻/新浪财经",
+          "kind": "media",
+          "published_at": "2026-05-07",
+          "accessed_at": "2026-12-08"
+        },
+        {
+          "id": "myc-withdraw-summary",
+          "url": "https://cj.sina.com.cn/articles/view/1046290384/3e5d1fd000101nnw2",
+          "title": "毛源昌眼镜撤回上市申请（仅检索摘要，未读原文）",
+          "publisher": "东烽财经/新浪财经",
+          "kind": "search_only",
+          "published_at": "2026-12-07",
+          "accessed_at": "2026-12-08"
+        },
+        {
+          "id": "myc-cnpp",
+          "url": "https://www.cnpp.cn/pinpai/4205906.html",
+          "title": "毛源昌品牌与历史工商类型（页面注明可能陈旧）",
+          "publisher": "CNPP品牌资料库",
+          "kind": "media",
+          "published_at": null,
+          "accessed_at": "2026-12-11"
+        },
+        {
+          "id": "myc-ipo-tracker",
+          "url": "https://vc.pedaily.cn/stockmarket/n2-c322-p2",
+          "title": "投资界IPO审核列表（仅搜索摘要）",
+          "publisher": "投资界",
+          "kind": "search_only",
+          "published_at": null,
+          "accessed_at": "2026-12-11"
+        }
+      ],
+      "contacts": [],
+      "listing": {
+        "status": "unknown",
+        "as_of": "2026-12-11",
+        "evidence": "本轮打开CNPP：其他股份有限公司（非上市），但页面核准日期为2024-11-07且明确提示可能陈旧；投资界摘要列2026-11-11港股申请撤回，未能打开原文，港交所当前申请页返回404。历史类型与撤回摘要不足以确认当前境内外上市及控股链，不升级资格。",
+        "source_ids": [
+          "myc-cnpp",
+          "myc-ipo-tracker",
+          "myc-media"
+        ]
+      },
+      "revenue": {
+        "amount_cny": 265358000,
+        "lower_bound_cny": null,
+        "upper_bound_cny": null,
+        "period": "2025",
+        "metric": "revenue",
+        "scope": "group",
+        "confidence": "high",
+        "evidence": "已打开港交所申请版本附录一第I-4页：集团综合损益表列2025收入265,358千元人民币，即265,358,000元（2.65358亿元）。会计师报告覆盖公司及附属公司2025完整年度；属申请草稿历史财务资料，后续更正需复核，不是门店流水。",
+        "source_ids": [
+          "myc-account"
+        ]
+      },
+      "fit": {
+        "reason": "已核收入落在1—20亿元优先区间，多门店、多品牌可验证店效与加盟管理分析；上市进展和当前系统仍需核实。",
+        "pain_hypotheses": [
+          "假设：可统一直营店贡献利润、租金人工与门店客流/客单价分析。",
+          "假设：加盟批发、管理费和自营零售需分开核算，避免门店流水与集团收入混用。"
+        ],
+        "validation_question": "目前直营、加盟和线上业务能否按统一口径看店效、商品毛利及扣除租金人工后的贡献？",
+        "opener": "看到集团同时经营直营与加盟门店，想了解现在各门店经营表现和加盟业务收入如何放在一起分析。",
+        "signals": [
+          {
+            "dimension": "data_complexity",
+            "evidence": "自营、加盟与少量线上渠道并行，且同时经营多个自有/第三方品牌。",
+            "source_ids": [
+              "myc-media"
+            ]
+          }
+        ],
+        "cautions": [
+          {
+            "kind": "ipo",
+            "evidence": "曾启动港股IPO；撤回进度仅检索摘要，最新资本安排和控制关系仍需确认。",
+            "source_ids": [
+              "myc-media"
+            ]
+          }
+        ]
+      },
+      "id": "co-a9909e8f30dd2bb5",
+      "first_seen": "2026-12-08",
+      "last_seen": "2026-12-11",
+      "last_verified": "2026-12-11",
+      "qualification": {
+        "status": "review",
+        "reasons": [
+          "上市状态或主体关系待核验",
+          "缺少最近完整年度营收"
+        ]
+      },
+      "ranking": {
+        "revenue_tier": "unknown",
+        "revenue_label": "营收分层待核验",
+        "match_level": "low",
+        "match_label": "画像待补充",
+        "match_score": 1,
+        "reasons": [
+          "自营、加盟与少量线上渠道并行，且同时经营多个自有/第三方品牌。"
+        ],
+        "cautions": [
+          "曾启动港股IPO；撤回进度仅检索摘要，最新资本安排和控制关系仍需确认。"
+        ],
+        "highlight": false,
+        "highlight_label": ""
+      }
+    },
+    {
+      "name": "福建东西乐活科技股份有限公司",
+      "aliases": [],
+      "brands": [
+        "Lifewit",
+        "TONOR",
+        "WolfWise"
+      ],
+      "sector": "跨境电商",
+      "city": "福建福州",
+      "business": "自有家居等品牌产品研发设计和跨境线上销售。",
+      "scale": "2025年营业收入13.5357亿元，2026年上半年未经审计收入8.6378亿元。",
+      "channels": [
+        "Amazon",
+        "TikTok Shop",
+        "Temu"
+      ],
+      "sources": [
+        {
+          "id": "lh-dis",
+          "url": "https://pdf.dfcfw.com/pdf/H2_AN202608111827864475_1.pdf?1786475823000.pdf=#page=144",
+          "title": "挂牌问询回复及财务经营披露",
+          "publisher": "乐活科技/东方财富",
+          "kind": "disclosure",
+          "published_at": "2026-08-11",
+          "accessed_at": "2026-12-25"
+        },
+        {
+          "id": "lh-news",
+          "url": "https://www.cifnews.com/article/189680",
+          "title": "乐活科技品牌及挂牌报道",
+          "publisher": "雨果跨境",
+          "kind": "media",
+          "published_at": null,
+          "accessed_at": "2026-12-25"
+        },
+        {
+          "id": "lh-gov",
+          "url": "https://swt.fujian.gov.cn/xxgk/tzgg/202611/t20261113_7248934.htm",
+          "title": "福建省重点培育跨境电商品牌拟认定名单",
+          "publisher": "福建省商务厅",
+          "kind": "government",
+          "published_at": "2026-11-13",
+          "accessed_at": "2026-12-26"
+        }
+      ],
+      "contacts": [],
+      "listing": {
+        "status": "unknown",
+        "as_of": "2026-12-25",
+        "evidence": "披露显示自然人实际控制，2026年10月新三板挂牌报道。最新境内外上市及控股状态仍需核验。",
+        "source_ids": [
+          "lh-dis",
+          "lh-news"
+        ]
+      },
+      "revenue": {
+        "amount_cny": 1353570000,
+        "lower_bound_cny": null,
+        "upper_bound_cny": null,
+        "period": "2025",
+        "metric": "revenue",
+        "scope": "group",
+        "confidence": "high",
+        "evidence": "挂牌问询披露2025年度营业收入135357万元。",
+        "source_ids": [
+          "lh-dis"
+        ]
+      },
+      "fit": {
+        "reason": "多平台、多品牌跨境经营适合验证渠道利润和库存分析，已有自研数据平台需确认补充需求。",
+        "pain_hypotheses": [
+          "假设：跨平台退款、运费和汇率可能影响SKU贡献利润。"
+        ],
+        "validation_question": "各平台费用和海外库存是否已按SKU统一分析？",
+        "opener": "看到乐活经营多个海外平台，想了解目前如何比较各站点商品利润。",
+        "signals": [
+          {
+            "dimension": "data_complexity",
+            "evidence": "披露通过Amazon、TikTok Shop、Temu销售，覆盖北美和欧洲。",
+            "source_ids": [
+              "lh-dis"
+            ]
+          },
+          {
+            "dimension": "region_fit",
+            "evidence": "主体位于福州。",
+            "source_ids": [
+              "lh-gov"
+            ]
+          }
+        ],
+        "cautions": [
+          {
+            "kind": "system_fit",
+            "evidence": "披露已有自研乐活大数据平台，需确认现有覆盖。",
+            "source_ids": [
+              "lh-dis"
+            ]
+          },
+          {
+            "kind": "source_gap",
+            "evidence": "报道指出报告期内Amazon收入占比超过95%，渠道集中度高。",
+            "source_ids": [
+              "lh-news"
+            ]
+          }
+        ]
+      },
+      "id": "co-7fdfbddf53d4eef0",
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
+      "last_verified": "2026-12-26",
+      "qualification": {
+        "status": "review",
+        "reasons": [
+          "上市状态或主体关系待核验",
+          "缺少最近完整年度营收"
+        ]
+      },
+      "ranking": {
+        "revenue_tier": "unknown",
+        "revenue_label": "营收分层待核验",
+        "match_level": "low",
+        "match_label": "画像待补充",
+        "match_score": 0,
+        "reasons": [
+          "披露通过Amazon、TikTok Shop、Temu销售，覆盖北美和欧洲。",
+          "主体位于福州。"
+        ],
+        "cautions": [
+          "披露已有自研乐活大数据平台，需确认现有覆盖。",
+          "报道指出报告期内Amazon收入占比超过95%，渠道集中度高。"
+        ],
+        "highlight": false,
+        "highlight_label": ""
+      }
+    },
+    {
+      "name": "上海凯诘电子商务股份有限公司",
+      "aliases": [],
+      "brands": [
+        "凯诘电商"
+      ],
+      "sector": "电商",
+      "city": "上海",
+      "business": "为品牌提供电商零售、供应链履单、渠道管理和数字零售运营服务。2025年主要收入来自货品销售，其次是运营等服务。",
+      "scale": "2025年末856名员工，其中运营642名、信息技术39名。2026年5月申请稿披露数字零售渠道覆盖十多个平台，累计服务逾200个品牌。",
+      "channels": [
+        "天猫",
+        "京东",
+        "抖音",
+        "拼多多",
+        "美团",
+        "淘宝闪购"
+      ],
+      "sources": [
+        {
+          "id": "kj-fin",
+          "url": "https://www1.hkexnews.hk/app/sehk/2026/108584/a133409/sehk26052802298.pdf#page=3",
+          "title": "港交所申请版本附录一会计师报告，2025年合并损益表",
+          "publisher": "凯诘电商／港交所",
+          "kind": "disclosure",
+          "published_at": "2026-05-28",
+          "accessed_at": "2026-12-22"
+        },
+        {
+          "id": "kj-business",
+          "url": "https://www1.hkexnews.hk/app/sehk/2026/108584/a133410/sehk26052802255_c.pdf",
+          "title": "港交所申请版本业务章节，渠道、经营分析和员工分布",
+          "publisher": "凯诘电商／港交所",
+          "kind": "disclosure",
+          "published_at": "2026-05-28",
+          "accessed_at": "2026-12-22"
+        },
+        {
+          "id": "kj-holders",
+          "url": "https://www1.hkexnews.hk/app/sehk/2026/108584/a133410/sehk26052802257_c.pdf#page=4",
+          "title": "港交所申请版本控股股东关系",
+          "publisher": "凯诘电商／港交所",
+          "kind": "disclosure",
+          "published_at": "2026-05-28",
+          "accessed_at": "2026-12-22"
+        },
+        {
+          "id": "kj-ipo",
+          "url": "https://www1.hkexnews.hk/app/sehk/2026/108584/documents/sehk26052802381.pdf#page=3",
+          "title": "2026年5月港交所申请相关公告",
+          "publisher": "凯诘电商／港交所",
+          "kind": "disclosure",
+          "published_at": "2026-05-28",
+          "accessed_at": "2026-12-22"
+        },
+        {
+          "id": "kj-ipo-status",
+          "url": "https://mcontent.etnet.com.hk/content/etnetApp/upcomingipo.php",
+          "title": "经济通新股申请资料中的凯诘电商记录",
+          "publisher": "经济通",
+          "kind": "media",
+          "published_at": null,
+          "accessed_at": "2026-12-22"
+        },
+        {
+          "id": "kj-digital",
+          "url": "https://www.kaijie.com/strategy-digital-centre",
+          "title": "凯诘电商策略与数字中心及官网联系入口",
+          "publisher": "凯诘电商",
+          "kind": "official",
+          "published_at": null,
+          "accessed_at": "2026-12-22"
+        }
+      ],
+      "contacts": [
+        {
+          "label": "官网联系表单，软件合作职能待核",
+          "url": "https://www.kaijie.com/strategy-digital-centre"
+        }
+      ],
+      "listing": {
+        "status": "unknown",
+        "as_of": "2026-12-22",
+        "evidence": "2026年5月港交所申请稿披露自然人及其持股实体为控股股东，申请公告当时未获批准。经济通对应旧申请仍显示处理中，但记录日期为5月28日，无法确认该申请12月状态、现时控制和适用市场上市情况。",
+        "source_ids": [
+          "kj-holders",
+          "kj-ipo",
+          "kj-ipo-status"
+        ]
+      },
+      "revenue": {
+        "amount_cny": 1757210000,
+        "lower_bound_cny": null,
+        "upper_bound_cny": null,
+        "period": "2025",
+        "metric": "revenue",
+        "scope": "group",
+        "confidence": "high",
+        "evidence": "港交所2026年5月申请稿所附会计师报告列2025年12月31日止年度合并收入1,757,210千元人民币。财务数字来自该版本披露，申请稿待更新。",
+        "source_ids": [
+          "kj-fin"
+        ]
+      },
+      "fit": {
+        "reason": "有品牌、平台、仓储及经营分析的数据场景。企业已自研BI并对外提供数据服务，需先确认是否存在未覆盖的分析场景或合作需求。",
+        "pain_hypotheses": [
+          "假设：部分团队可能需要把自营与代运营的货品、退货及履约费用汇在同一分析口径中。"
+        ],
+        "validation_question": "品牌和平台的退款、费用与SKU贡献利润目前是否都已纳入自研BI，有没有业务团队仍需补做的报表？",
+        "opener": "看到凯诘同时运营十多个数字零售平台并建设了自有BI，想了解品牌层与SKU层的费用和库存分析是否还有需要补充的场景。",
+        "signals": [
+          {
+            "dimension": "data_complexity",
+            "evidence": "申请稿披露覆盖天猫、京东、抖音、拼多多等十多个平台，兼有即时零售与履单服务。",
+            "source_ids": [
+              "kj-business"
+            ]
+          },
+          {
+            "dimension": "analysis_need",
+            "evidence": "申请稿说明为品牌制定策略需要跨渠道比较表现，官网披露归集电商、即时零售、直播、社媒和消费体验数据以供专题分析。",
+            "source_ids": [
+              "kj-business",
+              "kj-digital"
+            ]
+          }
+        ],
+        "cautions": [
+          {
+            "kind": "system_fit",
+            "evidence": "港交所申请稿披露自研数智凯诘BI和RPA，官网已有BI、数据归集与全域API服务，确认现有覆盖和合作关系后再考虑销售。",
+            "source_ids": [
+              "kj-business",
+              "kj-digital"
+            ]
+          },
+          {
+            "kind": "large_team",
+            "evidence": "2025年末856名员工，超过主要适配团队规模，采购组织和职责未查证。",
+            "source_ids": [
+              "kj-business"
+            ]
+          },
+          {
+            "kind": "ipo",
+            "evidence": "2026年5月曾递交港股上市申请，当前申请状态与采购时点待核。",
+            "source_ids": [
+              "kj-ipo",
+              "kj-ipo-status"
+            ]
+          }
+        ]
+      },
+      "id": "co-854b739dc91d7986",
+      "first_seen": "2026-12-22",
+      "last_seen": "2026-12-22",
+      "last_verified": "2026-12-22",
+      "qualification": {
+        "status": "review",
+        "reasons": [
+          "上市状态或主体关系待核验",
+          "缺少最近完整年度营收"
+        ]
+      },
+      "ranking": {
+        "revenue_tier": "unknown",
+        "revenue_label": "营收分层待核验",
+        "match_level": "low",
+        "match_label": "画像待补充",
+        "match_score": 0,
+        "reasons": [
+          "申请稿披露覆盖天猫、京东、抖音、拼多多等十多个平台，兼有即时零售与履单服务。",
+          "申请稿说明为品牌制定策略需要跨渠道比较表现，官网披露归集电商、即时零售、直播、社媒和消费体验数据以供专题分析。"
+        ],
+        "cautions": [
+          "港交所申请稿披露自研数智凯诘BI和RPA，官网已有BI、数据归集与全域API服务，确认现有覆盖和合作关系后再考虑销售。",
+          "2025年末856名员工，超过主要适配团队规模，采购组织和职责未查证。",
+          "2026年5月曾递交港股上市申请，当前申请状态与采购时点待核。"
+        ],
+        "highlight": false,
+        "highlight_label": ""
+      }
+    },
+    {
       "name": "上海百秋尚美科技服务集团股份有限公司",
       "credit_code": null,
       "aliases": [
@@ -2502,7 +2525,8 @@
           "上市状态或主体关系待核验",
           "缺少可核对的营收上限",
           "营收证据或统计主体待核验",
-          "营收证据存在冲突"
+          "营收证据存在冲突",
+          "缺少最近完整年度营收"
         ]
       },
       "ranking": {
@@ -2808,7 +2832,8 @@
           "上市状态或主体关系待核验",
           "GMV、销售额不能替代营业收入",
           "缺少可核对的营收上限",
-          "营收证据或统计主体待核验"
+          "营收证据或统计主体待核验",
+          "缺少最近完整年度营收"
         ]
       },
       "ranking": {
@@ -3035,8 +3060,8 @@
         ]
       },
       "ranking": {
-        "revenue_tier": "preferred",
-        "revenue_label": "1亿—20亿元 · 优先",
+        "revenue_tier": "unknown",
+        "revenue_label": "营收分层待核验",
         "match_level": "low",
         "match_label": "画像待补充",
         "match_score": 1,
@@ -3049,21 +3074,22 @@
   ],
   "run": {
     "status": "partial",
-    "attempted_at": "2026-12-30T09:22:31+08:00",
+    "attempted_at": "2027-01-01T16:13:05+08:00",
     "new_count": 0,
     "updated_count": 1,
-    "query_count": 5,
+    "query_count": 6,
     "queries": [
-      "2025 广东 电商 品牌 营业收入 新三板 年度报告",
-      "2025 浙江 跨境电商 营业收入 公开转让说明书",
-      "2025 零售 超市 非上市 营业收入 年报 福建",
-      "2025 连锁 门店 营业收入 新三板 年度报告 江苏",
-      "浙江挪客运动用品股份有限公司 2026 12月 公告 875027"
+      "2025 广东 电商 企业 营业收入 新三板 年报",
+      "2025 跨境电商 浙江 公开转让 营业收入",
+      "2025 零售 超市 非上市 营业收入 年报",
+      "2025 连锁 门店 营业收入 新三板 年度报告",
+      "浙江挪客运动用品股份有限公司 2026 12 公告 875027",
+      "尚睿科技股份有限公司 2026 12 公告 电商"
     ],
-    "source_count": 2,
-    "summary": "覆盖四类检索，复核挪客12月监事会公告并补充拟调整子公司结构线索。",
+    "source_count": 3,
+    "summary": "检索四类公开资料，复核挪客公开转让稿及12月股权收购公告。",
     "errors": [
-      "未取得足以新增的零售和连锁候选证据。"
+      "2026年度完整财报尚未取得，2025营收仅作历史参考；未找到可充分核实的新企业。"
     ]
   },
   "schedule": {
@@ -3074,7 +3100,7 @@
   },
   "ranking_policy": {
     "id": "2026-12-04-revenue-1-20-50",
-    "updated_at": "2026-12-30T09:22:31+08:00",
+    "updated_at": "2027-01-01T16:13:05+08:00",
     "preferred_revenue_cny": [
       100000000,
       2000000000
